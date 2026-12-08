@@ -1,0 +1,5 @@
+max_features,single-tree variance s2,forest variance (B=100),variance ratio forest/tree,implied tree correlation rho
+3,0.02099,0.0003,0.01433,0.00437
+9 (sqrt),0.02191,0.00071,0.03233,0.02256
+30,0.03456,0.00249,0.07202,0.06264
+91 (bagging),0.04631,0.00498,0.1075,0.09848

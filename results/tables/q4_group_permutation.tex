@@ -1,0 +1,24 @@
+\begin{table}
+\label{tab:q4_group_permutation}
+\begin{tabular}{llrr}
+\toprule
+model & permuted & Δ val macro-F1 & sd \\
+\midrule
+Random forest & relationship & 0.0140 & 0.0029 \\
+Random forest & marital\_status & 0.0718 & 0.0035 \\
+Random forest & sex & 0.0011 & 0.0009 \\
+Random forest & relationship + marital\_status & 0.1104 & 0.0046 \\
+Random forest & relationship + marital\_status + sex & 0.1136 & 0.0045 \\
+Gradient boosting & relationship & 0.0101 & 0.0012 \\
+Gradient boosting & marital\_status & 0.0998 & 0.0042 \\
+Gradient boosting & sex & 0.0040 & 0.0014 \\
+Gradient boosting & relationship + marital\_status & 0.1064 & 0.0038 \\
+Gradient boosting & relationship + marital\_status + sex & 0.1138 & 0.0038 \\
+Categorical NB & relationship & 0.0131 & 0.0022 \\
+Categorical NB & marital\_status & 0.0091 & 0.0024 \\
+Categorical NB & sex & -0.0050 & 0.0012 \\
+Categorical NB & relationship + marital\_status & 0.0827 & 0.0030 \\
+Categorical NB & relationship + marital\_status + sex & 0.0995 & 0.0025 \\
+\bottomrule
+\end{tabular}
+\end{table}

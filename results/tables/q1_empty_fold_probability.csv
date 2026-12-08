@@ -1,0 +1,5 @@
+n,samples evaluated (>=5 positives),P(some fold has 0 positives) KFold,P(some fold has 0 positives) StratifiedKFold
+20,518,0.7258687258687259,0.0
+30,879,0.5995449374288965,0.0
+50,996,0.2971887550200803,0.0
+100,1000,0.031,0.0

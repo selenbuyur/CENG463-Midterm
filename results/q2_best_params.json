@@ -1,0 +1,15 @@
+{
+  "Logistic Regression": {
+    "clf__C": 10,
+    "clf__class_weight": null
+  },
+  "Categorical NB": {
+    "clf__alpha": 0.001,
+    "prep__cap__bin__n_bins": 200,
+    "prep__num__bin__n_bins": 200
+  },
+  "k-NN": {
+    "clf__n_neighbors": 31,
+    "clf__weights": "uniform"
+  }
+}

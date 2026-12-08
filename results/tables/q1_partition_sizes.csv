@@ -1,0 +1,5 @@
+partition,rows,share_of_data,positives (>50K),positive_rate,deviation_pp
+train,29274,0.6,7009,0.2394,0.0014
+validation,9758,0.2,2336,0.2394,-0.002
+test,9758,0.2,2336,0.2394,-0.002
+all (deduplicated),48790,1.0,11681,0.2394,0.0

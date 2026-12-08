@@ -1,0 +1,8 @@
+model,test MAE (mpg),test RMSE (mpg),test R2
+Random forest,1.9747,2.6111,0.8942
+Polynomial-2 Ridge,1.9609,2.7574,0.882
+Lasso,2.4877,3.4806,0.812
+Ridge,2.5158,3.5048,0.8093
+OLS,2.5416,3.5442,0.805
+Decision tree,2.6645,3.7414,0.7827
+Dummy (mean),6.63,8.0277,-0.0003

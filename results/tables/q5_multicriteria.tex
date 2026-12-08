@@ -1,0 +1,14 @@
+\begin{table}
+\label{tab:q5_multicriteria}
+\begin{tabular}{lrrrrrrrrrrrrrr}
+\toprule
+model & raw: performance & raw: robustness & raw: interpretability & raw: training cost & raw: inference cost & raw: implementation & norm: performance & norm: robustness & norm: interpretability & norm: training cost & norm: inference cost & norm: implementation & weighted score & rank \\
+\midrule
+Logistic Regression & 0.7831 & 95.6438 & 4 & 0.2691 & 1.0146 & 5 & 0.0000 & 1.0000 & 0.7500 & 0.7430 & 1.0000 & 1.0000 & 0.5872 & 1 \\
+Gradient boosting & 0.8193 & 90.4993 & 2 & 34.3731 & 6.7688 & 3 & 1.0000 & 0.3712 & 0.2500 & 0.0000 & 0.4066 & 0.5000 & 0.5696 & 2 \\
+Decision tree & 0.7863 & 92.2567 & 5 & 0.2153 & 1.1196 & 4 & 0.0888 & 0.5860 & 1.0000 & 0.7772 & 0.9692 & 0.7500 & 0.5481 & 3 \\
+Random forest & 0.8033 & 93.0227 & 2 & 6.1128 & 24.8489 & 4 & 0.5563 & 0.6796 & 0.2500 & 0.2646 & 0.0000 & 0.7500 & 0.5064 & 4 \\
+Categorical NB & 0.7971 & 87.4618 & 4 & 0.0503 & 1.5001 & 3 & 0.3868 & 0.0000 & 0.7500 & 1.0000 & 0.8777 & 0.5000 & 0.4543 & 5 \\
+\bottomrule
+\end{tabular}
+\end{table}

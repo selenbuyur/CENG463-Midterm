@@ -1,0 +1,6 @@
+model,macro_F1,accuracy,balanced_acc,recall_>50K,precision_>50K,ROC_AUC,PR_AUC,train time (s),"inference time (ms / 1,000 rows)"
+Logistic Regression,0.7831,0.852,0.7665,0.6023,0.732,0.9082,0.7665,0.2691,1.0146
+Categorical NB,0.7971,0.8373,0.8313,0.8198,0.6213,0.9207,0.8113,0.0503,1.5001
+Decision tree,0.7863,0.8604,0.76,0.5672,0.7906,0.909,0.7848,0.2153,1.1196
+Random forest,0.8033,0.8668,0.7835,0.6237,0.7758,0.9168,0.8077,6.1128,24.8489
+Gradient boosting,0.8193,0.8766,0.8007,0.655,0.7936,0.9301,0.8335,34.3731,6.7688

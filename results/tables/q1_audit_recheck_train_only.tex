@@ -1,0 +1,20 @@
+\begin{table}
+\label{tab:q1_audit_recheck_train_only}
+\begin{tabular}{lrr}
+\toprule
+statistic & all records & training only \\
+\midrule
+P(>50K | workclass missing) & 0.0947 & 0.0983 \\
+P(>50K | workclass observed) & 0.2481 & 0.2484 \\
+P(>50K | occupation missing) & 0.0943 & 0.0982 \\
+P(>50K | occupation observed) & 0.2481 & 0.2484 \\
+P(>50K | native\_country missing) & 0.2567 & 0.2516 \\
+P(>50K | native\_country observed) & 0.2390 & 0.2392 \\
+corr(fnlwgt, target) & -0.0063 & -0.0005 \\
+rows with capital\_gain == 99999 & 244.0000 & 138.0000 \\
+P(>50K | capital\_gain == 99999) & 1.0000 & 1.0000 \\
+P(>50K | sex = Female) & 0.1093 & 0.1108 \\
+P(>50K | sex = Male) & 0.3038 & 0.3027 \\
+\bottomrule
+\end{tabular}
+\end{table}

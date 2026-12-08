@@ -1,0 +1,11 @@
+row_id,name,mpg,cylinders,displacement,horsepower,weight,model_year,origin,oof_pred,oof_resid,diesel
+387,oldsmobile cutlass ciera (diesel),38.0,6,262.0,85.0,3015,82,usa,20.55,17.45,True
+327,audi 5000s (diesel),36.4,5,121.0,67.0,2950,80,europe,25.39,11.01,True
+244,volkswagen rabbit custom diesel,43.1,4,90.0,48.0,1985,78,europe,32.35,10.75,True
+333,datsun 280-zx,32.7,6,168.0,132.0,2910,80,japan,22.45,10.25,False
+111,maxda rx3,18.0,3,70.0,90.0,2124,73,japan,27.29,-9.29,False
+309,vw rabbit,41.5,4,98.0,76.0,2144,80,europe,33.49,8.01,False
+330,renault lecar deluxe,40.9,4,85.0,,1835,80,europe,33.14,7.76,False
+308,pontiac phoenix,33.5,4,151.0,90.0,2556,79,usa,26.24,7.26,False
+324,datsun 210,40.8,4,85.0,65.0,2110,80,japan,33.85,6.95,False
+394,vw pickup,44.0,4,97.0,52.0,2130,82,europe,37.23,6.77,False

@@ -1,0 +1,3 @@
+procedure,CV ROC-AUC,CV macro-F1,difference vs VALID
+VALID: preprocessing inside each training fold,0.90626,0.78361,0.0
+INVALID: imputer/scaler/encoder fitted on all rows first,0.90623,0.78346,-0.00015

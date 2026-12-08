@@ -1,0 +1,944 @@
+{
+  "dt_best": {
+    "ccp_alpha": "0.0003",
+    "criterion": "entropy",
+    "max_depth": "None",
+    "min_samples_leaf": "1",
+    "cv_f1_macro": 0.792693845281122
+  },
+  "gini_vs_entropy": [
+    {
+      "criterion": "entropy",
+      "depth": "None",
+      "param_clf__min_samples_leaf": "1",
+      "param_clf__ccp_alpha": "0.0003",
+      "mean_test_f1_macro": "0.7927",
+      "std_test_f1_macro": "0.0048",
+      "mean_train_f1_macro": "0.8034",
+      "mean_test_accuracy": "0.8603"
+    },
+    {
+      "criterion": "gini",
+      "depth": "None",
+      "param_clf__min_samples_leaf": "1",
+      "param_clf__ccp_alpha": "0.0001",
+      "mean_test_f1_macro": "0.7922",
+      "std_test_f1_macro": "0.0076",
+      "mean_train_f1_macro": "0.8196",
+      "mean_test_accuracy": "0.8589"
+    }
+  ],
+  "ccp_path": [
+    {
+      "ccp_alpha": 0.0,
+      "train_f1": 0.9726,
+      "cv_f1": 0.7526,
+      "cv_sd": 0.0039,
+      "leaves (full train)": 5028
+    },
+    {
+      "ccp_alpha": 0.0,
+      "train_f1": 0.9726,
+      "cv_f1": 0.7529,
+      "cv_sd": 0.0035,
+      "leaves (full train)": 4938
+    },
+    {
+      "ccp_alpha": 0.0,
+      "train_f1": 0.9722,
+      "cv_f1": 0.7531,
+      "cv_sd": 0.0035,
+      "leaves (full train)": 4533
+    },
+    {
+      "ccp_alpha": 0.0001,
+      "train_f1": 0.8981,
+      "cv_f1": 0.7728,
+      "cv_sd": 0.0042,
+      "leaves (full train)": 1057
+    },
+    {
+      "ccp_alpha": 0.0003,
+      "train_f1": 0.8034,
+      "cv_f1": 0.7927,
+      "cv_sd": 0.0048,
+      "leaves (full train)": 91
+    },
+    {
+      "ccp_alpha": 0.001,
+      "train_f1": 0.7856,
+      "cv_f1": 0.7833,
+      "cv_sd": 0.0055,
+      "leaves (full train)": 24
+    },
+    {
+      "ccp_alpha": 0.003,
+      "train_f1": 0.7737,
+      "cv_f1": 0.7729,
+      "cv_sd": 0.0059,
+      "leaves (full train)": 17
+    },
+    {
+      "ccp_alpha": 0.01,
+      "train_f1": 0.7567,
+      "cv_f1": 0.7567,
+      "cv_sd": 0.0044,
+      "leaves (full train)": 7
+    }
+  ],
+  "small_tree_val": {
+    "macro_F1": 0.7611,
+    "accuracy": 0.8465,
+    "balanced_acc": 0.7344,
+    "recall_>50K": 0.5193,
+    "precision_>50K": 0.7639,
+    "ROC_AUC": 0.8649,
+    "PR_AUC": 0.6495
+  },
+  "small_tree_leaves": [
+    {
+      "leaf": 3,
+      "rule": "marital_status = Married-civ-spouse: no  AND  capital_gain <= 7139.5  AND  education_num <= 12.5",
+      "train rows": 12496,
+      "P(>50K) train": 0.024,
+      "prediction": "<=50K",
+      "validation rows": 4167,
+      "P(>50K) validation": 0.024
+    },
+    {
+      "leaf": 10,
+      "rule": "marital_status = Married-civ-spouse: yes  AND  education_num <= 12.5  AND  capital_gain <= 5095.5",
+      "train rows": 8978,
+      "P(>50K) train": 0.296,
+      "prediction": "<=50K",
+      "validation rows": 2958,
+      "P(>50K) validation": 0.298
+    },
+    {
+      "leaf": 13,
+      "rule": "marital_status = Married-civ-spouse: yes  AND  education_num > 12.5  AND  capital_gain <= 5095.5",
+      "train rows": 3378,
+      "P(>50K) train": 0.669,
+      "prediction": ">50K",
+      "validation rows": 1134,
+      "P(>50K) validation": 0.672
+    },
+    {
+      "leaf": 4,
+      "rule": "marital_status = Married-civ-spouse: no  AND  capital_gain <= 7139.5  AND  education_num > 12.5",
+      "train rows": 3073,
+      "P(>50K) train": 0.153,
+      "prediction": "<=50K",
+      "validation rows": 1045,
+      "P(>50K) validation": 0.134
+    },
+    {
+      "leaf": 14,
+      "rule": "marital_status = Married-civ-spouse: yes  AND  education_num > 12.5  AND  capital_gain > 5095.5",
+      "train rows": 606,
+      "P(>50K) train": 0.998,
+      "prediction": ">50K",
+      "validation rows": 204,
+      "P(>50K) validation": 0.995
+    },
+    {
+      "leaf": 11,
+      "rule": "marital_status = Married-civ-spouse: yes  AND  education_num <= 12.5  AND  capital_gain > 5095.5",
+      "train rows": 463,
+      "P(>50K) train": 0.978,
+      "prediction": ">50K",
+      "validation rows": 153,
+      "P(>50K) validation": 0.993
+    },
+    {
+      "leaf": 7,
+      "rule": "marital_status = Married-civ-spouse: no  AND  capital_gain > 7139.5  AND  age > 20",
+      "train rows": 276,
+      "P(>50K) train": 0.971,
+      "prediction": ">50K",
+      "validation rows": 97,
+      "P(>50K) validation": 0.99
+    },
+    {
+      "leaf": 6,
+      "rule": "marital_status = Married-civ-spouse: no  AND  capital_gain > 7139.5  AND  age <= 20",
+      "train rows": 4,
+      "P(>50K) train": 0.0,
+      "prediction": "<=50K",
+      "validation rows": 0,
+      "P(>50K) validation": NaN
+    }
+  ],
+  "rf_best": {
+    "max_depth": "None",
+    "max_features": "0.33",
+    "min_samples_leaf": "3",
+    "cv_f1_macro": 0.8010943763084624
+  },
+  "rf_curves": {
+    "trees": [
+      {
+        "trees": 1,
+        "train_f1": 0.8213,
+        "val_f1": 0.7666,
+        "oob_f1": 0.7667,
+        "oob_coverage": 0.3666
+      },
+      {
+        "trees": 2,
+        "train_f1": 0.8424,
+        "val_f1": 0.7799,
+        "oob_f1": 0.7726,
+        "oob_coverage": 0.5968
+      },
+      {
+        "trees": 5,
+        "train_f1": 0.8584,
+        "val_f1": 0.7927,
+        "oob_f1": 0.7801,
+        "oob_coverage": 0.8949
+      },
+      {
+        "trees": 10,
+        "train_f1": 0.8624,
+        "val_f1": 0.7981,
+        "oob_f1": 0.7897,
+        "oob_coverage": 0.9899
+      },
+      {
+        "trees": 25,
+        "train_f1": 0.867,
+        "val_f1": 0.7991,
+        "oob_f1": 0.7976,
+        "oob_coverage": 1.0
+      },
+      {
+        "trees": 50,
+        "train_f1": 0.8703,
+        "val_f1": 0.8018,
+        "oob_f1": 0.7988,
+        "oob_coverage": 1.0
+      },
+      {
+        "trees": 100,
+        "train_f1": 0.8695,
+        "val_f1": 0.802,
+        "oob_f1": 0.8017,
+        "oob_coverage": 1.0
+      },
+      {
+        "trees": 200,
+        "train_f1": 0.8708,
+        "val_f1": 0.8034,
+        "oob_f1": 0.8013,
+        "oob_coverage": 1.0
+      },
+      {
+        "trees": 300,
+        "train_f1": 0.8711,
+        "val_f1": 0.8033,
+        "oob_f1": 0.8016,
+        "oob_coverage": 1.0
+      },
+      {
+        "trees": 500,
+        "train_f1": 0.8706,
+        "val_f1": 0.8037,
+        "oob_f1": 0.8014,
+        "oob_coverage": 1.0
+      }
+    ],
+    "depth": [
+      {
+        "max_depth": 2,
+        "train_f1": 0.7024,
+        "val_f1": 0.7092
+      },
+      {
+        "max_depth": 4,
+        "train_f1": 0.7595,
+        "val_f1": 0.7656
+      },
+      {
+        "max_depth": 6,
+        "train_f1": 0.7784,
+        "val_f1": 0.7767
+      },
+      {
+        "max_depth": 8,
+        "train_f1": 0.7928,
+        "val_f1": 0.7846
+      },
+      {
+        "max_depth": 10,
+        "train_f1": 0.8046,
+        "val_f1": 0.7924
+      },
+      {
+        "max_depth": 12,
+        "train_f1": 0.8132,
+        "val_f1": 0.7953
+      },
+      {
+        "max_depth": 16,
+        "train_f1": 0.8325,
+        "val_f1": 0.7989
+      },
+      {
+        "max_depth": 20,
+        "train_f1": 0.8492,
+        "val_f1": 0.8029
+      },
+      {
+        "max_depth": "None",
+        "train_f1": 0.8708,
+        "val_f1": 0.8034
+      }
+    ],
+    "max_features": [
+      {
+        "max_features": "1",
+        "train_f1": 0.5529,
+        "val_f1": 0.5494,
+        "mean single-tree val_f1": 0.584,
+        "val ROC-AUC": 0.9075
+      },
+      {
+        "max_features": "3",
+        "train_f1": 0.7721,
+        "val_f1": 0.7643,
+        "mean single-tree val_f1": 0.7017,
+        "val ROC-AUC": 0.9118
+      },
+      {
+        "max_features": "9 (sqrt)",
+        "train_f1": 0.8212,
+        "val_f1": 0.801,
+        "mean single-tree val_f1": 0.7659,
+        "val ROC-AUC": 0.9196
+      },
+      {
+        "max_features": "18",
+        "train_f1": 0.852,
+        "val_f1": 0.8044,
+        "mean single-tree val_f1": 0.7701,
+        "val ROC-AUC": 0.919
+      },
+      {
+        "max_features": "30",
+        "train_f1": 0.8708,
+        "val_f1": 0.8034,
+        "mean single-tree val_f1": 0.7653,
+        "val ROC-AUC": 0.9166
+      },
+      {
+        "max_features": "55",
+        "train_f1": 0.8877,
+        "val_f1": 0.7971,
+        "mean single-tree val_f1": 0.7605,
+        "val ROC-AUC": 0.9129
+      },
+      {
+        "max_features": "91 (bagging)",
+        "train_f1": 0.8977,
+        "val_f1": 0.7984,
+        "mean single-tree val_f1": 0.7578,
+        "val ROC-AUC": 0.9102
+      }
+    ],
+    "variance": [
+      {
+        "max_features": "3",
+        "single-tree variance s2": 0.021,
+        "forest variance (B=100)": 0.0003,
+        "variance ratio forest/tree": 0.0143,
+        "implied tree correlation rho": 0.0044
+      },
+      {
+        "max_features": "9 (sqrt)",
+        "single-tree variance s2": 0.0219,
+        "forest variance (B=100)": 0.0007,
+        "variance ratio forest/tree": 0.0323,
+        "implied tree correlation rho": 0.0226
+      },
+      {
+        "max_features": "30",
+        "single-tree variance s2": 0.0346,
+        "forest variance (B=100)": 0.0025,
+        "variance ratio forest/tree": 0.072,
+        "implied tree correlation rho": 0.0626
+      },
+      {
+        "max_features": "91 (bagging)",
+        "single-tree variance s2": 0.0463,
+        "forest variance (B=100)": 0.005,
+        "variance ratio forest/tree": 0.1075,
+        "implied tree correlation rho": 0.0985
+      }
+    ]
+  },
+  "ada_best": {
+    "learning_rate": 1.0,
+    "base_depth": 4,
+    "n_estimators": 580,
+    "cv_f1_macro": 0.8092608970499908,
+    "cv_sd": 0.003873662213130333
+  },
+  "gb_best": {
+    "learning_rate": 0.05,
+    "max_depth": 5,
+    "n_estimators": 406,
+    "cv_f1_macro": 0.8163209305188162,
+    "cv_sd": 0.00551790582739932
+  },
+  "comparison": [
+    {
+      "model": "Gradient boosting",
+      "CV macro-F1": 0.8163,
+      "CV sd": 0.0055,
+      "macro_F1": 0.8193,
+      "accuracy": 0.8766,
+      "balanced_acc": 0.8007,
+      "recall_>50K": 0.655,
+      "precision_>50K": 0.7936,
+      "ROC_AUC": 0.9301,
+      "PR_AUC": 0.8335,
+      "train time (s)": 32.0724,
+      "inference time (s, 9,758 rows)": 0.0975
+    },
+    {
+      "model": "AdaBoost",
+      "CV macro-F1": 0.8093,
+      "CV sd": 0.0039,
+      "macro_F1": 0.8142,
+      "accuracy": 0.8721,
+      "balanced_acc": 0.7979,
+      "recall_>50K": 0.6554,
+      "precision_>50K": 0.7756,
+      "ROC_AUC": 0.9279,
+      "PR_AUC": 0.8274,
+      "train time (s)": 54.3791,
+      "inference time (s, 9,758 rows)": 0.6556
+    },
+    {
+      "model": "Random forest",
+      "CV macro-F1": 0.8011,
+      "CV sd": 0.0055,
+      "macro_F1": 0.8033,
+      "accuracy": 0.8668,
+      "balanced_acc": 0.7835,
+      "recall_>50K": 0.6237,
+      "precision_>50K": 0.7758,
+      "ROC_AUC": 0.9168,
+      "PR_AUC": 0.8077,
+      "train time (s)": 6.0697,
+      "inference time (s, 9,758 rows)": 0.2387
+    },
+    {
+      "model": "Categorical NB (Q2 reference)",
+      "CV macro-F1": 0.7951,
+      "CV sd": 0.0018,
+      "macro_F1": 0.7971,
+      "accuracy": 0.8373,
+      "balanced_acc": 0.8313,
+      "recall_>50K": 0.8198,
+      "precision_>50K": 0.6213,
+      "ROC_AUC": 0.9207,
+      "PR_AUC": 0.8113,
+      "train time (s)": 0.0534,
+      "inference time (s, 9,758 rows)": 0.0133
+    },
+    {
+      "model": "Decision tree",
+      "CV macro-F1": 0.7927,
+      "CV sd": 0.0048,
+      "macro_F1": 0.7865,
+      "accuracy": 0.8605,
+      "balanced_acc": 0.76,
+      "recall_>50K": 0.5672,
+      "precision_>50K": 0.791,
+      "ROC_AUC": 0.909,
+      "PR_AUC": 0.7848,
+      "train time (s)": 0.3059,
+      "inference time (s, 9,758 rows)": 0.019
+    },
+    {
+      "model": "Logistic Regression (Q2)",
+      "CV macro-F1": 0.7839,
+      "CV sd": 0.0053,
+      "macro_F1": 0.7831,
+      "accuracy": 0.852,
+      "balanced_acc": 0.7665,
+      "recall_>50K": 0.6023,
+      "precision_>50K": 0.732,
+      "ROC_AUC": 0.9082,
+      "PR_AUC": 0.7665,
+      "train time (s)": 0.3901,
+      "inference time (s, 9,758 rows)": 0.0186
+    }
+  ],
+  "importance": [
+    {
+      "feature": "marital_status",
+      "MDI Decision tree": 0.3992,
+      "MDI Random forest": 0.1808,
+      "MDI AdaBoost": 0.1182,
+      "MDI Gradient boosting": 0.356,
+      "PI Decision tree": 0.1097,
+      "PI sd Decision tree": 0.0054,
+      "PI Random forest": 0.0707,
+      "PI sd Random forest": 0.0024,
+      "PI AdaBoost": 0.0877,
+      "PI sd AdaBoost": 0.0027,
+      "PI Gradient boosting": 0.097,
+      "PI sd Gradient boosting": 0.0031,
+      "PI Categorical NB": 0.0106,
+      "PI sd Categorical NB": 0.0027
+    },
+    {
+      "feature": "capital_gain",
+      "MDI Decision tree": 0.1972,
+      "MDI Random forest": 0.159,
+      "MDI AdaBoost": 0.2695,
+      "MDI Gradient boosting": 0.1943,
+      "PI Decision tree": 0.0622,
+      "PI sd Decision tree": 0.0016,
+      "PI Random forest": 0.0569,
+      "PI sd Random forest": 0.0016,
+      "PI AdaBoost": 0.0677,
+      "PI sd AdaBoost": 0.0017,
+      "PI Gradient boosting": 0.0672,
+      "PI sd Gradient boosting": 0.0016,
+      "PI Categorical NB": 0.0478,
+      "PI sd Categorical NB": 0.0013
+    },
+    {
+      "feature": "education_num",
+      "MDI Decision tree": 0.1925,
+      "MDI Random forest": 0.1579,
+      "MDI AdaBoost": 0.1034,
+      "MDI Gradient boosting": 0.1919,
+      "PI Decision tree": 0.0582,
+      "PI sd Decision tree": 0.0026,
+      "PI Random forest": 0.052,
+      "PI sd Random forest": 0.0035,
+      "PI AdaBoost": 0.0478,
+      "PI sd AdaBoost": 0.0047,
+      "PI Gradient boosting": 0.0463,
+      "PI sd Gradient boosting": 0.0038,
+      "PI Categorical NB": 0.0217,
+      "PI sd Categorical NB": 0.0016
+    },
+    {
+      "feature": "age",
+      "MDI Decision tree": 0.0627,
+      "MDI Random forest": 0.124,
+      "MDI AdaBoost": 0.1281,
+      "MDI Gradient boosting": 0.0613,
+      "PI Decision tree": 0.0278,
+      "PI sd Decision tree": 0.0025,
+      "PI Random forest": 0.0336,
+      "PI sd Random forest": 0.0033,
+      "PI AdaBoost": 0.0379,
+      "PI sd AdaBoost": 0.0038,
+      "PI Gradient boosting": 0.0351,
+      "PI sd Gradient boosting": 0.0028,
+      "PI Categorical NB": 0.0196,
+      "PI sd Categorical NB": 0.0035
+    },
+    {
+      "feature": "occupation",
+      "MDI Decision tree": 0.0282,
+      "MDI Random forest": 0.0853,
+      "MDI AdaBoost": 0.0561,
+      "MDI Gradient boosting": 0.0444,
+      "PI Decision tree": 0.0144,
+      "PI sd Decision tree": 0.0015,
+      "PI Random forest": 0.0285,
+      "PI sd Random forest": 0.002,
+      "PI AdaBoost": 0.0288,
+      "PI sd AdaBoost": 0.0029,
+      "PI Gradient boosting": 0.0297,
+      "PI sd Gradient boosting": 0.0024,
+      "PI Categorical NB": 0.0166,
+      "PI sd Categorical NB": 0.0017
+    },
+    {
+      "feature": "capital_loss",
+      "MDI Decision tree": 0.0672,
+      "MDI Random forest": 0.0453,
+      "MDI AdaBoost": 0.1323,
+      "MDI Gradient boosting": 0.0663,
+      "PI Decision tree": 0.0188,
+      "PI sd Decision tree": 0.0014,
+      "PI Random forest": 0.0163,
+      "PI sd Random forest": 0.0013,
+      "PI AdaBoost": 0.0184,
+      "PI sd AdaBoost": 0.0011,
+      "PI Gradient boosting": 0.0215,
+      "PI sd Gradient boosting": 0.0012,
+      "PI Categorical NB": 0.0188,
+      "PI sd Categorical NB": 0.0012
+    },
+    {
+      "feature": "hours_per_week",
+      "MDI Decision tree": 0.0375,
+      "MDI Random forest": 0.074,
+      "MDI AdaBoost": 0.0679,
+      "MDI Gradient boosting": 0.0438,
+      "PI Decision tree": 0.0125,
+      "PI sd Decision tree": 0.0012,
+      "PI Random forest": 0.0153,
+      "PI sd Random forest": 0.0024,
+      "PI AdaBoost": 0.014,
+      "PI sd AdaBoost": 0.0014,
+      "PI Gradient boosting": 0.0167,
+      "PI sd Gradient boosting": 0.0021,
+      "PI Categorical NB": 0.0056,
+      "PI sd Categorical NB": 0.0022
+    },
+    {
+      "feature": "relationship",
+      "MDI Decision tree": 0.0061,
+      "MDI Random forest": 0.1074,
+      "MDI AdaBoost": 0.0371,
+      "MDI Gradient boosting": 0.0098,
+      "PI Decision tree": 0.001,
+      "PI sd Decision tree": 0.0004,
+      "PI Random forest": 0.0143,
+      "PI sd Random forest": 0.0014,
+      "PI AdaBoost": 0.008,
+      "PI sd AdaBoost": 0.0024,
+      "PI Gradient boosting": 0.0107,
+      "PI sd Gradient boosting": 0.0018,
+      "PI Categorical NB": 0.0149,
+      "PI sd Categorical NB": 0.0026
+    },
+    {
+      "feature": "workclass",
+      "MDI Decision tree": 0.0038,
+      "MDI Random forest": 0.0367,
+      "MDI AdaBoost": 0.0254,
+      "MDI Gradient boosting": 0.0143,
+      "PI Decision tree": 0.0029,
+      "PI sd Decision tree": 0.0009,
+      "PI Random forest": 0.0078,
+      "PI sd Random forest": 0.0015,
+      "PI AdaBoost": 0.0051,
+      "PI sd AdaBoost": 0.0011,
+      "PI Gradient boosting": 0.0053,
+      "PI sd Gradient boosting": 0.0013,
+      "PI Categorical NB": 0.0023,
+      "PI sd Categorical NB": 0.0013
+    },
+    {
+      "feature": "sex",
+      "MDI Decision tree": 0.0019,
+      "MDI Random forest": 0.0094,
+      "MDI AdaBoost": 0.0066,
+      "MDI Gradient boosting": 0.0035,
+      "PI Decision tree": 0.0,
+      "PI sd Decision tree": 0.0,
+      "PI Random forest": 0.0012,
+      "PI sd Random forest": 0.0008,
+      "PI AdaBoost": 0.0033,
+      "PI sd AdaBoost": 0.0012,
+      "PI Gradient boosting": 0.004,
+      "PI sd Gradient boosting": 0.0014,
+      "PI Categorical NB": -0.0055,
+      "PI sd Categorical NB": 0.0014
+    },
+    {
+      "feature": "native_country",
+      "MDI Decision tree": 0.0017,
+      "MDI Random forest": 0.0096,
+      "MDI AdaBoost": 0.0458,
+      "MDI Gradient boosting": 0.011,
+      "PI Decision tree": -0.0001,
+      "PI sd Decision tree": 0.0008,
+      "PI Random forest": -0.0001,
+      "PI sd Random forest": 0.0005,
+      "PI AdaBoost": 0.0003,
+      "PI sd AdaBoost": 0.0007,
+      "PI Gradient boosting": 0.0008,
+      "PI sd Gradient boosting": 0.0008,
+      "PI Categorical NB": 0.0014,
+      "PI sd Categorical NB": 0.0009
+    },
+    {
+      "feature": "race",
+      "MDI Decision tree": 0.0021,
+      "MDI Random forest": 0.0107,
+      "MDI AdaBoost": 0.0095,
+      "MDI Gradient boosting": 0.0033,
+      "PI Decision tree": 0.0,
+      "PI sd Decision tree": 0.0,
+      "PI Random forest": -0.0011,
+      "PI sd Random forest": 0.0008,
+      "PI AdaBoost": -0.0001,
+      "PI sd AdaBoost": 0.0008,
+      "PI Gradient boosting": 0.0,
+      "PI sd Gradient boosting": 0.0009,
+      "PI Categorical NB": 0.0015,
+      "PI sd Categorical NB": 0.0007
+    }
+  ],
+  "mdi_pi_rank_corr": {
+    "Decision tree": 0.977,
+    "Random forest": 0.923,
+    "AdaBoost": 0.818,
+    "Gradient boosting": 0.944
+  },
+  "noise_check": [
+    {
+      "model": "Random forest",
+      "feature": "fnlwgt",
+      "MDI share": "0.0855",
+      "MDI rank (of 14)": "6.0",
+      "PI (\u0394 val macro-F1)": "0.0007",
+      "PI sd": "0.0016",
+      "PI rank (of 14)": "11.0",
+      "features with lower MDI": "noise, occupation, hours_per_week, capital_loss, workclass, sex, race, native_country"
+    },
+    {
+      "model": "Random forest",
+      "feature": "noise",
+      "MDI share": "0.0837",
+      "MDI rank (of 14)": "7.0",
+      "PI (\u0394 val macro-F1)": "0.0006",
+      "PI sd": "0.0013",
+      "PI rank (of 14)": "12.0",
+      "features with lower MDI": "occupation, hours_per_week, capital_loss, workclass, sex, race, native_country"
+    },
+    {
+      "model": "Random forest",
+      "feature": "(validation macro-F1 with the two extra columns)",
+      "MDI share": NaN,
+      "MDI rank (of 14)": NaN,
+      "PI (\u0394 val macro-F1)": "0.8013",
+      "PI sd": NaN,
+      "PI rank (of 14)": NaN,
+      "features with lower MDI": NaN
+    },
+    {
+      "model": "Gradient boosting",
+      "feature": "fnlwgt",
+      "MDI share": "0.0188",
+      "MDI rank (of 14)": "8.0",
+      "PI (\u0394 val macro-F1)": "-0.0006",
+      "PI sd": "0.0011",
+      "PI rank (of 14)": "13.0",
+      "features with lower MDI": "noise, workclass, native_country, relationship, race, sex"
+    },
+    {
+      "model": "Gradient boosting",
+      "feature": "noise",
+      "MDI share": "0.0157",
+      "MDI rank (of 14)": "9.0",
+      "PI (\u0394 val macro-F1)": "-0.0005",
+      "PI sd": "0.0005",
+      "PI rank (of 14)": "12.0",
+      "features with lower MDI": "workclass, native_country, relationship, race, sex"
+    },
+    {
+      "model": "Gradient boosting",
+      "feature": "(validation macro-F1 with the two extra columns)",
+      "MDI share": NaN,
+      "MDI rank (of 14)": NaN,
+      "PI (\u0394 val macro-F1)": "0.815",
+      "PI sd": NaN,
+      "PI rank (of 14)": NaN,
+      "features with lower MDI": NaN
+    }
+  ],
+  "group_permutation": [
+    {
+      "model": "Random forest",
+      "permuted": "relationship",
+      "\u0394 val macro-F1": 0.014,
+      "sd": 0.0029
+    },
+    {
+      "model": "Random forest",
+      "permuted": "marital_status",
+      "\u0394 val macro-F1": 0.0718,
+      "sd": 0.0035
+    },
+    {
+      "model": "Random forest",
+      "permuted": "sex",
+      "\u0394 val macro-F1": 0.0011,
+      "sd": 0.0009
+    },
+    {
+      "model": "Random forest",
+      "permuted": "relationship + marital_status",
+      "\u0394 val macro-F1": 0.1104,
+      "sd": 0.0046
+    },
+    {
+      "model": "Random forest",
+      "permuted": "relationship + marital_status + sex",
+      "\u0394 val macro-F1": 0.1136,
+      "sd": 0.0045
+    },
+    {
+      "model": "Gradient boosting",
+      "permuted": "relationship",
+      "\u0394 val macro-F1": 0.0101,
+      "sd": 0.0012
+    },
+    {
+      "model": "Gradient boosting",
+      "permuted": "marital_status",
+      "\u0394 val macro-F1": 0.0998,
+      "sd": 0.0042
+    },
+    {
+      "model": "Gradient boosting",
+      "permuted": "sex",
+      "\u0394 val macro-F1": 0.004,
+      "sd": 0.0013
+    },
+    {
+      "model": "Gradient boosting",
+      "permuted": "relationship + marital_status",
+      "\u0394 val macro-F1": 0.1064,
+      "sd": 0.0038
+    },
+    {
+      "model": "Gradient boosting",
+      "permuted": "relationship + marital_status + sex",
+      "\u0394 val macro-F1": 0.1138,
+      "sd": 0.0038
+    },
+    {
+      "model": "Categorical NB",
+      "permuted": "relationship",
+      "\u0394 val macro-F1": 0.0131,
+      "sd": 0.0022
+    },
+    {
+      "model": "Categorical NB",
+      "permuted": "marital_status",
+      "\u0394 val macro-F1": 0.0091,
+      "sd": 0.0024
+    },
+    {
+      "model": "Categorical NB",
+      "permuted": "sex",
+      "\u0394 val macro-F1": -0.005,
+      "sd": 0.0012
+    },
+    {
+      "model": "Categorical NB",
+      "permuted": "relationship + marital_status",
+      "\u0394 val macro-F1": 0.0827,
+      "sd": 0.003
+    },
+    {
+      "model": "Categorical NB",
+      "permuted": "relationship + marital_status + sex",
+      "\u0394 val macro-F1": 0.0995,
+      "sd": 0.0025
+    }
+  ],
+  "onehot_dilution": [
+    {
+      "feature": "marital_status",
+      "columns": 7,
+      "MDI_sum": 0.1808,
+      "MDI_max_column": 0.1552,
+      "rank by sum": 1,
+      "rank of best single column (of 91)": 3
+    },
+    {
+      "feature": "capital_gain",
+      "columns": 1,
+      "MDI_sum": 0.159,
+      "MDI_max_column": 0.159,
+      "rank by sum": 2,
+      "rank of best single column (of 91)": 1
+    },
+    {
+      "feature": "education_num",
+      "columns": 1,
+      "MDI_sum": 0.1579,
+      "MDI_max_column": 0.1579,
+      "rank by sum": 3,
+      "rank of best single column (of 91)": 2
+    },
+    {
+      "feature": "age",
+      "columns": 1,
+      "MDI_sum": 0.124,
+      "MDI_max_column": 0.124,
+      "rank by sum": 4,
+      "rank of best single column (of 91)": 4
+    },
+    {
+      "feature": "relationship",
+      "columns": 6,
+      "MDI_sum": 0.1074,
+      "MDI_max_column": 0.0852,
+      "rank by sum": 5,
+      "rank of best single column (of 91)": 5
+    },
+    {
+      "feature": "occupation",
+      "columns": 15,
+      "MDI_sum": 0.0853,
+      "MDI_max_column": 0.0239,
+      "rank by sum": 6,
+      "rank of best single column (of 91)": 8
+    },
+    {
+      "feature": "hours_per_week",
+      "columns": 1,
+      "MDI_sum": 0.074,
+      "MDI_max_column": 0.074,
+      "rank by sum": 7,
+      "rank of best single column (of 91)": 6
+    },
+    {
+      "feature": "capital_loss",
+      "columns": 1,
+      "MDI_sum": 0.0453,
+      "MDI_max_column": 0.0453,
+      "rank by sum": 8,
+      "rank of best single column (of 91)": 7
+    },
+    {
+      "feature": "workclass",
+      "columns": 9,
+      "MDI_sum": 0.0367,
+      "MDI_max_column": 0.0099,
+      "rank by sum": 9,
+      "rank of best single column (of 91)": 12
+    },
+    {
+      "feature": "race",
+      "columns": 5,
+      "MDI_sum": 0.0107,
+      "MDI_max_column": 0.0052,
+      "rank by sum": 10,
+      "rank of best single column (of 91)": 19
+    },
+    {
+      "feature": "native_country",
+      "columns": 42,
+      "MDI_sum": 0.0096,
+      "MDI_max_column": 0.0057,
+      "rank by sum": 11,
+      "rank of best single column (of 91)": 17
+    },
+    {
+      "feature": "sex",
+      "columns": 2,
+      "MDI_sum": 0.0094,
+      "MDI_max_column": 0.0052,
+      "rank by sum": 12,
+      "rank of best single column (of 91)": 18
+    }
+  ]
+}

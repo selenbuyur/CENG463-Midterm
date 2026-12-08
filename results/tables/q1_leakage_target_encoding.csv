@@ -1,0 +1,5 @@
+procedure,CV ROC-AUC,CV macro-F1,validation ROC-AUC,validation macro-F1
+"Reference: Q1(c) pipeline, no key feature",0.9063,0.7836,0.9084,0.7844
+VALID: target encoding fitted inside the training fold,0.9068,0.7832,0.9088,0.7828
+INVALID: target encoding computed on all rows (labels leak),0.9861,0.9152,0.9865,0.9151
+"INVALID model, new rows encoded with training labels only (deployment reality)",,,0.8192,0.6886

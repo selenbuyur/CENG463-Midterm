@@ -1,0 +1,16 @@
+\begin{table}
+\label{tab:q4_rf_max_features_curve}
+\begin{tabular}{lrrrr}
+\toprule
+max\_features & train\_f1 & val\_f1 & mean single-tree val\_f1 & val ROC-AUC \\
+\midrule
+1 & 0.5529 & 0.5494 & 0.5840 & 0.9075 \\
+3 & 0.7721 & 0.7643 & 0.7017 & 0.9118 \\
+9 (sqrt) & 0.8212 & 0.8010 & 0.7659 & 0.9196 \\
+18 & 0.8520 & 0.8044 & 0.7702 & 0.9190 \\
+30 & 0.8708 & 0.8034 & 0.7653 & 0.9166 \\
+55 & 0.8877 & 0.7971 & 0.7605 & 0.9129 \\
+91 (bagging) & 0.8977 & 0.7984 & 0.7578 & 0.9102 \\
+\bottomrule
+\end{tabular}
+\end{table}

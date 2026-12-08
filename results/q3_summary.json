@@ -1,0 +1,455 @@
+{
+  "rows": 398,
+  "missing_horsepower": 6,
+  "duplicates": 0,
+  "vif": {
+    "displacement": 19.75,
+    "cylinders": 10.59,
+    "weight": 10.52,
+    "horsepower": 9.0,
+    "acceleration": 2.55,
+    "model_year": 1.24
+  },
+  "n_train": 238,
+  "n_val": 80,
+  "n_test": 80,
+  "cv_summary": [
+    {
+      "model": "Dummy (mean)",
+      "best hyperparameters": "-",
+      "CV RMSE (mpg)": 7.7364,
+      "CV RMSE std": 0.5936,
+      "CV MAE (mpg)": 6.5371,
+      "CV R2": -0.0306,
+      "time (s)": 0.6373
+    },
+    {
+      "model": "OLS",
+      "best hyperparameters": "-",
+      "CV RMSE (mpg)": 3.3964,
+      "CV RMSE std": 0.2939,
+      "CV MAE (mpg)": 2.6902,
+      "CV R2": 0.7971,
+      "time (s)": 0.667
+    },
+    {
+      "model": "Ridge",
+      "best hyperparameters": "alpha=0.4894",
+      "CV RMSE (mpg)": 3.394,
+      "CV RMSE std": 0.2901,
+      "CV MAE (mpg)": 2.6811,
+      "CV R2": 0.7975,
+      "time (s)": 17.245
+    },
+    {
+      "model": "Lasso",
+      "best hyperparameters": "alpha=0.0174",
+      "CV RMSE (mpg)": 3.3903,
+      "CV RMSE std": 0.2926,
+      "CV MAE (mpg)": 2.6675,
+      "CV R2": 0.798,
+      "time (s)": 17.7185
+    },
+    {
+      "model": "Polynomial-2 Ridge",
+      "best hyperparameters": "alpha=3.9811",
+      "CV RMSE (mpg)": 2.9312,
+      "CV RMSE std": 0.3213,
+      "CV MAE (mpg)": 2.1645,
+      "CV R2": 0.8469,
+      "time (s)": 17.7009
+    },
+    {
+      "model": "Decision tree",
+      "best hyperparameters": "max_depth=6, min_samples_leaf=10",
+      "CV RMSE (mpg)": 3.4267,
+      "CV RMSE std": 0.4589,
+      "CV MAE (mpg)": 2.5095,
+      "CV R2": 0.7927,
+      "time (s)": 17.4356
+    },
+    {
+      "model": "Random forest",
+      "best hyperparameters": "max_features=0.5, min_samples_leaf=1",
+      "CV RMSE (mpg)": 2.9821,
+      "CV RMSE std": 0.4716,
+      "CV MAE (mpg)": 2.0943,
+      "CV R2": 0.8428,
+      "time (s)": 172.5135
+    }
+  ],
+  "bias_variance": [
+    {
+      "max_depth": 1,
+      "bias^2 (+noise)": 22.05,
+      "variance": 4.173,
+      "expected MSE": 26.223
+    },
+    {
+      "max_depth": 2,
+      "bias^2 (+noise)": 12.835,
+      "variance": 6.308,
+      "expected MSE": 19.142
+    },
+    {
+      "max_depth": 3,
+      "bias^2 (+noise)": 7.819,
+      "variance": 5.2,
+      "expected MSE": 13.019
+    },
+    {
+      "max_depth": 4,
+      "bias^2 (+noise)": 7.066,
+      "variance": 5.678,
+      "expected MSE": 12.743
+    },
+    {
+      "max_depth": 6,
+      "bias^2 (+noise)": 6.894,
+      "variance": 6.917,
+      "expected MSE": 13.811
+    },
+    {
+      "max_depth": 8,
+      "bias^2 (+noise)": 6.887,
+      "variance": 7.862,
+      "expected MSE": 14.749
+    },
+    {
+      "max_depth": 12,
+      "bias^2 (+noise)": 7.058,
+      "variance": 8.191,
+      "expected MSE": 15.249
+    },
+    {
+      "max_depth": "None",
+      "bias^2 (+noise)": 6.75,
+      "variance": 8.09,
+      "expected MSE": 14.84
+    }
+  ],
+  "ridge_alpha": 0.4893900918477494,
+  "lasso_alpha": 0.01743328822199989,
+  "coefficient_stability": [
+    {
+      "index": "cylinders",
+      "OLS coef SD": 0.728,
+      "Ridge coef SD": 0.697,
+      "Lasso coef SD": 0.669,
+      "OLS sign flips (%)": 6.0,
+      "Lasso zero (%)": 6.667,
+      "VIF": 10.587
+    },
+    {
+      "index": "displacement",
+      "OLS coef SD": 1.191,
+      "Ridge coef SD": 1.111,
+      "Lasso coef SD": 1.129,
+      "OLS sign flips (%)": 0.0,
+      "Lasso zero (%)": 0.333,
+      "VIF": 19.748
+    },
+    {
+      "index": "horsepower",
+      "OLS coef SD": 0.615,
+      "Ridge coef SD": 0.6,
+      "Lasso coef SD": 0.5,
+      "OLS sign flips (%)": 37.333,
+      "Lasso zero (%)": 17.667,
+      "VIF": 9.003
+    },
+    {
+      "index": "weight",
+      "OLS coef SD": 0.778,
+      "Ridge coef SD": 0.741,
+      "Lasso coef SD": 0.751,
+      "OLS sign flips (%)": 0.0,
+      "Lasso zero (%)": 0.0,
+      "VIF": 10.523
+    },
+    {
+      "index": "acceleration",
+      "OLS coef SD": 0.405,
+      "Ridge coef SD": 0.401,
+      "Lasso coef SD": 0.373,
+      "OLS sign flips (%)": 17.0,
+      "Lasso zero (%)": 7.667,
+      "VIF": 2.553
+    },
+    {
+      "index": "model_year",
+      "OLS coef SD": 0.277,
+      "Ridge coef SD": 0.276,
+      "Lasso coef SD": 0.274,
+      "OLS sign flips (%)": 0.0,
+      "Lasso zero (%)": 0.0,
+      "VIF": 1.244
+    },
+    {
+      "index": "origin_japan",
+      "OLS coef SD": 0.841,
+      "Ridge coef SD": 0.819,
+      "Lasso coef SD": 0.704,
+      "OLS sign flips (%)": 36.333,
+      "Lasso zero (%)": 20.667,
+      "VIF": NaN
+    },
+    {
+      "index": "origin_usa",
+      "OLS coef SD": 0.918,
+      "Ridge coef SD": 0.891,
+      "Lasso coef SD": 0.869,
+      "OLS sign flips (%)": 0.333,
+      "Lasso zero (%)": 0.667,
+      "VIF": NaN
+    }
+  ],
+  "penalty_strength": [
+    {
+      "model": "OLS",
+      "CV RMSE (mpg)": 3.3964,
+      "mean bootstrap SD (size group)": 0.8293,
+      "sign flips displacement (%)": 0.0,
+      "sign flips horsepower (%)": 37.3333,
+      "coef cylinders": -1.257,
+      "coef displacement": 3.8544,
+      "coef horsepower": -0.1327,
+      "coef weight": -6.997,
+      "selected cylinders (%)": NaN,
+      "selected displacement (%)": NaN,
+      "selected horsepower (%)": NaN,
+      "selected weight (%)": NaN
+    },
+    {
+      "model": "Ridge \u03b1=0.489 (CV-optimal)",
+      "CV RMSE (mpg)": 3.394,
+      "mean bootstrap SD (size group)": 0.7884,
+      "sign flips displacement (%)": 0.0,
+      "sign flips horsepower (%)": 34.6667,
+      "coef cylinders": -1.1487,
+      "coef displacement": 3.4759,
+      "coef horsepower": -0.1723,
+      "coef weight": -6.744,
+      "selected cylinders (%)": NaN,
+      "selected displacement (%)": NaN,
+      "selected horsepower (%)": NaN,
+      "selected weight (%)": NaN
+    },
+    {
+      "model": "Ridge \u03b1=10",
+      "CV RMSE (mpg)": 3.4796,
+      "mean bootstrap SD (size group)": 0.45,
+      "sign flips displacement (%)": 13.0,
+      "sign flips horsepower (%)": 6.3333,
+      "coef cylinders": -0.6276,
+      "coef displacement": 0.6246,
+      "coef horsepower": -0.647,
+      "coef weight": -4.4234,
+      "selected cylinders (%)": NaN,
+      "selected displacement (%)": NaN,
+      "selected horsepower (%)": NaN,
+      "selected weight (%)": NaN
+    },
+    {
+      "model": "Ridge \u03b1=100",
+      "CV RMSE (mpg)": 3.8116,
+      "mean bootstrap SD (size group)": 0.1285,
+      "sign flips displacement (%)": 0.0,
+      "sign flips horsepower (%)": 0.0,
+      "coef cylinders": -1.0088,
+      "coef displacement": -1.0124,
+      "coef horsepower": -1.0637,
+      "coef weight": -1.9896,
+      "selected cylinders (%)": NaN,
+      "selected displacement (%)": NaN,
+      "selected horsepower (%)": NaN,
+      "selected weight (%)": NaN
+    },
+    {
+      "model": "Lasso \u03b1=0.0174 (CV-optimal)",
+      "CV RMSE (mpg)": 3.3903,
+      "mean bootstrap SD (size group)": 0.7636,
+      "sign flips displacement (%)": 0.0,
+      "sign flips horsepower (%)": 27.3333,
+      "coef cylinders": -0.8547,
+      "coef displacement": 2.848,
+      "coef horsepower": -0.0436,
+      "coef weight": -6.5947,
+      "selected cylinders (%)": 93.3333,
+      "selected displacement (%)": 99.6667,
+      "selected horsepower (%)": 82.3333,
+      "selected weight (%)": 100.0
+    },
+    {
+      "model": "Lasso \u03b1=0.1",
+      "CV RMSE (mpg)": 3.4227,
+      "mean bootstrap SD (size group)": 0.2981,
+      "sign flips displacement (%)": NaN,
+      "sign flips horsepower (%)": NaN,
+      "coef cylinders": -0.0,
+      "coef displacement": 0.0,
+      "coef horsepower": -0.0,
+      "coef weight": -5.1583,
+      "selected cylinders (%)": 34.0,
+      "selected displacement (%)": 27.3333,
+      "selected horsepower (%)": 28.3333,
+      "selected weight (%)": 100.0
+    },
+    {
+      "model": "Lasso \u03b1=0.5",
+      "CV RMSE (mpg)": 3.5003,
+      "mean bootstrap SD (size group)": 0.2357,
+      "sign flips displacement (%)": NaN,
+      "sign flips horsepower (%)": NaN,
+      "coef cylinders": -0.0,
+      "coef displacement": -0.0,
+      "coef horsepower": -0.0,
+      "coef weight": -5.2248,
+      "selected cylinders (%)": 41.6667,
+      "selected displacement (%)": 2.6667,
+      "selected horsepower (%)": 28.0,
+      "selected weight (%)": 100.0
+    }
+  ],
+  "lasso_drop_order": {
+    "origin_japan": 0.0106,
+    "horsepower": 0.024,
+    "displacement": 0.081,
+    "acceleration": 0.2234,
+    "origin_usa": 0.2737,
+    "cylinders": 0.3353,
+    "model_year": 3.1255,
+    "weight": 5.7454
+  },
+  "validation_metrics": [
+    {
+      "model": "Random forest",
+      "validation MAE (mpg)": 1.9167,
+      "validation RMSE (mpg)": 2.5205,
+      "validation R2": 0.8964,
+      "CV RMSE (mpg)": 2.9821,
+      "CV RMSE std": 0.4716,
+      "CV MAE (mpg)": 2.0943,
+      "CV R2": 0.8428
+    },
+    {
+      "model": "Polynomial-2 Ridge",
+      "validation MAE (mpg)": 1.9156,
+      "validation RMSE (mpg)": 2.7349,
+      "validation R2": 0.878,
+      "CV RMSE (mpg)": 2.9312,
+      "CV RMSE std": 0.3213,
+      "CV MAE (mpg)": 2.1645,
+      "CV R2": 0.8469
+    },
+    {
+      "model": "Lasso",
+      "validation MAE (mpg)": 2.432,
+      "validation RMSE (mpg)": 3.1939,
+      "validation R2": 0.8336,
+      "CV RMSE (mpg)": 3.3903,
+      "CV RMSE std": 0.2926,
+      "CV MAE (mpg)": 2.6675,
+      "CV R2": 0.798
+    },
+    {
+      "model": "Ridge",
+      "validation MAE (mpg)": 2.439,
+      "validation RMSE (mpg)": 3.205,
+      "validation R2": 0.8325,
+      "CV RMSE (mpg)": 3.394,
+      "CV RMSE std": 0.2901,
+      "CV MAE (mpg)": 2.6811,
+      "CV R2": 0.7975
+    },
+    {
+      "model": "OLS",
+      "validation MAE (mpg)": 2.4446,
+      "validation RMSE (mpg)": 3.212,
+      "validation R2": 0.8318,
+      "CV RMSE (mpg)": 3.3964,
+      "CV RMSE std": 0.2939,
+      "CV MAE (mpg)": 2.6902,
+      "CV R2": 0.7971
+    },
+    {
+      "model": "Decision tree",
+      "validation MAE (mpg)": 2.5897,
+      "validation RMSE (mpg)": 3.3986,
+      "validation R2": 0.8116,
+      "CV RMSE (mpg)": 3.4267,
+      "CV RMSE std": 0.4589,
+      "CV MAE (mpg)": 2.5095,
+      "CV R2": 0.7927
+    },
+    {
+      "model": "Dummy (mean)",
+      "validation MAE (mpg)": 6.5169,
+      "validation RMSE (mpg)": 7.831,
+      "validation R2": -0.0,
+      "CV RMSE (mpg)": 7.7364,
+      "CV RMSE std": 0.5936,
+      "CV MAE (mpg)": 6.5371,
+      "CV R2": -0.0306
+    }
+  ],
+  "oof_diesel": [
+    {
+      "diesel": false,
+      "n": 235,
+      "mean_resid": -0.118,
+      "mean_abs_resid": 1.993
+    },
+    {
+      "diesel": true,
+      "n": 3,
+      "mean_resid": 13.068,
+      "mean_abs_resid": 13.068
+    }
+  ],
+  "selected_model": "Random forest",
+  "test_metrics": [
+    {
+      "model": "Random forest",
+      "test MAE (mpg)": 1.9747,
+      "test RMSE (mpg)": 2.6111,
+      "test R2": 0.8942
+    },
+    {
+      "model": "Polynomial-2 Ridge",
+      "test MAE (mpg)": 1.9609,
+      "test RMSE (mpg)": 2.7574,
+      "test R2": 0.882
+    },
+    {
+      "model": "Lasso",
+      "test MAE (mpg)": 2.4877,
+      "test RMSE (mpg)": 3.4806,
+      "test R2": 0.812
+    },
+    {
+      "model": "Ridge",
+      "test MAE (mpg)": 2.5158,
+      "test RMSE (mpg)": 3.5048,
+      "test R2": 0.8093
+    },
+    {
+      "model": "OLS",
+      "test MAE (mpg)": 2.5416,
+      "test RMSE (mpg)": 3.5442,
+      "test R2": 0.805
+    },
+    {
+      "model": "Decision tree",
+      "test MAE (mpg)": 2.6645,
+      "test RMSE (mpg)": 3.7414,
+      "test R2": 0.7827
+    },
+    {
+      "model": "Dummy (mean)",
+      "test MAE (mpg)": 6.63,
+      "test RMSE (mpg)": 8.0277,
+      "test R2": -0.0003
+    }
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "frozen_at": "2026-12-04 14:49:24",
+  "candidates": {
+    "Logistic Regression": "LogisticRegression(C=10, max_iter=5000, random_state=463)",
+    "Categorical NB": "CategoricalNB(alpha=0.001)",
+    "Decision tree": "DecisionTreeClassifier(ccp_alpha=0.0003, criterion='entropy', random_state=463)",
+    "Random forest": "RandomForestClassifier(max_features=0.33, min_samples_leaf=3, n_estimators=300,\n                       n_jobs=-1, random_state=463)",
+    "Gradient boosting": "GradientBoostingClassifier(learning_rate=0.05, max_depth=5, n_estimators=406,\n                           random_state=463)"
+  },
+  "training_data": "train partition only (29,274 rows), preprocessing fitted on it",
+  "decision_threshold": 0.5,
+  "selection_rule": "highest weighted multi-criteria score (Q5d)",
+  "weights": {
+    "performance": 0.35,
+    "robustness": 0.2,
+    "interpretability": 0.2,
+    "training cost": 0.05,
+    "inference cost": 0.05,
+    "implementation": 0.15
+  },
+  "interpretability_scores": {
+    "Logistic Regression": 4,
+    "Categorical NB": 4,
+    "Decision tree": 5,
+    "Random forest": 2,
+    "Gradient boosting": 2
+  },
+  "implementation_scores": {
+    "Logistic Regression": 5,
+    "Categorical NB": 3,
+    "Decision tree": 4,
+    "Random forest": 4,
+    "Gradient boosting": 3
+  },
+  "selected_model": "Logistic Regression",
+  "validation_macro_F1": {
+    "Logistic Regression": 0.7831,
+    "Categorical NB": 0.7971,
+    "Decision tree": 0.7863,
+    "Random forest": 0.8033,
+    "Gradient boosting": 0.8193
+  }
+}

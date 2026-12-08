@@ -1,0 +1,17 @@
+\begin{table}
+\label{tab:q4_small_tree_leaves}
+\begin{tabular}{rlrrlrr}
+\toprule
+leaf & rule & train rows & P(>50K) train & prediction & validation rows & P(>50K) validation \\
+\midrule
+3 & marital\_status = Married-civ-spouse: no  AND  capital\_gain <= 7139.5  AND  education\_num <= 12.5 & 12496 & 0.0240 & <=50K & 4167 & 0.0240 \\
+10 & marital\_status = Married-civ-spouse: yes  AND  education\_num <= 12.5  AND  capital\_gain <= 5095.5 & 8978 & 0.2960 & <=50K & 2958 & 0.2980 \\
+13 & marital\_status = Married-civ-spouse: yes  AND  education\_num > 12.5  AND  capital\_gain <= 5095.5 & 3378 & 0.6690 & >50K & 1134 & 0.6720 \\
+4 & marital\_status = Married-civ-spouse: no  AND  capital\_gain <= 7139.5  AND  education\_num > 12.5 & 3073 & 0.1530 & <=50K & 1045 & 0.1340 \\
+14 & marital\_status = Married-civ-spouse: yes  AND  education\_num > 12.5  AND  capital\_gain > 5095.5 & 606 & 0.9980 & >50K & 204 & 0.9950 \\
+11 & marital\_status = Married-civ-spouse: yes  AND  education\_num <= 12.5  AND  capital\_gain > 5095.5 & 463 & 0.9780 & >50K & 153 & 0.9930 \\
+7 & marital\_status = Married-civ-spouse: no  AND  capital\_gain > 7139.5  AND  age > 20 & 276 & 0.9710 & >50K & 97 & 0.9900 \\
+6 & marital\_status = Married-civ-spouse: no  AND  capital\_gain > 7139.5  AND  age <= 20 & 4 & 0.0000 & <=50K & 0 & NaN \\
+\bottomrule
+\end{tabular}
+\end{table}

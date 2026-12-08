@@ -1,0 +1,21 @@
+segment,rows,error rate,FNR,FPR
+married (civ./AF spouse) = True,4459,0.306,0.11,0.466
+married (civ./AF spouse) = False,5299,0.042,0.602,0.005
+education >= Bachelors (education_num >= 13) = True,2442,0.178,0.104,0.245
+education >= Bachelors (education_num >= 13) = False,7316,0.158,0.256,0.139
+education <= HS-grad (education_num <= 9) = True,4455,0.144,0.271,0.125
+education <= HS-grad (education_num <= 9) = False,5303,0.179,0.151,0.193
+capital_gain > 0 = True,816,0.029,0.027,0.033
+capital_gain > 0 = False,8942,0.175,0.223,0.163
+hours_per_week >= 45 = True,2658,0.249,0.107,0.343
+hours_per_week >= 45 = False,7100,0.131,0.241,0.106
+hours_per_week < 35 (part-time) = True,1652,0.065,0.5,0.029
+hours_per_week < 35 (part-time) = False,8106,0.183,0.162,0.19
+age < 30 = True,2876,0.047,0.421,0.027
+age < 30 = False,6882,0.211,0.164,0.233
+female = True,3254,0.059,0.47,0.014
+female = False,6504,0.214,0.134,0.251
+occupation Exec-managerial / Prof-specialty = True,2427,0.19,0.106,0.265
+occupation Exec-managerial / Prof-specialty = False,7331,0.154,0.251,0.135
+occupation missing = True,522,0.067,0.569,0.013
+occupation missing = False,9236,0.168,0.172,0.167

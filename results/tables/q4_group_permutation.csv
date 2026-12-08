@@ -1,0 +1,16 @@
+model,permuted,Δ val macro-F1,sd
+Random forest,relationship,0.014,0.00294
+Random forest,marital_status,0.07178,0.00351
+Random forest,sex,0.00109,0.00091
+Random forest,relationship + marital_status,0.11037,0.0046
+Random forest,relationship + marital_status + sex,0.11357,0.00448
+Gradient boosting,relationship,0.01012,0.00121
+Gradient boosting,marital_status,0.09981,0.00416
+Gradient boosting,sex,0.00395,0.00135
+Gradient boosting,relationship + marital_status,0.10642,0.00382
+Gradient boosting,relationship + marital_status + sex,0.1138,0.00379
+Categorical NB,relationship,0.0131,0.00215
+Categorical NB,marital_status,0.0091,0.00239
+Categorical NB,sex,-0.00503,0.00122
+Categorical NB,relationship + marital_status,0.08265,0.00302
+Categorical NB,relationship + marital_status + sex,0.09949,0.00254

@@ -1,0 +1,13 @@
+validation row id,outcome,top_terms
+38514,FN,"age -12.21, relationship -3.01, occupation -2.03"
+36014,FN,"capital_gain -8.93, hours_per_week -1.44, marital_status -1.05"
+23273,FN,"age -3.60, relationship -3.01, occupation -2.03"
+48473,FN,"capital_loss -8.46, hours_per_week -1.55, occupation -1.06"
+41464,FN,"workclass -8.32, occupation -1.43, hours_per_week +0.98"
+16520,FP,"capital_gain +3.99, education_num +1.37, relationship +0.94"
+17124,FP,"capital_gain +3.18, education_num +1.37, occupation +1.08"
+34808,FP,"education_num +2.27, workclass +1.39, hours_per_week +1.11"
+5123,FP,"capital_loss +4.13, education_num +1.37, hours_per_week +1.11"
+6232,FP,"capital_gain +3.21, occupation +0.97, relationship +0.94"
+40995,FN,"hours_per_week -1.61, relationship +0.94, marital_status +0.94"
+44205,FN,"relationship +0.94, marital_status +0.94, occupation -0.70"

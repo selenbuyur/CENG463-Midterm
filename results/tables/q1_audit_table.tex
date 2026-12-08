@@ -1,0 +1,25 @@
+\begin{table}
+\label{tab:q1_audit_table}
+\begin{tabular}{llrrrlll}
+\toprule
+column & kind & unique & missing & missing\_\% & role & notes & action \\
+\midrule
+age & numeric (integer, years) & 74 & 0 & 0.0000 & feature & range 17-90; 90 is a top-code & median impute + standardise \\
+workclass & nominal & 8 & 2799 & 5.7300 & feature & informative missingness; 'Never-worked' -> occupation missing & impute 'Missing' + one-hot \\
+fnlwgt & numeric (census sampling weight) & 28523 & 0 & 0.0000 & dropped & sampling weight, corr\textasciitilde 0 with target & dropped \\
+education & ordinal (as text) & 16 & 0 & 0.0000 & dropped & duplicate of education\_num & dropped \\
+education\_num & ordinal (integer code 1-16) & 16 & 0 & 0.0000 & feature & ordinal 1-16 & median impute + standardise \\
+marital\_status & nominal & 7 & 0 & 0.0000 & feature & - & impute 'Missing' + one-hot \\
+occupation & nominal & 14 & 2809 & 5.7500 & feature & informative missingness & impute 'Missing' + one-hot \\
+relationship & nominal & 6 & 0 & 0.0000 & feature & encodes sex for spouses; 4 inconsistent rows & impute 'Missing' + one-hot \\
+race & nominal (sensitive) & 5 & 0 & 0.0000 & feature & sensitive attribute & impute 'Missing' + one-hot \\
+sex & binary nominal (sensitive) & 2 & 0 & 0.0000 & feature & sensitive attribute & impute 'Missing' + one-hot \\
+capital\_gain & numeric (USD, zero-inflated) & 123 & 0 & 0.0000 & feature & \textasciitilde 92\% zeros; 99999 top-code (all >50K) & median impute + standardise \\
+capital\_loss & numeric (USD, zero-inflated) & 99 & 0 & 0.0000 & feature & \textasciitilde 95\% zeros, heavy tail & median impute + standardise \\
+hours\_per\_week & numeric (integer) & 96 & 0 & 0.0000 & feature & 1-99; 99 is a top-code & median impute + standardise \\
+native\_country & nominal (41 levels + missing) & 41 & 857 & 1.7500 & feature & 41 levels, \textasciitilde 90\% United-States, singleton level & impute 'Missing' + one-hot (ignore unknown) \\
+income & target (binary) & 2 & 0 & 0.0000 & target & binary target, 23.9\% positive & target -> income\_gt\_50k \\
+(rows) & - & 48842 & 0 & 0.0000 & - & 52 exact duplicate records & removed before splitting \\
+\bottomrule
+\end{tabular}
+\end{table}

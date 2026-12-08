@@ -1,0 +1,13 @@
+feature,columns,MDI_sum,MDI_max_column,rank by sum,rank of best single column (of 91)
+marital_status,7,0.18076,0.15516,1,3
+capital_gain,1,0.15898,0.15898,2,1
+education_num,1,0.15789,0.15789,3,2
+age,1,0.12404,0.12404,4,4
+relationship,6,0.10739,0.08515,5,5
+occupation,15,0.08525,0.02387,6,8
+hours_per_week,1,0.074,0.074,7,6
+capital_loss,1,0.04532,0.04532,8,7
+workclass,9,0.03666,0.00994,9,12
+race,5,0.01067,0.00516,10,19
+native_country,42,0.00965,0.00572,11,17
+sex,2,0.00937,0.00516,12,18

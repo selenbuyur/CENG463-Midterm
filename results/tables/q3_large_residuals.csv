@@ -1,0 +1,9 @@
+row_id,name,mpg,cylinders,displacement,horsepower,weight,acceleration,model_year,origin,pred_best,resid_best,pred_OLS,resid_OLS,diesel
+322,mazda glc,46.6,4,86.0,65.0,2110,17.9,80,japan,37.73,8.87,33.09,13.51,False
+108,toyota carina,20.0,4,97.0,88.0,2279,19.0,73,japan,26.15,-6.15,26.57,-6.57,False
+377,mazda glc custom,31.0,4,91.0,68.0,1970,17.6,82,japan,36.68,-5.68,35.98,-4.98,False
+218,renault 5 gtl,36.0,4,79.0,58.0,1825,18.6,77,europe,30.34,5.66,33.18,2.82,False
+247,datsun b210 gx,39.4,4,85.0,70.0,2070,18.6,78,japan,33.8,5.6,31.87,7.53,False
+364,oldsmobile cutlass ls,26.6,8,350.0,105.0,3725,19.0,81,usa,21.36,5.24,24.9,1.7,False
+54,datsun 1200,35.0,4,72.0,69.0,1613,18.0,71,japan,30.51,4.49,29.46,5.54,False
+293,vw rabbit custom,31.9,4,89.0,71.0,1925,14.0,79,europe,36.12,-4.22,33.55,-1.65,False

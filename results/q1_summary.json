@@ -1,0 +1,223 @@
+{
+  "raw_rows": 48842,
+  "raw_positive_rate": 0.23928176569346055,
+  "missing_informative": [
+    {
+      "column": "workclass",
+      "n_missing": 2799,
+      "P(>50K | missing)": 0.0947,
+      "P(>50K | observed)": 0.2481
+    },
+    {
+      "column": "occupation",
+      "n_missing": 2809,
+      "P(>50K | missing)": 0.0943,
+      "P(>50K | observed)": 0.2481
+    },
+    {
+      "column": "native_country",
+      "n_missing": 857,
+      "P(>50K | missing)": 0.2567,
+      "P(>50K | observed)": 0.239
+    }
+  ],
+  "exact_duplicates": 52,
+  "feature_duplicates": 7403,
+  "conflicting_groups": 1029,
+  "anomalies": [
+    {
+      "check": "capital_gain == 99999 (top-code sentinel)",
+      "rows": 244,
+      "P(>50K)": 1.0
+    },
+    {
+      "check": "age == 90 (top-coded maximum)",
+      "rows": 55,
+      "P(>50K)": 0.236
+    },
+    {
+      "check": "hours_per_week == 99 (top-coded maximum)",
+      "rows": 137,
+      "P(>50K)": 0.299
+    },
+    {
+      "check": "hours_per_week <= 2",
+      "rows": 80,
+      "P(>50K)": 0.188
+    },
+    {
+      "check": "relationship=Husband but sex=Female",
+      "rows": 1,
+      "P(>50K)": NaN
+    },
+    {
+      "check": "relationship=Wife but sex=Male",
+      "rows": 3,
+      "P(>50K)": NaN
+    },
+    {
+      "check": "capital_gain > 0 and capital_loss > 0",
+      "rows": 0,
+      "P(>50K)": NaN
+    },
+    {
+      "check": "native_country level with a single record",
+      "rows": 1,
+      "P(>50K)": NaN
+    }
+  ],
+  "clean_rows": 48790,
+  "n_train": 29274,
+  "n_val": 9758,
+  "n_test": 9758,
+  "positive_rate_clean": 0.23941381430621028,
+  "audit_recheck_train_only": [
+    {
+      "statistic": "P(>50K | workclass missing)",
+      "all records": 0.0947,
+      "training only": 0.0983
+    },
+    {
+      "statistic": "P(>50K | workclass observed)",
+      "all records": 0.2481,
+      "training only": 0.2484
+    },
+    {
+      "statistic": "P(>50K | occupation missing)",
+      "all records": 0.0943,
+      "training only": 0.0982
+    },
+    {
+      "statistic": "P(>50K | occupation observed)",
+      "all records": 0.2481,
+      "training only": 0.2484
+    },
+    {
+      "statistic": "P(>50K | native_country missing)",
+      "all records": 0.2567,
+      "training only": 0.2516
+    },
+    {
+      "statistic": "P(>50K | native_country observed)",
+      "all records": 0.239,
+      "training only": 0.2392
+    },
+    {
+      "statistic": "corr(fnlwgt, target)",
+      "all records": -0.0063,
+      "training only": -0.0005
+    },
+    {
+      "statistic": "rows with capital_gain == 99999",
+      "all records": 244.0,
+      "training only": 138.0
+    },
+    {
+      "statistic": "P(>50K | capital_gain == 99999)",
+      "all records": 1.0,
+      "training only": 1.0
+    },
+    {
+      "statistic": "P(>50K | sex = Female)",
+      "all records": 0.1093,
+      "training only": 0.1108
+    },
+    {
+      "statistic": "P(>50K | sex = Male)",
+      "all records": 0.3038,
+      "training only": 0.3027
+    }
+  ],
+  "stratified_vs_random": [
+    {
+      "n": 100,
+      "stratified_mean": 1.317,
+      "random_mean": 9.283,
+      "stratified_p95": 3.0,
+      "random_p95": 19.05,
+      "stratified_max": 3.0,
+      "random_max": 25.0
+    },
+    {
+      "n": 300,
+      "stratified_mean": 0.502,
+      "random_mean": 5.448,
+      "stratified_p95": 1.0,
+      "random_p95": 10.7,
+      "stratified_max": 1.0,
+      "random_max": 15.333
+    },
+    {
+      "n": 1000,
+      "stratified_mean": 0.139,
+      "random_mean": 3.088,
+      "stratified_p95": 0.3,
+      "random_p95": 6.205,
+      "stratified_max": 0.3,
+      "random_max": 11.0
+    },
+    {
+      "n": 5000,
+      "stratified_mean": 0.028,
+      "random_mean": 1.279,
+      "stratified_p95": 0.06,
+      "random_p95": 2.523,
+      "stratified_max": 0.06,
+      "random_max": 3.66
+    },
+    {
+      "n": 48790,
+      "stratified_mean": 0.002,
+      "random_mean": 0.428,
+      "stratified_p95": 0.002,
+      "random_p95": 0.863,
+      "stratified_max": 0.002,
+      "random_max": 1.207
+    }
+  ],
+  "leakage_target_encoding": [
+    {
+      "procedure": "Reference: Q1(c) pipeline, no key feature",
+      "CV ROC-AUC": 0.9063,
+      "CV macro-F1": 0.7836,
+      "validation ROC-AUC": 0.9084,
+      "validation macro-F1": 0.7844
+    },
+    {
+      "procedure": "VALID: target encoding fitted inside the training fold",
+      "CV ROC-AUC": 0.9068,
+      "CV macro-F1": 0.7832,
+      "validation ROC-AUC": 0.9088,
+      "validation macro-F1": 0.7828
+    },
+    {
+      "procedure": "INVALID: target encoding computed on all rows (labels leak)",
+      "CV ROC-AUC": 0.9861,
+      "CV macro-F1": 0.9152,
+      "validation ROC-AUC": 0.9865,
+      "validation macro-F1": 0.9151
+    },
+    {
+      "procedure": "INVALID model, new rows encoded with training labels only (deployment reality)",
+      "CV ROC-AUC": NaN,
+      "CV macro-F1": NaN,
+      "validation ROC-AUC": 0.8192,
+      "validation macro-F1": 0.6886
+    }
+  ],
+  "leakage_preprocessing": [
+    {
+      "procedure": "VALID: preprocessing inside each training fold",
+      "CV ROC-AUC": 0.90626,
+      "CV macro-F1": 0.78361,
+      "difference vs VALID": 0.0
+    },
+    {
+      "procedure": "INVALID: imputer/scaler/encoder fitted on all rows first",
+      "CV ROC-AUC": 0.90623,
+      "CV macro-F1": 0.78346,
+      "difference vs VALID": -0.00015
+    }
+  ],
+  "n_onehot_features": 91
+}

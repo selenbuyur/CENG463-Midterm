@@ -1,0 +1,8 @@
+model,best hyperparameters,CV RMSE (mpg),CV RMSE std,CV MAE (mpg),CV R2,time (s)
+Dummy (mean),-,7.7364,0.5936,6.5371,-0.0306,0.6373
+OLS,-,3.3964,0.2939,2.6902,0.7971,0.667
+Ridge,alpha=0.4894,3.394,0.2901,2.6811,0.7975,17.245
+Lasso,alpha=0.0174,3.3903,0.2926,2.6675,0.798,17.7185
+Polynomial-2 Ridge,alpha=3.9811,2.9312,0.3213,2.1645,0.8469,17.7009
+Decision tree,"max_depth=6, min_samples_leaf=10",3.4267,0.4589,2.5095,0.7927,17.4356
+Random forest,"max_features=0.5, min_samples_leaf=1",2.9821,0.4716,2.0943,0.8428,172.5135

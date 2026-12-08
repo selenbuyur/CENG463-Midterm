@@ -1,0 +1,31 @@
+scenario,severity,model,macro_F1,sd,ROC_AUC,pos_rate,drop vs clean,retained (%)
+missing values (MCAR rate),0.1,Categorical NB,0.7794,0.0026,0.9082,0.3284,0.0178,97.7715
+missing values (MCAR rate),0.1,Decision tree,0.7544,0.0032,0.8858,0.1478,0.032,95.9339
+missing values (MCAR rate),0.1,Gradient boosting,0.7893,0.0024,0.9113,0.1688,0.03,96.3346
+missing values (MCAR rate),0.1,Logistic Regression,0.7575,0.0022,0.8915,0.1754,0.0256,96.7327
+missing values (MCAR rate),0.1,Random forest,0.7765,0.0028,0.9059,0.1645,0.0268,96.6608
+missing values (MCAR rate),0.2,Categorical NB,0.7608,0.0014,0.8944,0.3425,0.0363,95.4419
+missing values (MCAR rate),0.2,Decision tree,0.7183,0.0023,0.8612,0.1231,0.068,91.3491
+missing values (MCAR rate),0.2,Gradient boosting,0.7526,0.0048,0.8919,0.1412,0.0667,91.8577
+missing values (MCAR rate),0.2,Logistic Regression,0.7294,0.003,0.8747,0.1557,0.0537,93.1406
+missing values (MCAR rate),0.2,Random forest,0.7444,0.0053,0.8919,0.1373,0.0589,92.6689
+missing values (MCAR rate),0.4,Categorical NB,0.7097,0.0033,0.8545,0.387,0.0875,89.028
+missing values (MCAR rate),0.4,Decision tree,0.6401,0.0081,0.8071,0.08,0.1462,81.406
+missing values (MCAR rate),0.4,Gradient boosting,0.6636,0.0067,0.8454,0.0838,0.1557,80.9915
+missing values (MCAR rate),0.4,Logistic Regression,0.6667,0.004,0.8342,0.1094,0.1165,85.1291
+missing values (MCAR rate),0.4,Random forest,0.6559,0.0083,0.85,0.0809,0.1474,81.6508
+numeric noise (× training SD),0.1,Categorical NB,0.6529,0.004,0.7848,0.1148,0.1442,81.9058
+numeric noise (× training SD),0.1,Decision tree,0.7727,0.0015,0.8817,0.1687,0.0137,98.2614
+numeric noise (× training SD),0.1,Gradient boosting,0.7835,0.0017,0.9105,0.1766,0.0359,95.6208
+numeric noise (× training SD),0.1,Logistic Regression,0.7858,0.001,0.9076,0.2071,-0.0027,100.3476
+numeric noise (× training SD),0.1,Random forest,0.7945,0.0021,0.9109,0.1927,0.0088,98.9045
+numeric noise (× training SD),0.25,Categorical NB,0.6392,0.0052,0.7764,0.1071,0.1579,80.1921
+numeric noise (× training SD),0.25,Decision tree,0.7496,0.0033,0.8544,0.1582,0.0367,95.3336
+numeric noise (× training SD),0.25,Gradient boosting,0.7491,0.0026,0.8873,0.1551,0.0703,91.4234
+numeric noise (× training SD),0.25,Logistic Regression,0.7852,0.0028,0.9028,0.2251,-0.0021,100.267
+numeric noise (× training SD),0.25,Random forest,0.7766,0.0031,0.9008,0.1826,0.0267,96.674
+numeric noise (× training SD),0.5,Categorical NB,0.6411,0.0038,0.7591,0.1287,0.156,80.4318
+numeric noise (× training SD),0.5,Decision tree,0.7176,0.0056,0.8191,0.1772,0.0688,91.2562
+numeric noise (× training SD),0.5,Gradient boosting,0.7109,0.006,0.8443,0.181,0.1084,86.7677
+numeric noise (× training SD),0.5,Logistic Regression,0.7694,0.0044,0.8873,0.2586,0.0137,98.2462
+numeric noise (× training SD),0.5,Random forest,0.7356,0.0061,0.8626,0.1994,0.0677,91.5774

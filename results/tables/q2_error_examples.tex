@@ -1,0 +1,21 @@
+\begin{table}
+\label{tab:q2_error_examples}
+\begin{tabular}{rlrlrrllllrrrl}
+\toprule
+validation row id & outcome & p\_>50K & pattern & age & education\_num & marital\_status & occupation & relationship & sex & hours\_per\_week & capital\_gain & capital\_loss & workclass \\
+\midrule
+38514 & FN & 0.0000 & FN-1 high earner without the typical 'married + capital gain' signal & 20 & 8 & Never-married & Other-service & Own-child & Male & 35 & 0 & 0 & Private \\
+36014 & FN & 0.0000 & FN-2 high income despite modest education & 74 & 10 & Divorced & Sales & Not-in-family & Female & 30 & 7262 & 0 & Private \\
+23273 & FN & 0.0000 & FN-1 high earner without the typical 'married + capital gain' signal & 22 & 10 & Never-married & Other-service & Own-child & Male & 32 & 0 & 0 & Private \\
+48473 & FN & 0.0000 & FN-2 high income despite modest education & 68 & 10 & Married-civ-spouse & NaN & Husband & Male & 10 & 0 & 1648 & NaN \\
+41464 & FN & 0.0000 & FN-2 high income despite modest education & 64 & 9 & Married-civ-spouse & Handlers-cleaners & Husband & Male & 60 & 0 & 0 & Without-pay \\
+16520 & FP & 1.0000 & FP-1 capital gain present but income <=50K & 61 & 14 & Married-civ-spouse & Sales & Husband & Male & 50 & 3103 & 0 & Private \\
+17124 & FP & 0.9990 & FP-1 capital gain present but income <=50K & 45 & 14 & Married-civ-spouse & Exec-managerial & Husband & Male & 40 & 4386 & 0 & Private \\
+34808 & FP & 0.9990 & FP-2 married + degree, but income <=50K & 55 & 15 & Married-civ-spouse & Prof-specialty & Husband & Male & 55 & 0 & 0 & Self-emp-inc \\
+5123 & FP & 0.9990 & FP-2 married + degree, but income <=50K & 28 & 14 & Married-civ-spouse & Prof-specialty & Wife & Female & 55 & 0 & 1902 & Local-gov \\
+6232 & FP & 0.9990 & FP-1 capital gain present but income <=50K & 90 & 13 & Married-civ-spouse & Prof-specialty & Husband & Male & 50 & 10566 & 0 & Self-emp-not-inc \\
+40995 & FN & 0.5000 & FN-3 young or part-time high earner & 38 & 12 & Married-civ-spouse & Tech-support & Husband & Male & 21 & 0 & 0 & Private \\
+44205 & FN & 0.5000 & FN-2 high income despite modest education & 53 & 9 & Married-civ-spouse & Adm-clerical & Husband & Male & 40 & 0 & 0 & Private \\
+\bottomrule
+\end{tabular}
+\end{table}

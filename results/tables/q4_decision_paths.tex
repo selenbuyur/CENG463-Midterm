@@ -1,0 +1,12 @@
+\begin{table}
+\label{tab:q4_decision_paths}
+\begin{tabular}{lrlrl}
+\toprule
+case & row\_id & path & leaf P(>50K) & true label \\
+\midrule
+correct >50K (TP) & 164 & marital\_status = Married-civ-spouse: yes -> education\_num > 12.5 -> capital\_gain <= 5095.5 & 0.6690 & >50K \\
+correct <=50K (TN) & 22 & marital\_status = Married-civ-spouse: yes -> education\_num <= 12.5 -> capital\_gain <= 5095.5 & 0.2960 & <=50K \\
+missed >50K (FN) & 55 & marital\_status = Married-civ-spouse: yes -> education\_num <= 12.5 -> capital\_gain <= 5095.5 & 0.2960 & >50K \\
+\bottomrule
+\end{tabular}
+\end{table}

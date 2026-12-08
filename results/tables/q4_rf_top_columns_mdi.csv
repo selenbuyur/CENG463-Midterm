@@ -1,0 +1,16 @@
+column,feature,MDI
+capital_gain,capital_gain,0.15898
+education_num,education_num,0.15789
+marital_status = Married-civ-spouse,marital_status,0.15516
+age,age,0.12404
+relationship = Husband,relationship,0.08515
+hours_per_week,hours_per_week,0.074
+capital_loss,capital_loss,0.04532
+occupation = Exec-managerial,occupation,0.02387
+marital_status = Never-married,marital_status,0.01897
+occupation = Prof-specialty,occupation,0.01668
+relationship = Wife,relationship,0.01264
+workclass = Private,workclass,0.00994
+workclass = Self-emp-not-inc,workclass,0.0093
+occupation = Sales,occupation,0.00706
+occupation = Craft-repair,occupation,0.00608

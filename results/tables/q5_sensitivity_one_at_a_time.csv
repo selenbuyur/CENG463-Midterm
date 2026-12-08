@@ -1,0 +1,19 @@
+criterion,change,winner,runner-up,margin
+performance,× 0,Logistic Regression,Decision tree,0.1079
+performance,× 0.5,Logistic Regression,Decision tree,0.0662
+performance,× 2,Gradient boosting,Random forest,0.1618
+robustness,× 0,Gradient boosting,Categorical NB,0.0513
+robustness,× 0.5,Gradient boosting,Decision tree,0.0477
+robustness,× 2,Logistic Regression,Decision tree,0.1015
+interpretability,× 0,Gradient boosting,Random forest,0.079
+interpretability,× 0.5,Gradient boosting,Logistic Regression,0.036
+interpretability,× 2,Decision tree,Logistic Regression,0.0091
+training cost,× 0,Gradient boosting,Logistic Regression,0.0206
+training cost,× 0.5,Gradient boosting,Logistic Regression,0.001
+training cost,× 2,Logistic Regression,Decision tree,0.0356
+inference cost,× 0,Gradient boosting,Logistic Regression,0.0127
+inference cost,× 0.5,Logistic Regression,Gradient boosting,0.0028
+inference cost,× 2,Logistic Regression,Decision tree,0.0387
+implementation,× 0,Gradient boosting,Logistic Regression,0.0676
+implementation,× 0.5,Gradient boosting,Logistic Regression,0.0215
+implementation,× 2,Logistic Regression,Decision tree,0.0666

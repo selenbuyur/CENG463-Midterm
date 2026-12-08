@@ -1,0 +1,7 @@
+model,feature,MDI share,MDI rank (of 14),PI (Δ val macro-F1),PI sd,PI rank (of 14),features with lower MDI
+Random forest,fnlwgt,0.0855,6.0,0.0007,0.0016,11.0,"noise, occupation, hours_per_week, capital_loss, workclass, sex, race, native_country"
+Random forest,noise,0.0837,7.0,0.0006,0.0013,12.0,"occupation, hours_per_week, capital_loss, workclass, sex, race, native_country"
+Random forest,(validation macro-F1 with the two extra columns),,,0.8013,,,
+Gradient boosting,fnlwgt,0.0188,8.0,-0.0006,0.0011,13.0,"noise, workclass, native_country, relationship, race, sex"
+Gradient boosting,noise,0.0157,9.0,-0.0005,0.0005,12.0,"workclass, native_country, relationship, race, sex"
+Gradient boosting,(validation macro-F1 with the two extra columns),,,0.815,,,

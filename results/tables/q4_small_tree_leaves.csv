@@ -1,0 +1,9 @@
+leaf,rule,train rows,P(>50K) train,prediction,validation rows,P(>50K) validation
+3,marital_status = Married-civ-spouse: no  AND  capital_gain <= 7139.5  AND  education_num <= 12.5,12496,0.024,<=50K,4167,0.024
+10,marital_status = Married-civ-spouse: yes  AND  education_num <= 12.5  AND  capital_gain <= 5095.5,8978,0.296,<=50K,2958,0.298
+13,marital_status = Married-civ-spouse: yes  AND  education_num > 12.5  AND  capital_gain <= 5095.5,3378,0.669,>50K,1134,0.672
+4,marital_status = Married-civ-spouse: no  AND  capital_gain <= 7139.5  AND  education_num > 12.5,3073,0.153,<=50K,1045,0.134
+14,marital_status = Married-civ-spouse: yes  AND  education_num > 12.5  AND  capital_gain > 5095.5,606,0.998,>50K,204,0.995
+11,marital_status = Married-civ-spouse: yes  AND  education_num <= 12.5  AND  capital_gain > 5095.5,463,0.978,>50K,153,0.993
+7,marital_status = Married-civ-spouse: no  AND  capital_gain > 7139.5  AND  age > 20,276,0.971,>50K,97,0.99
+6,marital_status = Married-civ-spouse: no  AND  capital_gain > 7139.5  AND  age <= 20,4,0.0,<=50K,0,

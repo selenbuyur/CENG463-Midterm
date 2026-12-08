@@ -1,0 +1,9 @@
+pattern,count,share of errors
+FP-4 married without degree or long hours (other),473,0.298
+"FP-3 married + long hours, but income <=50K",396,0.249
+"FP-2 married + degree, but income <=50K",288,0.181
+FN-2 high income despite modest education,191,0.12
+FN-1 high earner without the typical 'married + capital gain' signal,189,0.119
+FN-3 young or part-time high earner,28,0.018
+"FN-4 married, degree, full-time, no capital gain (other)",13,0.008
+FP-1 capital gain present but income <=50K,10,0.006

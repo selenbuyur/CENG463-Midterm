@@ -1,0 +1,4 @@
+case,row_id,path,leaf P(>50K),true label
+correct >50K (TP),164,marital_status = Married-civ-spouse: yes -> education_num > 12.5 -> capital_gain <= 5095.5,0.669,>50K
+correct <=50K (TN),22,marital_status = Married-civ-spouse: yes -> education_num <= 12.5 -> capital_gain <= 5095.5,0.296,<=50K
+missed >50K (FN),55,marital_status = Married-civ-spouse: yes -> education_num <= 12.5 -> capital_gain <= 5095.5,0.296,>50K

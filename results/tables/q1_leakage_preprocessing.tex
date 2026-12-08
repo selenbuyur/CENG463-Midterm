@@ -1,0 +1,11 @@
+\begin{table}
+\label{tab:q1_leakage_preprocessing}
+\begin{tabular}{lrrr}
+\toprule
+procedure & CV ROC-AUC & CV macro-F1 & difference vs VALID \\
+\midrule
+VALID: preprocessing inside each training fold & 0.9063 & 0.7836 & 0.0000 \\
+INVALID: imputer/scaler/encoder fitted on all rows first & 0.9062 & 0.7835 & -0.0001 \\
+\bottomrule
+\end{tabular}
+\end{table}

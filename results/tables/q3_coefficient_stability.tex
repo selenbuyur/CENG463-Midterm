@@ -1,0 +1,17 @@
+\begin{table}
+\label{tab:q3_coefficient_stability}
+\begin{tabular}{lrrrrrr}
+\toprule
+feature & OLS coef SD & Ridge coef SD & Lasso coef SD & OLS sign flips (\%) & Lasso zero (\%) & VIF \\
+\midrule
+cylinders & 0.7277 & 0.6971 & 0.6692 & 6.0000 & 6.6667 & 10.5866 \\
+displacement & 1.1908 & 1.1107 & 1.1291 & 0.0000 & 0.3333 & 19.7482 \\
+horsepower & 0.6148 & 0.5997 & 0.4997 & 37.3333 & 17.6667 & 9.0028 \\
+weight & 0.7784 & 0.7408 & 0.7511 & 0.0000 & 0.0000 & 10.5230 \\
+acceleration & 0.4054 & 0.4010 & 0.3725 & 17.0000 & 7.6667 & 2.5534 \\
+model\_year & 0.2775 & 0.2758 & 0.2744 & 0.0000 & 0.0000 & 1.2435 \\
+origin\_japan & 0.8411 & 0.8190 & 0.7044 & 36.3333 & 20.6667 & NaN \\
+origin\_usa & 0.9181 & 0.8908 & 0.8693 & 0.3333 & 0.6667 & NaN \\
+\bottomrule
+\end{tabular}
+\end{table}

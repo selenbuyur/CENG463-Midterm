@@ -1,0 +1,20 @@
+\begin{table}
+\label{tab:q2_imbalance_interventions}
+\begin{tabular}{llrrrrrrrrrr}
+\toprule
+model & intervention & threshold & CV macro-F1 & CV recall >50K & CV accuracy & val accuracy & val balanced\_acc & val macro\_F1 & val recall\_<=50K & val precision\_>50K & val recall\_>50K \\
+\midrule
+Logistic Regression & none & 0.5000 & 0.7839 & 0.6044 & 0.8524 & 0.8520 & 0.7665 & 0.7831 & 0.9306 & 0.7320 & 0.6023 \\
+Logistic Regression & threshold moving (OOF-tuned t=0.39) & 0.3900 & 0.7921 & 0.7017 & 0.8462 & 0.8483 & 0.8006 & 0.7953 & 0.8922 & 0.6743 & 0.7089 \\
+Logistic Regression & class\_weight=balanced & 0.5000 & 0.7719 & 0.8456 & 0.8092 & 0.8132 & 0.8259 & 0.7763 & 0.8015 & 0.5742 & 0.8502 \\
+Logistic Regression & oversample >50K (train only) & 0.5000 & 0.7718 & 0.8435 & 0.8093 & 0.8136 & 0.8266 & 0.7768 & 0.8017 & 0.5747 & 0.8515 \\
+Categorical NB & none & 0.5000 & 0.7951 & 0.8111 & 0.8362 & 0.8373 & 0.8313 & 0.7971 & 0.8428 & 0.6213 & 0.8198 \\
+Categorical NB & threshold moving (OOF-tuned t=0.78) & 0.7800 & 0.8044 & 0.6740 & 0.8611 & 0.8620 & 0.8009 & 0.8067 & 0.9181 & 0.7243 & 0.6836 \\
+Categorical NB & uniform class prior (fit\_prior=False) & 0.5000 & 0.7683 & 0.8880 & 0.8010 & 0.7982 & 0.8294 & 0.7657 & 0.7696 & 0.5485 & 0.8891 \\
+Categorical NB & oversample >50K (train only) & 0.5000 & 0.7670 & 0.8857 & 0.7999 & 0.7962 & 0.8254 & 0.7630 & 0.7693 & 0.5460 & 0.8814 \\
+k-NN & none & 0.5000 & 0.7767 & 0.6017 & 0.8463 & 0.8504 & 0.7667 & 0.7820 & 0.9272 & 0.7239 & 0.6062 \\
+k-NN & threshold moving (OOF-tuned t=0.39) & 0.3900 & 0.7846 & 0.7040 & 0.8388 & 0.8400 & 0.7923 & 0.7854 & 0.8839 & 0.6551 & 0.7008 \\
+k-NN & oversample >50K (train only) & 0.5000 & 0.7583 & 0.8448 & 0.7951 & 0.7917 & 0.8085 & 0.7545 & 0.7762 & 0.5418 & 0.8408 \\
+\bottomrule
+\end{tabular}
+\end{table}

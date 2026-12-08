@@ -1,0 +1,966 @@
+% CENG 463 Machine Learning - Take-Home Midterm report
+% Overleaf: Menu > Compiler = pdfLaTeX (BibTeX runs automatically).
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[margin=2.3cm]{geometry}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{multirow}
+\usepackage{xcolor}
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage{float}
+\usepackage{enumitem}
+\usepackage{siunitx}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+\usepackage{cleveref}
+\usepackage[htt]{hyphenat}
+\setlength{\emergencystretch}{3em}
+
+\graphicspath{{figures/}}
+\captionsetup{font=small,labelfont=bf}
+\setlist{itemsep=2pt,topsep=3pt}
+\sisetup{group-separator={,},group-minimum-digits=4}
+\newcolumntype{L}{>{\raggedright\arraybackslash}X}
+
+% ---------------------------------------------------------------------------
+% Student ID and repository link
+\newcommand{\studentid}{310201075}
+\newcommand{\repourl}{\url{https://github.com/selenbuyur/CENG463-Midterm}}
+% ---------------------------------------------------------------------------
+
+\title{\textbf{CENG 463 Machine Learning --- Take-Home Midterm}\\[4pt]
+\large From Data Preparation to Robust Model Selection on the Adult and Auto MPG Data Sets}
+\author{Selen Buyur \quad (Student ID: \studentid)\\
+Department of Computer Engineering, \.{I}zmir Institute of Technology\\
+Instructor: Prof.\ Dr.\ Aytu\u{g} Onan}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent
+We study a binary classification problem --- whether a person in the 1994 US census earns more than \$50{,}000
+(UCI Adult, 48{,}790 records) --- and a regression problem --- the fuel efficiency of 398 cars (UCI Auto MPG). One
+stratified 60/20/20 partition (seed 463) is reused by all classification experiments; preprocessing is fitted inside
+pipelines, tuning uses cross-validation on the training partition only, and the test partition is opened once, after
+every choice is frozen. A controlled experiment shows a target-derived feature inflating CV macro-F1 from 0.78 to 0.92
+while real performance collapses to 0.69. Gradient boosting is the most accurate classifier (test macro-F1 0.815) and
+paired bootstrap intervals confirm its advantage over every other candidate, but a multi-criteria analysis that also
+values robustness, interpretability and simplicity selects logistic regression (test macro-F1 0.780) --- a decision that
+flips to gradient boosting once performance receives a weight of 0.37 or more. For Auto MPG, modelling the non-linear
+size--efficiency relation matters far more than the choice between OLS, Ridge and Lasso.
+\end{abstract}
+
+\noindent\textbf{Code and data:} \repourl{} (notebooks, source code, data, saved tables and figures).
+
+% ===========================================================================
+% 01_introduction
+% ===========================================================================
+\section{Introduction, research questions and data sets}
+\label{sec:intro}
+
+The study follows one fixed protocol and emphasises methodological correctness (no leakage, one sealed test set,
+honest uncertainty) and critical interpretation. Every number is copied from the saved outputs of the executed
+notebooks (\cref{sec:repro}). Research questions:
+\textbf{RQ1 (Q1)} how to audit, split and preprocess the data without leakage, and how large a realistic leak is;
+\textbf{RQ2 (Q2)} how a baseline, logistic regression, Naive Bayes and $k$-NN compare under one protocol, how to handle
+imbalance and which errors remain;
+\textbf{RQ3 (Q3)} how OLS, Ridge, Lasso and non-linear regressors trade bias against variance under correlated
+predictors;
+\textbf{RQ4 (Q4)} how trees, bagging and boosting behave as complexity changes and when feature importance misleads;
+\textbf{RQ5 (Q5)} which model to deploy when performance, robustness, uncertainty, interpretability and cost are
+weighed together, and how the frozen choice performs on unseen data.
+
+\begin{table}[H]
+\centering\small
+\caption{Data sets (both real, from the UCI repository; stored unchanged with SHA-256 checksums).}
+\label{tab:datasets}
+\begin{tabularx}{\textwidth}{@{}lLL@{}}
+\toprule
+ & \textbf{Adult} \citep{adult} --- Q1, Q2, Q4, Q5 & \textbf{Auto MPG} \citep{autompg} --- Q3 \\
+\midrule
+Records & 48{,}842 (\texttt{adult.data} + \texttt{adult.test}); 48{,}790 after removing 52 exact duplicates & 398 cars, 1970--82 \\
+Target & income \texttt{>50K} (1) vs.\ \texttt{<=50K}; 23.9\% positive & miles per gallon, 9.0--46.6 \\
+Features & 5 numeric, 7 nominal (\texttt{fnlwgt} and \texttt{education} dropped) & 6 numeric, 1 nominal (\texttt{name} is an identifier) \\
+Why & mixed types, informative missing values, unseen categories, imbalance, sensitive attributes & continuous target, strongly correlated predictors, non-linear relation \\
+\bottomrule
+\end{tabularx}
+\end{table}
+\noindent The CSV files of the course laboratories are synthetic or toy-sized (14 rows), so they were not used.
+
+\begin{table}[H]
+\centering\small
+\caption{Where each part of the assignment is answered.}
+\label{tab:map}
+\begin{tabularx}{\textwidth}{@{}l L l L@{}}
+\toprule
+Part & Location & Part & Location \\
+\midrule
+Q1a & \cref{sec:audit}, \cref{tab:audit} & Q3d & \cref{sec:q3results}, \cref{fig:q3paths} \\
+Q1b & \cref{sec:audit} (partitioning) & Q3e & \cref{tab:q3}, \cref{sec:q3errors}, \cref{fig:residuals}, \cref{tab:residuals} \\
+Q1c & \cref{sec:audit} (preprocessing) & Q4a & \cref{sec:methods}, \cref{tab:grids}, \cref{tab:q4comp} \\
+Q1d & \cref{sec:leakage}, \cref{tab:leakage} & Q4b & \cref{sec:q4results}, \cref{fig:smalltree}, \cref{tab:leaves} \\
+Q1e & \cref{tab:audit}, \cref{fig:protocol}, failure modes in \cref{sec:leakage} & Q4c & \cref{sec:q4results}, \cref{fig:rf} \\
+Q2a & \cref{sec:methods}, \cref{sec:q2results} & Q4d & \cref{sec:q4results}, \cref{fig:boost} \\
+Q2b & \cref{tab:grids}, \cref{sec:q2results} & Q4e & \cref{tab:q4comp}, \cref{fig:importance} \\
+Q2c & \cref{tab:q2val}, \cref{fig:q2cm} & Q5a & \cref{sec:selection} \\
+Q2d & \cref{tab:imbalance} & Q5b & \cref{fig:robust} \\
+Q2e & \cref{sec:q2errors}, \cref{tab:examples} & Q5c & \cref{tab:bootstrap} \\
+Q3a & \cref{sec:audit} (Auto MPG) & Q5d & \cref{tab:mcda} \\
+Q3b, Q3c & \cref{tab:q3}, \cref{fig:q3complexity} & Q5e & \cref{tab:test}, \cref{sec:limitations} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+% ===========================================================================
+% 02_data_audit
+% ===========================================================================
+\section{Data audit, preprocessing and leakage checks}
+\label{sec:audit}
+
+\subsection{Audit of the Adult data (Q1a)}
+Missing values are written as \texttt{?} and categories carry a leading space; both are handled explicitly when
+reading. \Cref{tab:audit} summarises the audit; every decision rests on domain knowledge and was taken before any
+model was fitted. The label-dependent statistics of this subsection were computed on all records, i.e.\ including the
+future validation and test rows, and are descriptive only. Recomputed on the training partition alone they lead to the
+same conclusions ($P(\texttt{>50K})$ 0.098 vs.\ 0.248 for missing vs.\ observed \texttt{occupation}; correlation of
+\texttt{fnlwgt} with the target $-0.0005$; all 138 training rows at 99{,}999 are \texttt{>50K}), so no decision depends
+on validation or test labels.
+
+\begin{table}[tbp]
+\centering\small
+\caption{Dataset audit (48{,}842 raw records) and decisions.}
+\label{tab:audit}
+\begin{tabularx}{\textwidth}{@{}l l r r L@{}}
+\toprule
+Column & Type & Levels & Missing & Finding $\rightarrow$ decision \\
+\midrule
+\texttt{age}, \texttt{hours\_per\_week} & numeric & 74, 96 & 0 & top-codes 90 and 99 $\rightarrow$ kept \\
+\texttt{education\_num} & ordinal & 16 & 0 & kept; text \texttt{education} is a one-to-one duplicate $\rightarrow$ dropped \\
+\texttt{capital\_gain} / \texttt{loss} & numeric & 123, 99 & 0 & 92\% / 95\% zeros; 244 rows at 99{,}999, all \texttt{>50K} $\rightarrow$ kept, flagged \\
+\texttt{fnlwgt} & numeric & 28{,}523 & 0 & census sampling weight, correlation $-0.006$ $\rightarrow$ dropped \\
+\texttt{workclass}, \texttt{occupation} & nominal & 8, 14 & 2{,}799, 2{,}809 & informative missingness $\rightarrow$ level ``Missing'' \\
+\texttt{native\_country} & nominal & 41 & 857 & 90\% one level, a singleton level $\rightarrow$ ``Missing'', unknown levels ignored \\
+\texttt{marital\_status}, \texttt{relationship} & nominal & 7, 6 & 0 & Husband/Wife encode marriage and sex $\rightarrow$ kept, redundancy noted \\
+\texttt{race}, \texttt{sex} & nominal & 5, 2 & 0 & sensitive, different base rates $\rightarrow$ kept, fairness discussed \\
+records & --- & --- & --- & 52 exact duplicates $\rightarrow$ removed before splitting \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Missingness is informative: $P(\texttt{>50K})$ is 0.094 when \texttt{occupation} is missing and 0.248 when observed, so
+it becomes its own category instead of being imputed with the mode. Exact duplicates (including the person-specific
+sampling weight) are repeated records that could cross partitions. After dropping \texttt{fnlwgt} and
+\texttt{education}, 1{,}029 groups of identical feature profiles contain both labels --- irreducible error that no model
+can remove.
+
+\subsection{Partitioning (Q1b)}
+The de-duplicated data are split once into 60\% training (29{,}274 rows), 20\% validation (9{,}758) and 20\% test
+(9{,}758), stratified on the target with seed 463 (all partitions 23.94\% positive). Repeating 60/20/20 splits 300
+times on subsamples quantifies the benefit: at $n=100$ a random 20-row partition deviates from the overall positive
+rate by up to 25 percentage points (stratified: at most 3, from rounding), at $n=1{,}000$ by up to 11 (stratified 0.3),
+and on the full data by 0.43\,pp on average (stratified 0.002). With plain \texttt{KFold}, a fold without positives
+occurs with probability 0.73 at $n=20$ and 0.30 at $n=50$ (subsamples with at least five positives), making recall and AUC undefined; stratified folds never had
+this problem. Stratification on the target does not help when a class has fewer members than folds, when records are
+grouped (people from one household), when data are temporal, when the critical imbalance lies in a feature (the
+singleton country level can only be in one partition), or when the target is continuous and must first be binned
+--- as done for Auto MPG (mpg quintiles).
+
+\subsection{Leakage-safe preprocessing (Q1c)}
+All transformations are steps of a \texttt{Pipeline}/\texttt{ColumnTransformer}, so their statistics are learned only
+from the rows passed to \texttt{fit} (the training partition or the training folds) and merely applied to other rows.
+Numeric features are median-imputed and standardised; nominal features are imputed with the level ``Missing'' and
+one-hot encoded with \texttt{handle\_unknown="ignore"} (an unseen category becomes an all-zero block; tested with an
+artificial \texttt{native\_country = "Atlantis"}), giving 91 columns; there is no text feature. Scaling is essential
+for logistic regression (the L2 penalty treats coefficients alike) and $k$-NN (Euclidean distance), irrelevant for
+trees (threshold splits are invariant to monotone rescaling, so tree pipelines only impute) and replaced by
+discretisation for Categorical Naive Bayes.
+
+\subsection{Controlled leakage demonstration (Q1d)}
+\label{sec:leakage}
+Leakage \citep{kaufman2012} is demonstrated with \emph{target encoding}, which replaces a high-cardinality key by the mean target of the rows sharing it. We built a ``profile
+key'' (\texttt{age}, \texttt{education\_num}, \texttt{occupation}, \texttt{hours\_per\_week}, \texttt{marital\_status}).
+\textbf{INVALID:} the encoding is computed once on all training and validation rows, labels included, before CV.
+\textbf{VALID:} \texttt{TargetEncoder} sits inside the pipeline and learns from the training folds only. Both feed the
+same logistic regression (\cref{tab:leakage}).
+
+\begin{table}[H]
+\centering\small
+\caption{Leakage demonstration. INVALID rows illustrate the problem only; no decision uses them.}
+\label{tab:leakage}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Procedure & CV ROC-AUC & CV macro-F1 & val.\ ROC-AUC & val.\ macro-F1 \\
+\midrule
+Reference pipeline (no key) & 0.906 & 0.784 & 0.908 & 0.784 \\
+VALID target encoding (inside the fold) & 0.907 & 0.783 & 0.909 & 0.783 \\
+\textbf{INVALID} target encoding (all rows) & \textbf{0.986} & \textbf{0.915} & \textbf{0.987} & \textbf{0.915} \\
+INVALID model on rows with unseen labels & --- & --- & 0.819 & 0.689 \\
+INVALID unsupervised preprocessing on all rows & 0.906 & 0.783 & --- & --- \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+Most keys are (nearly) unique, so their mean target \emph{is} the row's own label: the INVALID model reads the answer
+from a column and its CV and validation macro-F1 jump to 0.92. On rows whose labels it cannot know --- the deployment
+situation --- it falls to 0.69, \emph{below} the honest reference. Fitting unsupervised preprocessing on all rows changes
+CV macro-F1 by only $-0.00015$ here; a small effect on a large data set does not make the procedure valid.
+
+\paragraph{Failure modes that invalidate results although the code runs (Q1e).} (1) \emph{Leakage} across the
+evaluation boundary (above; guard: every fitted step inside the pipeline, duplicates removed before splitting);
+(2) \emph{adaptive reuse of the test set} (guard: test opened once, after freezing); (3) \emph{silent parsing errors}
+--- \texttt{?}, leading spaces, the label written \texttt{>50K.} in the original test file (guard: explicit parsing,
+an assertion on the label set); (4) \emph{metric mismatch} --- the majority classifier already reaches 76\% accuracy (guard:
+macro-F1, per-class recall, PR-AUC); (5) \emph{distribution shift} --- 1994 data, unweighted (guard: conclusions limited
+to this sample); (6) \emph{lucky splits} (guard: fixed seed, CV mean $\pm$ sd, paired bootstrap).
+
+\subsection{Audit of the Auto MPG data (Q3a)}
+No duplicates; \texttt{horsepower} is missing for 6 cars; \texttt{name} (305 values) is an identifier. mpg is right-skewed
+(skewness 0.46); all nine cars with at least 40\,mpg are Japanese or European models from 1978--82, three of them
+diesels. The size variables are strongly correlated (pairwise 0.84--0.95; VIF: displacement 19.8, cylinders 10.6,
+weight 10.5, horsepower 9.0). Seven cars have a value with $|z|>3$ and one car (Mazda GLC, 46.6\,mpg) lies outside
+$1.5\cdot$IQR; all are genuine and were kept. These audit statistics are descriptive and use all 398 cars; no decision
+depends on them (every car is kept and \texttt{name} is excluded as an identifier). The split is 60/20/20 (238/80/80 cars), stratified on mpg quintiles; the
+pipeline imputes medians, standardises numeric features and one-hot encodes \texttt{origin} (first level dropped).
+
+% ===========================================================================
+% 03_methods
+% ===========================================================================
+\section{Methods and experimental design}
+\label{sec:methods}
+
+\paragraph{Q2.} All models are scikit-learn pipelines \citep{sklearn}; methods follow the course notes \citep{course} and
+\citet{esl}. A majority-class dummy, L2 logistic regression and $k$-NN on the scaled one-hot representation, and
+\textbf{Categorical Naive Bayes}: per-class categorical distributions with additive smoothing $\alpha$; \texttt{age},
+\texttt{education\_num} and \texttt{hours\_per\_week} are quantile-binned, and \texttt{capital\_gain}/\texttt{capital\_loss}
+use a custom \emph{zero-aware} binner (code 0 = exactly zero, positive amounts quantile-binned), because with over 90\%
+zeros plain quantile binning collapses them into one bin. GaussianNB was rejected because normality is false for 0/1
+indicators and zero-inflated amounts, Multinomial/BernoulliNB because they would count one category twice through its
+one-hot columns; a controlled comparison confirms the choice (\cref{sec:q2results}). Imbalance treatments are changed
+one at a time with tuned settings fixed: class weights (LR) or a uniform prior (NB), random oversampling performed
+\emph{inside} \texttt{fit} (training rows only), and threshold moving with the threshold chosen on out-of-fold training
+predictions. The error analysis compares error groups with correct groups, assigns rule-based patterns, inspects twelve
+errors, searches for identical training profiles, and decomposes the NB log-odds into per-feature log-likelihood ratios.
+
+\paragraph{Q3.} Dummy (mean), OLS, Ridge \citep{hoerl1970}, Lasso \citep{tibshirani1996}, degree-2 polynomial features with Ridge, a regression tree and a random
+forest. Complexity is varied by polynomial degree (1--4) and tree depth; an empirical bias--variance decomposition fits
+200 trees per depth on bootstrap resamples; coefficient stability is measured over 300 bootstrap resamples.
+
+\paragraph{Q4.} Decision tree \citep{cart}, random forest \citep{breiman2001}, AdaBoost \citep{freund1997} (SAMME, tree
+base learners) and gradient boosting \citep{friedman2001} (log-loss) on
+the unscaled one-hot representation, compared with the best non-tree model of Q2. For the forest we estimate the
+quantities in
+\begin{equation}
+\operatorname{Var}\Big(\tfrac{1}{B}\textstyle\sum_{b=1}^{B} T_b(x)\Big)=\rho\,\sigma^2+\tfrac{1-\rho}{B}\,\sigma^2
+\label{eq:rfvar}
+\end{equation}
+($\sigma^2$: variance of one randomised tree across training sets; $\rho$: correlation of two trees of one forest) by
+fitting forests and single trees on 10 half-size training subsamples. Built-in impurity importance (MDI, summed over a
+feature's one-hot columns) is cross-checked with permutation importance on validation (drop in macro-F1, 10 repeats)
+and three controlled checks.
+
+\paragraph{Q5.} Five finalised candidates (logistic regression, Categorical NB, decision tree, random forest, gradient
+boosting; Q2/Q4 settings, threshold 0.5) are compared by CV, by robustness to two corruptions of the validation inputs
+(missing values at 10/20/40\%; Gaussian noise of 0.1/0.25/0.5 training standard deviations on the numeric answers;
+five draws per severity, identical for all models), by paired bootstrap intervals \citep{efron1993} (unit: one row; $B=2{,}000$), and by
+a weighted multi-criteria score with sensitivity analysis. Everything is then frozen to
+\texttt{results/q5\_frozen\_candidates.json} before the test partition is loaded.
+
+% ===========================================================================
+% 04_validation
+% ===========================================================================
+\section{Validation scheme, tuning grids, seeds and computational environment}
+\label{sec:validation}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.82\textwidth]{q1_protocol_diagram.pdf}
+\caption{Experimental protocol of the classification study.}
+\label{fig:protocol}
+\end{figure}
+
+\paragraph{Protocol (\cref{fig:protocol}).} (1) One stratified 60/20/20 split of the 48{,}790 Adult records
+(29{,}274 / 9{,}758 / 9{,}758 rows; 7{,}009 / 2{,}336 / 2{,}336 positives), stored in \texttt{data/splits/}.
+(2) Tuning by \texttt{StratifiedKFold(5, shuffle=True, random\_state=463)} on the training partition --- the same five
+folds for every model in Q2, Q4 and Q5, with preprocessing re-fitted inside each fold; selection metric macro-F1.
+(3) Finalised candidates are refitted on the full training partition and compared on validation; curves on validation
+are diagnostics only. (4) The test partition is used once, in Q5(e). For Auto MPG (238 training cars) tuning uses
+\texttt{RepeatedKFold}(5 splits, 10 repeats) with RMSE, and its 80 test cars were evaluated once at the end of Q3.
+In the Q2--Q4 tables, fold standard deviations come from \texttt{GridSearchCV}/\texttt{cross\_validate} (population SD,
+ddof $=0$); the staged boosting curves (AdaBoost, gradient boosting) and all of Q5 use the sample SD (ddof $=1$), which is
+larger by a factor $\sqrt{5/4}\approx1.12$ (e.g.\ logistic regression $\pm0.005$ in \cref{tab:q2val} vs.\ $\pm0.006$ in
+\cref{sec:selection}).
+
+\paragraph{Why macro-F1.} The dummy already reaches 0.761 accuracy; ROC-AUC uses the false-positive \emph{rate} and looks
+flattering when negatives outnumber positives 3:1. Macro-F1 evaluates the actual decisions with both classes weighted
+equally; PR-AUC (baseline 0.24) is the threshold-free complement focused on the minority class.
+
+\begin{table}[H]
+\centering\small
+\caption{Search spaces and selected settings (CV score). ``Staged'': every number of boosting rounds evaluated from one fit per fold.}
+\label{tab:grids}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{2.5cm} L >{\raggedright\arraybackslash}p{4.3cm}@{}}
+\toprule
+Model & Search space & Selected (CV score) \\
+\midrule
+\multicolumn{3}{@{}l}{\emph{Q2 --- Adult, macro-F1, stratified 5-fold CV}} \\
+Logistic regression & $C$ in \{0.001, 0.01, 0.1, 1, 10, 100\} $\times$ class weight in \{none, balanced\} & $C=10$, none (0.784) \\
+Categorical NB & $\alpha$ in \{0.001, 0.01, 0.1, 0.5, 1, 2, 5, 10\} $\times$ bins in \{3, 5, 8, 12, 20, 30, 50, 100, 200\} & $\alpha=0.001$, 200 bins (0.795) \\
+$k$-NN & $k$ in \{5, 11, 21, 31, 51, 75, 101, 151\} $\times$ weights in \{uniform, distance\} & $k=31$, uniform (0.777) \\
+\midrule
+\multicolumn{3}{@{}l}{\emph{Q3 --- Auto MPG, RMSE, repeated 5-fold CV ($5\times10$)}} \\
+Ridge & $\alpha$: 30 values, log grid $10^{-3}$--$10^{3}$ & $\alpha=0.49$ (3.39 mpg) \\
+Lasso & $\alpha$: 30 values, log grid $10^{-4}$--$10^{1}$ & $\alpha=0.017$ (3.39 mpg) \\
+Polynomial-2 Ridge & $\alpha$: 26 values, log grid $10^{-2}$--$10^{3}$ & $\alpha=3.98$ (2.93 mpg) \\
+Decision tree & depth in \{2, 3, 4, 5, 6, 8, 10, none\} $\times$ min leaf in \{1, 3, 5, 10\} & depth 6, leaf 10 (3.43 mpg) \\
+Random forest (300 trees) & max features in \{0.33, 0.5, 1.0\} $\times$ min leaf in \{1, 2, 4\} & 0.5, leaf 1 (2.98 mpg) \\
+\midrule
+\multicolumn{3}{@{}l}{\emph{Q4 --- Adult, macro-F1, the same stratified 5-fold CV}} \\
+Decision tree & criterion in \{gini, entropy\} $\times$ depth in \{4, 6, 8, 10, 12, 16, none\} $\times$ min leaf in \{1, 5, 20, 50, 100\} $\times$ ccp-$\alpha$ in \{0, $10^{-4}$, $3\cdot10^{-4}$, $10^{-3}$\} (280 combinations) & entropy, no depth limit, leaf 1, ccp-$\alpha=3\cdot10^{-4}$ (0.793) \\
+Random forest (300 trees) & depth in \{12, 20, none\} $\times$ max features in \{$\sqrt{91}$, 0.33\} $\times$ min leaf in \{1, 3\} & no depth limit, 0.33, leaf 3 (0.801) \\
+AdaBoost & learning rate in \{0.1, 0.5, 1\} $\times$ base depth in \{1, 2, 3, 4\} $\times$ rounds 1--600 (staged) & 1.0, depth 4, 580 rounds (0.809) \\
+Gradient boosting & learning rate in \{0.05, 0.1, 0.3\} $\times$ depth in \{2, 3, 5, 7\} $\times$ rounds up to 800 / 500 / 250 (staged) & 0.05, depth 5, 406 rounds (0.816) \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\paragraph{Seeds and environment.} \texttt{SEED = 463} (\texttt{src/common.py}) controls splits, folds, models,
+bootstrap resamples and corruption draws; re-running reproduces every number except wall-clock times. Hardware: cloud
+Linux container, Intel Xeon @ 2.30\,GHz, 2 vCPUs, 7\,GB RAM; software: Python 3.13.18, NumPy 2.5.3, pandas 3.0.5,
+scikit-learn 1.9.1, SciPy 1.18.1, Matplotlib 3.11.2 (pinned in \texttt{requirements.txt}). Run times: Q1 0.5\,min, Q2
+9.5\,min, Q3 5\,min, Q4 43\,min (15\,min when the boosting-curve cache of an earlier run is present; it is not included in the archive), Q5 4\,min. Random forests used both CPUs,
+all other models one.
+
+% ===========================================================================
+% 05_results
+% ===========================================================================
+\section{Results and interpretation}
+\label{sec:results}
+
+\subsection{Classification algorithms (Q2)}
+\label{sec:q2results}
+\textbf{Models and tuning (Q2a, Q2b).} The models and the choice of the Naive Bayes variant are described in
+\cref{sec:methods}; search spaces are in \cref{tab:grids}. Logistic regression is flat for $C\ge0.1$ (CV macro-F1
+0.782--0.784) and underfits at $C=0.001$ (0.724). Categorical NB improves with the number of bins up to 200, which
+exceeds the distinct training values of every numeric feature (e.g.\ 72 ages, 93 hour values), so this grid edge is the
+natural limit; $\alpha<0.1$ changes macro-F1 by less than 0.001. Distance-weighted $k$-NN reaches training macro-F1
+$\approx0.97$ for every $k$ --- each point is its own neighbour, a textbook overfitting signature; with uniform weights
+$k=5$ overfits (train 0.83, CV 0.77) and $k=31$ is best. \textbf{Representation matters more than tuning:} changing only
+the NB variant moves CV macro-F1 from 0.766 (GaussianNB) to 0.784 (CategoricalNB, plain bins, capital features
+collapsed) and 0.795 (zero-aware bins).
+
+\begin{table}[H]
+\centering\small
+\caption{Q2 metrics on validation (9{,}758 rows; 7{,}422 \texttt{<=50K}, 2{,}336 \texttt{>50K}). CV = 5-fold macro-F1 on
+the training partition.}
+\label{tab:q2val}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lcccccc|ccc|ccc@{}}
+\toprule
+ & & & & & & & \multicolumn{3}{c|}{class \texttt{<=50K}} & \multicolumn{3}{c}{class \texttt{>50K}} \\
+Model & CV macro-F1 & macro-F1 & accuracy & bal.\ acc. & ROC-AUC & PR-AUC & prec. & recall & F1 & prec. & recall & F1 \\
+\midrule
+Categorical NB & 0.795 $\pm$ 0.002 & \textbf{0.797} & 0.837 & \textbf{0.831} & \textbf{0.921} & \textbf{0.811} & \textbf{0.937} & 0.843 & 0.887 & 0.621 & \textbf{0.820} & \textbf{0.707} \\
+Logistic regression & 0.784 $\pm$ 0.005 & 0.783 & \textbf{0.852} & 0.767 & 0.908 & 0.767 & 0.881 & \textbf{0.931} & \textbf{0.905} & \textbf{0.732} & 0.602 & 0.661 \\
+$k$-NN & 0.777 $\pm$ 0.007 & 0.782 & 0.850 & 0.767 & 0.898 & 0.735 & 0.882 & 0.927 & 0.904 & 0.724 & 0.606 & 0.660 \\
+Majority dummy & 0.432 & 0.432 & 0.761 & 0.500 & 0.500 & 0.239 & 0.761 & 1.000 & 0.864 & --- & 0.000 & 0.000 \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{q2_confusion_matrices.pdf}\\[2pt]
+\includegraphics[width=0.85\textwidth]{q2_roc_pr_curves.pdf}
+\caption{Q2 on validation: confusion matrices (rows = true class) and ROC / precision--recall curves.}
+\label{fig:q2cm}
+\end{figure}
+
+\textbf{Metrics (Q2c).} Categorical NB has the best macro-F1, ROC-AUC and PR-AUC but the lowest accuracy of the learned
+models. Its confusion matrix shows why: it labels 3{,}082 people \texttt{>50K} and finds 1{,}915 of the 2{,}336 high
+earners (recall 0.82), at the price of 1{,}167 false positives; logistic regression and $k$-NN predict \texttt{>50K}
+only 1{,}922 and 1{,}956 times and miss 929 and 920 high earners (recall 0.60). For the majority class all learned models are
+good (F1 0.89--0.91); the differences lie in the minority class (F1 0.66--0.71). The dummy reaches 76\% accuracy with
+zero minority recall, and its ROC-AUC of 0.5 and PR-AUC of 0.24 are the chance levels. Macro-F1 is the most meaningful
+selection metric here because it scores the actual decisions and weights both classes equally (\cref{sec:validation});
+PR-AUC is its threshold-free complement, while ROC-AUC (0.90--0.92 for all learned models) hides the differences in the
+minority class. Validation agrees with CV within about one fold standard deviation for every model (differences
+0.001--0.005).
+
+\textbf{Imbalance (Q2d, \cref{tab:imbalance}).} Class weighting or training-only oversampling raises minority recall to
+about 0.85 but lowers precision and accuracy, and slightly lowers macro-F1; for LR the two treatments are practically
+identical, as expected. Threshold moving gives the best macro-F1 for every model --- the scores already rank well, only
+the operating point was wrong --- and NB needs a \emph{higher} threshold (0.78) because it already over-predicts
+\texttt{>50K}. Overall accuracy hides the failures that matter: the majority-class F1 barely changes across models and
+interventions, while minority recall ranges from 0.60 to 0.89. The error analysis (Q2e) is in \cref{sec:q2errors}.
+
+\begin{table}[H]
+\centering\small
+\caption{Controlled imbalance interventions (tuned settings fixed; validation).}
+\label{tab:imbalance}
+\begin{tabular}{@{}llcccc@{}}
+\toprule
+Model & Intervention & macro-F1 & accuracy & recall$_{>50K}$ & prec.$_{>50K}$ \\
+\midrule
+LR & none & 0.783 & 0.852 & 0.60 & 0.73 \\
+ & class weight balanced & 0.776 & 0.813 & 0.85 & 0.57 \\
+ & oversampling (training rows only) & 0.777 & 0.814 & 0.85 & 0.57 \\
+ & threshold moving ($t=0.39$) & \textbf{0.795} & 0.848 & 0.71 & 0.67 \\
+\midrule
+NB & none & 0.797 & 0.837 & 0.82 & 0.62 \\
+ & uniform class prior & 0.766 & 0.798 & 0.89 & 0.55 \\
+ & oversampling (training rows only) & 0.763 & 0.796 & 0.88 & 0.55 \\
+ & threshold moving ($t=0.78$) & \textbf{0.807} & 0.862 & 0.68 & 0.72 \\
+\midrule
+$k$-NN & none & 0.782 & 0.850 & 0.61 & 0.72 \\
+ & oversampling (training rows only) & 0.755 & 0.792 & 0.84 & 0.54 \\
+ & threshold moving ($t=0.39$) & \textbf{0.785} & 0.840 & 0.70 & 0.66 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Regression, regularisation and generalisation (Q3)}
+\label{sec:q3results}
+
+\begin{table}[H]
+\centering\small
+\caption{Q3 on Auto MPG (errors in mpg). CV: repeated 5-fold CV on 238 training cars; validation and test: 80 cars each.}
+\label{tab:q3}
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+Model & CV RMSE & val.\ MAE & val.\ RMSE & val.\ $R^2$ & test RMSE & test $R^2$ \\
+\midrule
+Dummy (mean) & 7.74 $\pm$ 0.59 & 6.52 & 7.83 & 0.000 & 8.03 & 0.000 \\
+OLS & 3.40 $\pm$ 0.29 & 2.44 & 3.21 & 0.832 & 3.54 & 0.805 \\
+Ridge ($\alpha=0.49$) & 3.39 $\pm$ 0.29 & 2.44 & 3.21 & 0.833 & 3.50 & 0.809 \\
+Lasso ($\alpha=0.017$) & 3.39 $\pm$ 0.29 & 2.43 & 3.19 & 0.834 & 3.48 & 0.812 \\
+Polynomial-2 Ridge & \textbf{2.93 $\pm$ 0.32} & \textbf{1.92} & 2.73 & 0.878 & 2.76 & 0.882 \\
+Decision tree & 3.43 $\pm$ 0.46 & 2.59 & 3.40 & 0.812 & 3.74 & 0.783 \\
+Random forest (selected) & 2.98 $\pm$ 0.47 & \textbf{1.92} & \textbf{2.52} & \textbf{0.896} & \textbf{2.61} & \textbf{0.894} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Metrics.} RMSE squares errors and is driven by large misses, MAE is the typical miss, and $R^2$ is the share of
+variance explained relative to the training mean. The best models miss a typical car by 1.9\,mpg and explain about
+90\% of the variance; the linear models miss by 2.4\,mpg and are practically identical. The forest was selected by the
+pre-defined rule (lowest validation RMSE), although polynomial Ridge has a slightly lower CV RMSE --- a 0.2\,mpg gap on 80
+cars is within noise. On the test cars the forest obtains RMSE 2.61 and the ranking is unchanged.
+
+\textbf{Under- and overfitting (\cref{fig:q3complexity}).} From degree 1 to 2, training RMSE (3.23 $\rightarrow$ 2.19)
+and CV RMSE (3.40 $\rightarrow$ 3.28) both fall: the straight line \emph{underfits} the curved relation (high bias). At
+degree 3 training RMSE keeps falling (1.05) while CV RMSE explodes to 18.0, and at degree 4 (494 features for about 190
+rows per fold) OLS interpolates the training folds (train 0.00, CV 32.7) --- \emph{overfitting} (high variance). With a
+Ridge penalty ($\alpha=10$) the same features improve up to degree 3 (CV 2.88) and only mildly overfit at degree 4
+(3.43). Trees underfit at depths 1--3 and are best at depth 4 (CV 3.60). The bootstrap decomposition shows the
+mechanism: bias$^2$ (+ noise) falls from 22.1 (depth 1) to 7.1 (depth 4) and then plateaus, variance rises from 4.2 to
+about 8, and the expected squared error is minimal at depth 4 (12.7\,mpg$^2$).
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.88\textwidth]{q3_complexity_curves.pdf}
+\caption{Training vs.\ repeated-CV RMSE: polynomial degree (OLS and Ridge, log scale) and tree depth.}
+\label{fig:q3complexity}
+\end{figure}
+
+\textbf{Ridge vs.\ Lasso (\cref{fig:q3paths}).} All size variables are negatively correlated with mpg, yet OLS gives
+\texttt{displacement} a \emph{positive} coefficient (+3.85\,mpg per SD) offset by a large negative \texttt{weight}
+coefficient ($-7.00$) --- a collinearity artefact; over 300 bootstrap resamples the size coefficients vary strongly (mean
+SD 0.83) and \texttt{horsepower} flips sign in 37\%. The CV-optimal penalties are weak (Ridge $\alpha=0.49$, Lasso
+$\alpha=0.017$; Lasso only removes \texttt{origin\_japan}), because OLS variance is modest with 238 rows and 8 columns.
+Stronger penalties show the difference: Ridge \emph{shrinks} the correlated coefficients towards similar values (at
+$\alpha=100$: $-1.01$, $-1.01$, $-1.06$ for cylinders, displacement, horsepower; $-1.99$ for weight), removing the
+spurious sign and lowering the bootstrap SD to 0.13 --- the grouping effect. Lasso \emph{selects}: it removes
+\texttt{origin\_japan}, \texttt{horsepower}, \texttt{displacement}, \texttt{acceleration}, \texttt{origin\_usa},
+\texttt{cylinders} and keeps \texttt{model\_year} and finally \texttt{weight}. At $\alpha=0.1$ \texttt{weight} is kept
+in 100\% of resamples but each other size variable in only 27--34\%, so a zero Lasso coefficient does not mean that a
+variable is unrelated to mpg. The stability costs bias (CV RMSE 3.39 $\rightarrow$ 3.81 at Ridge $\alpha=100$): here
+regularisation buys interpretability and stability, while accuracy comes from modelling the non-linearity.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\textwidth]{q3_coefficient_paths.pdf}
+\caption{Ridge and Lasso coefficient paths (standardised features) and Lasso sparsity; dashed: CV-optimal $\alpha$.}
+\label{fig:q3paths}
+\end{figure}
+
+\subsection{Decision trees, bagging and boosting (Q4)}
+\label{sec:q4results}
+\textbf{Single tree.} The best entropy tree (CV macro-F1 0.7927 $\pm$ 0.0048) and the best Gini tree (0.7922 $\pm$
+0.0076) differ by a tenth of one fold SD. Complexity control matters: the unrestricted tree grows 5{,}028 leaves (train
+0.973, CV 0.753); a depth limit (best 0.787 at depth 8) or larger leaves (0.788 at 50 rows) help, and cost-complexity
+pruning helps most ($\alpha=3\cdot10^{-4}$: 91 leaves, train 0.803, CV 0.793, selected), while $\alpha=0.01$ underfits
+(7 leaves, 0.757). \textbf{Decision paths} of the depth-3 tree in \cref{fig:smalltree}, whose eight leaves are listed as rules in
+\cref{tab:leaves} (validation macro-F1 0.761):
+\begin{itemize}
+  \item \emph{Correct \texttt{>50K}} (45, married, master's level, sales): married $\rightarrow$
+  \texttt{education\_num} $>12.5$ $\rightarrow$ \texttt{capital\_gain} $\le5{,}095.5$ $\rightarrow$ leaf of 3{,}378
+  people, 66.9\% \texttt{>50K} (validation 67.2\%). The other third become false positives --- the ``married + degree''
+  pattern found in Q2.
+  \item \emph{Correct \texttt{<=50K}} (35, married, 9th grade, farming): married $\rightarrow$ \texttt{education\_num}
+  $\le12.5$ $\rightarrow$ no large capital gain $\rightarrow$ leaf of 8{,}978 people, 29.6\% \texttt{>50K}.
+  \item \emph{Missed \texttt{>50K}} (43, married, some college, tech support): \emph{the same path and leaf} as the
+  farm worker. The leaf's majority label is applied to everybody in it; separating the two needs further splits
+  (occupation, age, hours) --- what deeper trees and ensembles add, at the price of variance.
+\end{itemize}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{q4_small_tree.pdf}
+\caption{Depth-3 tree (entropy), class proportions per node; the ``True'' branch of ``$\le0.5$'' means \emph{not} in that category.}
+\label{fig:smalltree}
+\end{figure}
+
+\begin{table}[H]
+\centering\small
+\caption{The eight leaves of the depth-3 tree in \cref{fig:smalltree} as rules (fitted on the training partition;
+married = \texttt{marital\_status = Married-civ-spouse}, edu = \texttt{education\_num}, CG = \texttt{capital\_gain}).}
+\label{tab:leaves}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lrrcrr@{}}
+\toprule
+Rule (root $\rightarrow$ leaf) & train rows & $P(\texttt{>50K})$ train & prediction & val.\ rows & $P(\texttt{>50K})$ val. \\
+\midrule
+not married, CG $\le7{,}139.5$, edu $\le12.5$ & 12{,}496 & 0.024 & \texttt{<=50K} & 4{,}167 & 0.024 \\
+married, edu $\le12.5$, CG $\le5{,}095.5$ & 8{,}978 & 0.296 & \texttt{<=50K} & 2{,}958 & 0.298 \\
+married, edu $>12.5$, CG $\le5{,}095.5$ & 3{,}378 & 0.669 & \texttt{>50K} & 1{,}134 & 0.672 \\
+not married, CG $\le7{,}139.5$, edu $>12.5$ & 3{,}073 & 0.153 & \texttt{<=50K} & 1{,}045 & 0.134 \\
+married, edu $>12.5$, CG $>5{,}095.5$ & 606 & 0.998 & \texttt{>50K} & 204 & 0.995 \\
+married, edu $\le12.5$, CG $>5{,}095.5$ & 463 & 0.978 & \texttt{>50K} & 153 & 0.993 \\
+not married, CG $>7{,}139.5$, age $>20$ & 276 & 0.971 & \texttt{>50K} & 97 & 0.990 \\
+not married, CG $>7{,}139.5$, age $\le20$ & 4 & 0.000 & \texttt{<=50K} & 0 & --- \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Random forest (\cref{fig:rf}).} The tuned forest (no depth limit, 30 of 91 columns per split, leaves $\ge3$)
+reaches CV macro-F1 0.801. Validation macro-F1 rises from 0.767 (one tree) to 0.802 (100 trees) and then flattens while
+training macro-F1 stays $\approx0.87$: more trees never increase overfitting, they only remove variance; the
+out-of-bag estimate tracks validation (500 trees: 0.801 vs.\ 0.804). Deeper trees widen the train--validation gap to
+0.07 but validation never falls, unlike for the single tree. Validation macro-F1 peaks at 18 columns per split (0.804;
+91 = plain bagging: 0.798; one column: 0.549). The variance experiment quantifies \cref{eq:rfvar}: bagging alone
+reduces a single tree's variance to 11\%, and restricting the candidate features lowers the tree correlation from
+$\rho=0.099$ (91 columns) to 0.023 (9 columns) and the variance to 3\%; too few features, however, make each tree weak.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{q4_rf_curves.pdf}
+\caption{Random forest: number of trees (with out-of-bag estimate), depth, features per split, and the variance /
+correlation experiment (diagnostics on validation).}
+\label{fig:rf}
+\end{figure}
+
+\textbf{Boosting (\cref{fig:boost}).} A smaller learning rate needs proportionally more rounds (gradient boosting,
+depth 5: peaks after 65, 145 and 406 rounds at rates 0.3, 0.1, 0.05) and gives slightly higher, flatter peaks. Too much
+flexibility overfits: depth-7 trees at rate 0.3 peak after 32 rounds (0.812) and fall to 0.795 after 250 while training
+macro-F1 exceeds 0.9; depth 7 never beats depth 5, so the selection (0.05, depth 5, 406 rounds) is an interior optimum.
+AdaBoost barely overfits (training folds 0.818 vs.\ CV 0.809) and improves with stronger base trees; its optimum lies
+at the edge of the grid (depth 4, 580 of 600 rounds) where the curve is flat (0.8091 at 600) --- a limitation.
+\emph{Sequential correction vs.\ bagging:} bagging averages deep, independent trees and reduces variance; boosting adds
+shallow trees one after another, each fitted to the current ensemble's errors (re-weighted examples in AdaBoost,
+negative log-loss gradient in gradient boosting), and reduces bias --- so too many or too large steps eventually fit noise,
+and rounds cannot be trained in parallel.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{q4_boosting_complexity.pdf}
+\caption{CV (solid) and training-fold (dashed) macro-F1 vs.\ number of rounds for AdaBoost (top) and gradient boosting
+(bottom); dotted line: selected number of rounds.}
+\label{fig:boost}
+\end{figure}
+
+\begin{table}[H]
+\centering\small
+\caption{Q4 comparison on validation (training on 29{,}274 rows, inference on 9{,}758 rows).}
+\label{tab:q4comp}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lcccccccc@{}}
+\toprule
+Model & CV macro-F1 & macro-F1 & accuracy & recall$_{>50K}$ & ROC-AUC & PR-AUC & train (s) & infer.\ (s) \\
+\midrule
+Gradient boosting & 0.816 $\pm$ 0.006 & \textbf{0.819} & \textbf{0.877} & 0.655 & \textbf{0.930} & \textbf{0.834} & 32.1 & 0.10 \\
+AdaBoost & 0.809 $\pm$ 0.004 & 0.814 & 0.872 & 0.655 & 0.928 & 0.827 & 54.4 & 0.66 \\
+Random forest & 0.801 $\pm$ 0.006 & 0.803 & 0.867 & 0.624 & 0.917 & 0.808 & 6.1 & 0.24 \\
+Categorical NB (Q2 reference) & 0.795 $\pm$ 0.002 & 0.797 & 0.837 & \textbf{0.820} & 0.921 & 0.811 & 0.05 & 0.01 \\
+Decision tree & 0.793 $\pm$ 0.005 & 0.787 & 0.861 & 0.567 & 0.909 & 0.785 & 0.31 & 0.02 \\
+Logistic regression (Q2) & 0.784 $\pm$ 0.005 & 0.783 & 0.852 & 0.602 & 0.908 & 0.767 & 0.39 & 0.02 \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\textbf{Comparison.} All ensembles beat the Q2 reference; the single tree does not. Naive Bayes differs in profile, not
+only in score: the highest recall and ranking quality comparable to the forest (ROC-AUC 0.921 vs.\ 0.917), so part of
+the forest's advantage comes from the operating point. Gradient boosting costs about 600 times more training time than
+NB for $+0.022$ macro-F1. \textbf{Feature importance (\cref{fig:importance}).} MDI and validation permutation importance
+agree on the leading features (Spearman 0.82--0.98), but mislead in four controlled ways:
+\begin{enumerate}
+  \item \emph{MDI rewards splittable noise:} added \texttt{fnlwgt} and a uniform random number receive forest MDI 0.086
+  and 0.084 (ranks 6--7 of 14, above \texttt{occupation} and \texttt{hours\_per\_week}) but permutation importance
+  below 0.001 --- many thresholds let deep trees fit noise in small nodes, and MDI is measured on training data
+  \citep{strobl2007}.
+  \item \emph{Correlated features hide each other:} permuting \texttt{relationship} alone costs the forest 0.014,
+  \texttt{marital\_status} alone 0.072, both 0.110; for NB 0.013, 0.009 and 0.083. MDI splits the credit arbitrarily
+  (\texttt{relationship}: forest 0.107, gradient boosting 0.010).
+  \item \emph{Zero importance $\neq$ unused information:} \texttt{sex} has permutation importance $\approx0$ for every
+  model although income and errors differ strongly by sex --- the information enters via \texttt{relationship}.
+  \item \emph{One-hot dilution:} the best \texttt{occupation} column ranks 8th of 91 columns, the feature 6th; for
+  \texttt{race} the best column ranks 19th. Importances must be aggregated per feature.
+\end{enumerate}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{q4_importance.pdf}
+\caption{Impurity importance (left, training data) vs.\ permutation importance on validation (right; diamonds: NB).}
+\label{fig:importance}
+\end{figure}
+
+% ===========================================================================
+% 06_error_robustness
+% ===========================================================================
+\section{Error analysis, robustness, uncertainty and limitations}
+\label{sec:errors}
+
+\subsection{Error analysis of the Q2 model (Q2e)}
+\label{sec:q2errors}
+Categorical NB (best CV macro-F1 in Q2) misclassifies 1{,}588 of the 9{,}758 validation rows; only validation labels
+were used. \textbf{Patterns:} 98\% of false positives are married (true negatives: 21\%) and 47\% work at least 45 hours
+(17\%); married people have a 47\% false-positive rate. False negatives are high earners who look like the typical
+low-income profile: less often married than the high earners found (52\% vs.\ 93\%), more often female (36\% vs.\ 9\%),
+younger, part-time, rarely with capital gains (3\% vs.\ 26\%). By rule-based pattern, 73\% of the errors are married
+false positives (with long hours 25\%, with a degree 18\%, other 30\%) and 24\% are false negatives with modest education
+or without the ``married + capital gain'' signal. \Cref{tab:examples} lists twelve inspected errors.
+
+\begin{table}[H]
+\centering\footnotesize
+\caption{Twelve inspected validation errors ($p$ = predicted $P(\texttt{>50K})$; edu = \texttt{education\_num}; h = hours;
+CG/CL = capital gain/loss).}
+\label{tab:examples}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}rlrrrllrrrl@{}}
+\toprule
+row & type & $p$ & age & edu & marital & occupation & h & CG & CL & pattern \\
+\midrule
+38514 & FN & 0.000 & 20 & 8 & never married & other-service & 35 & 0 & 0 & no married/capital signal \\
+36014 & FN & 0.000 & 74 & 10 & divorced & sales & 30 & 7{,}262 & 0 & modest education \\
+23273 & FN & 0.000 & 22 & 10 & never married & other-service & 32 & 0 & 0 & no married/capital signal \\
+48473 & FN & 0.000 & 68 & 10 & married & (missing) & 10 & 0 & 1{,}648 & modest education \\
+41464 & FN & 0.000 & 64 & 9 & married & handlers-cleaners & 60 & 0 & 0 & modest education \\
+16520 & FP & 1.000 & 61 & 14 & married & sales & 50 & 3{,}103 & 0 & capital gain, \texttt{<=50K} \\
+17124 & FP & 0.999 & 45 & 14 & married & exec-managerial & 40 & 4{,}386 & 0 & capital gain, \texttt{<=50K} \\
+34808 & FP & 0.999 & 55 & 15 & married & prof-specialty & 55 & 0 & 0 & married + degree \\
+5123 & FP & 0.999 & 28 & 14 & married (wife) & prof-specialty & 55 & 0 & 1{,}902 & married + degree \\
+6232 & FP & 0.999 & 90 & 13 & married & prof-specialty & 50 & 10{,}566 & 0 & capital gain, \texttt{<=50K} \\
+40995 & FN & 0.500 & 38 & 12 & married & tech-support & 21 & 0 & 0 & part-time high earner \\
+44205 & FN & 0.500 & 53 & 9 & married & adm-clerical & 40 & 0 & 0 & modest education \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\textbf{Why the model fails.} The NB log-odds decompose into per-feature log-likelihood ratios, revealing
+(i) \emph{double counting}: \texttt{relationship = Husband} and \texttt{marital\_status = Married-civ-spouse} encode the
+same fact, yet both add +0.94, inflating $P(\texttt{>50K})$ for married people (consistent with the optimal threshold
+0.78); and (ii) \emph{zero-frequency over-confidence}: with $\alpha=0.001$ and one bin per value, rare values get extreme
+ratios (age 20: $-12.2$; workclass Without-pay: $-8.3$) that override all other evidence, so 40\% of errors have
+$|p-0.5|\ge0.35$. \textbf{Irreducible error:} 25.5\% of the errors have a training row with exactly the same 12 feature
+values, and about half of those twins carry the predicted label. \textbf{Subgroups:} accuracy is higher for women (0.94)
+than men (0.79), yet the model finds only 53\% of high-earning women vs.\ 87\% of men, and men get a 25\% vs.\ 1.4\%
+false-positive rate --- overall accuracy (0.84) hides both. \textbf{Improvements:} merge or drop redundant household
+features; larger $\alpha$, coarser bins or calibration; cost-based thresholds chosen on training/validation data
+(+0.010 for NB); zero indicators and $\log(1+x)$ amounts for LR/$k$-NN; interaction models (Q4); subgroup monitoring.
+
+\subsection{Residual analysis of the regression models (Q3e)}
+\label{sec:q3errors}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.92\textwidth]{q3_residual_plots.pdf}
+\caption{Predicted vs.\ actual (top) and residuals vs.\ predicted with rolling mean (bottom) on the 80 validation cars.}
+\label{fig:residuals}
+\end{figure}
+
+OLS shows a \textbf{U-shaped residual trend} (\cref{fig:residuals}): it under-predicts the heaviest cars, over-predicts
+the 16--28\,mpg range and under-predicts above 30\,mpg, because fuel consumption ($\approx1/\text{mpg}$) rather than mpg is
+close to linear in weight; polynomial terms and the forest remove most of it (a log or reciprocal target would be an
+alternative). Residuals are \textbf{heteroscedastic} (forest residual SD 1.62\,mpg for predictions below 20, 3.91 above
+30). The largest residuals (\cref{tab:residuals}) are mostly light Japanese and European cars whose inputs are almost
+identical to cars with very different mpg; the 1981 Cutlass LS has an unusual 350-cubic-inch V8 with only 105\,hp. The
+validation partition contains none of the seven diesels, but out-of-fold residuals on the training cars show that the
+three largest errors are exactly the three training diesels (under-predicted by 17.5, 11.0, 10.8\,mpg): engine type is
+not a feature, so a diesel looks like a heavy petrol car.
+
+\begin{table}[H]
+\centering\small
+\caption{Largest validation residuals of the random forest (actual $-$ predicted, mpg).}
+\label{tab:residuals}
+\begin{tabular}{@{}llrrrrrr@{}}
+\toprule
+Car & origin & year & cyl. & weight & mpg & predicted & residual \\
+\midrule
+mazda glc & japan & 80 & 4 & 2{,}110 & 46.6 & 37.7 & +8.9 \\
+toyota carina & japan & 73 & 4 & 2{,}279 & 20.0 & 26.2 & $-6.2$ \\
+mazda glc custom & japan & 82 & 4 & 1{,}970 & 31.0 & 36.7 & $-5.7$ \\
+renault 5 gtl & europe & 77 & 4 & 1{,}825 & 36.0 & 30.3 & +5.7 \\
+datsun b210 gx & japan & 78 & 4 & 2{,}070 & 39.4 & 33.8 & +5.6 \\
+oldsmobile cutlass ls & usa & 81 & 8 & 3{,}725 & 26.6 & 21.4 & +5.2 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Robustness to corrupted inputs (Q5b)}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\textwidth]{q5_robustness.pdf}
+\caption{Validation macro-F1 under item non-response (left) and numeric reporting error (right); mean $\pm$ sd over
+five draws identical for all models; severity 0 = clean data.}
+\label{fig:robust}
+\end{figure}
+
+\textbf{Missing values} hurt all models roughly linearly (\cref{fig:robust}). Gradient boosting is best at 10\% (0.789),
+but from 20\% on Naive Bayes is best (0.710 at 40\%; drop 0.088 vs.\ 0.117--0.156): it adds independent per-feature
+evidence, so a gap removes one contribution, whereas trees route imputed values down paths learned for real values.
+Moreover, ``Missing'' occupation or workclass was informative in training, but injected gaps are not --- the tree models'
+share of positive predictions falls from 0.17--0.20 to 0.08 at 40\%. \textbf{Numeric noise} separates the models: logistic
+regression is almost unaffected (0.769 at 0.5\,SD) because a linear score moves little when inputs move little; Naive
+Bayes collapses already at 0.1\,SD (0.797 $\rightarrow$ 0.653) because nearly every value is its own bin with an extreme
+log-ratio and zero capital amounts turn positive; gradient boosting loses most among the trees ($-0.108$ at 0.5\,SD).
+Mean share of clean macro-F1 retained over the six conditions: LR 95.6\%, forest 93.0\%, tree 92.3\%, gradient boosting
+90.5\%, NB 87.5\% --- the most accurate model is not the most robust.
+
+\subsection{Uncertainty: paired bootstrap (Q5c)}
+\begin{table}[H]
+\centering\small
+\caption{Paired bootstrap of $\Delta$ = macro-F1(gradient boosting) $-$ macro-F1(other); unit: one row, $B=2{,}000$,
+95\% percentile intervals.}
+\label{tab:bootstrap}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+ & \multicolumn{2}{c}{validation ($n=9{,}758$)} & \multicolumn{2}{c}{out-of-fold ($n=29{,}274$)} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+Other model & $\Delta$ & 95\% CI & $\Delta$ & 95\% CI \\
+\midrule
+Random forest & +0.016 & [0.010, 0.022] & +0.015 & [0.012, 0.019] \\
+Categorical NB & +0.022 & [0.013, 0.032] & +0.021 & [0.016, 0.027] \\
+Decision tree & +0.033 & [0.026, 0.040] & +0.023 & [0.019, 0.026] \\
+Logistic regression & +0.036 & [0.029, 0.043] & +0.032 & [0.028, 0.036] \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+All intervals exclude zero and no resample has $\Delta\le0$. Pairing matters: the single-model intervals of gradient
+boosting [0.810, 0.828] and the forest [0.794, 0.813] overlap, yet their paired difference excludes zero, because both
+are scored on the same people and shared variation cancels (SE 0.0033 vs.\ $\approx0.0046$ for one model).
+\textbf{The interval supports} that, for these fitted models, the advantage is not an accident of which people are in the
+validation set. \textbf{It does not cover} training variability (models are fixed; gradient boosting did win all five CV
+folds, e.g.\ by $0.015\pm0.003$ over the forest), selection optimism (the reference was chosen because it scored best;
+no multiplicity correction), other populations, or whether the gain is worth its costs (\cref{sec:selection}).
+
+\subsection{Limitations and threats to validity}
+\label{sec:limitations}
+(1) \emph{External validity:} 1994 US census data, unweighted, unadjusted \$50K threshold; 398 cars from 1970--82.
+(2) \emph{One split, validation reused} across Q2--Q5 (somewhat optimistic; the small validation--test gaps suggest
+little harm). (3) \emph{Finite grids and a fixed threshold:} AdaBoost's optimum lies at a grid edge, and every Q5
+candidate uses threshold 0.5 although threshold moving helps all models. (4) \emph{Synthetic corruptions}, partly harsher
+than real errors (\cref{sec:posthoc}). (5) \emph{Subjective multi-criteria inputs} and min--max normalisation; the
+selection flips under modest weight changes. (6) \emph{Statistical assumptions:} independent rows (households may be
+dependent), fixed models, no multiplicity correction; timings vary between runs. (7) \emph{Construct validity:}
+macro-F1 weights both classes equally. (8) \emph{Fairness:} large error-rate differences by sex, no mitigation.
+(9) \emph{Irreducible error} from identical profiles with different labels.
+
+% ===========================================================================
+% 07_selection
+% ===========================================================================
+\section{Final model selection and test evaluation}
+\label{sec:selection}
+
+\paragraph{Candidates (Q5a).} With the Q2/Q4 settings, 5-fold CV macro-F1 (mean $\pm$ sd) is: gradient boosting
+$0.816\pm0.006$, random forest $0.801\pm0.006$, Categorical NB $0.795\pm0.002$, decision tree $0.794\pm0.006$\footnote{The decision tree differs by 0.001 from \cref{tab:q4comp} because Q5
+thresholds \texttt{predict\_proba} at $\ge 0.5$, which assigns leaves with an
+exact 50/50 split to \texttt{>50K}; the other candidates reproduce their
+Q2/Q4 macro-F1 values.},
+logistic regression $0.784\pm0.006$. Gradient boosting beats every other candidate in all five folds; the SD of a
+fold-wise difference is about half of a single model's fold SD because both models face the same folds.
+
+\paragraph{Multi-criteria selection (Q5d).} Intended use: a batch screening model that flags likely high earners (e.g.\
+to prioritise a survey follow-up). Decisions affect people, so both error types matter, the model must survive
+imperfect answers, and it should be explainable and auditable. \Cref{tab:mcda} lists the criteria, weights and
+scores. Expert scores (1--5): interpretability --- tree 5 (one rule path per prediction), LR and NB 4 (additive
+per-feature contributions), forest and boosting 2 (post-hoc explanations only); implementation --- LR 5 (one
+hyperparameter), tree and forest 4, NB 3 (custom binning), boosting 3 (three interacting hyperparameters, costly tuning).
+Continuous criteria are min--max scaled over the candidates (times on a log scale, inverted); expert scores map to
+$(s-1)/4$.
+
+\begin{table}[H]
+\centering\small
+\caption{Multi-criteria table: raw values (normalised scores) and weighted total; rule: highest total.}
+\label{tab:mcda}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lcccccc|c@{}}
+\toprule
+Criterion & performance & robustness & interpretability & training cost & inference cost & implementation & \\
+Measurement & val.\ macro-F1 & \% retained (Q5b) & expert score & train time (s) & ms / 1{,}000 rows & expert score & \\
+Weight & \textbf{0.35} & \textbf{0.20} & \textbf{0.20} & \textbf{0.05} & \textbf{0.05} & \textbf{0.15} & \textbf{score} \\
+\midrule
+Logistic regression & 0.783 (0.00) & 95.6 (1.00) & 4 (0.75) & 0.27 (0.74) & 1.0 (1.00) & 5 (1.00) & \textbf{0.587} \\
+Gradient boosting & 0.819 (1.00) & 90.5 (0.37) & 2 (0.25) & 34.4 (0.00) & 6.8 (0.41) & 3 (0.50) & 0.570 \\
+Decision tree & 0.786 (0.09) & 92.3 (0.59) & 5 (1.00) & 0.22 (0.78) & 1.1 (0.97) & 4 (0.75) & 0.548 \\
+Random forest & 0.803 (0.56) & 93.0 (0.68) & 2 (0.25) & 6.1 (0.27) & 24.8 (0.00) & 4 (0.75) & 0.506 \\
+Categorical NB & 0.797 (0.39) & 87.5 (0.00) & 4 (0.75) & 0.05 (1.00) & 1.5 (0.88) & 3 (0.50) & 0.454 \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+Weights: performance is the purpose but the top models differ little (0.35); survey data are incomplete and noisy
+(robustness 0.20); decisions about people must be explainable (0.20); all models train in under a minute and score
+fast (0.05 each); maintenance matters (0.15). \textbf{Logistic regression is selected} (0.587 vs.\ 0.570 for gradient
+boosting). \textbf{The choice is fragile:} gradient boosting wins once the performance weight reaches 0.37, when the
+weight of robustness, interpretability or implementation is halved, when a cost criterion is dropped, and even when
+the training-cost weight is halved (margin 0.001); the tree wins if interpretability is doubled. Over 10{,}000 random
+weight vectors near the chosen ones LR wins 54\% and gradient boosting 41\%; over uniformly random weights LR wins 66\%,
+the tree 17\%, NB 9\%, gradient boosting 8\%, the forest never. Min--max scaling also stretches small differences (0.783
+vs.\ 0.819 becomes 0 vs.\ 1). The analysis thus reveals a genuine trade-off: for an accuracy-first application the
+same procedure selects gradient boosting. (Times are wall-clock measurements; the selection and switch point were the
+same in an earlier run.)
+
+\paragraph{Freezing and the single test evaluation (Q5e).} The candidates (fitted on the training partition only),
+hyperparameters, threshold 0.5, weights, expert scores, selection rule and selected model were written to
+\texttt{results/q5\_frozen\_candidates.json}; only then was the test partition loaded and every candidate evaluated
+once (\cref{tab:test}). Nothing was refitted or re-tuned afterwards.
+
+\begin{table}[H]
+\centering\small
+\caption{Single test evaluation of the frozen candidates (9{,}758 rows, 2{,}336 positives; 95\% bootstrap CI, 2{,}000
+resamples).}
+\label{tab:test}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lccccccc@{}}
+\toprule
+Candidate & test macro-F1 & 95\% CI & val.\ macro-F1 & test $-$ val. & accuracy & recall$_{>50K}$ & ROC-AUC \\
+\midrule
+\textbf{Logistic regression (selected)} & 0.780 & [0.770, 0.790] & 0.783 & $-0.003$ & 0.849 & 0.604 & 0.904 \\
+Gradient boosting & \textbf{0.815} & [0.806, 0.824] & 0.819 & $-0.005$ & \textbf{0.873} & 0.656 & \textbf{0.926} \\
+Decision tree & 0.789 & [0.778, 0.799] & 0.786 & $+0.002$ & 0.861 & 0.578 & 0.910 \\
+Random forest & 0.801 & [0.791, 0.810] & 0.803 & $-0.002$ & 0.864 & 0.629 & 0.914 \\
+Categorical NB & 0.792 & [0.783, 0.801] & 0.797 & $-0.005$ & 0.834 & \textbf{0.806} & 0.916 \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+All test scores are within $-0.005$ to $+0.002$ of validation and the ranking is unchanged, so there is no sign of
+overfitting to the validation partition. The selected logistic regression obtains test macro-F1 0.780 (CI 0.770--0.790);
+the paired test difference to gradient boosting, $+0.035$ [0.028, 0.042], confirms the accuracy price foreseen on
+validation ($+0.036$). LR was chosen for robustness (95.6\% vs.\ 90.5\% of clean macro-F1 retained), transparency (one
+additive coefficient per input column) and simplicity; the accuracy-first alternative is documented rather than adopted
+after seeing the test result, which the protocol forbids. On test, LR finds 49\% of high-earning women vs.\ 63\% of men,
+and men receive five times the false-positive rate (0.106 vs.\ 0.022) --- the subgroup pattern of Q2 persists. For Q3,
+the frozen random forest obtains test RMSE 2.61\,mpg (validation 2.52) with an unchanged ranking (\cref{tab:q3}).
+
+\paragraph{Post-hoc check (after the test evaluation; validation data only; changes nothing above).}
+\label{sec:posthoc}
+The noise scenario also turned zero capital amounts into positive ones. Repeating it with noise only on \texttt{age},
+\texttt{education\_num} and \texttt{hours\_per\_week} and a multiplicative error on capital amounts (zero stays zero),
+Naive Bayes no longer collapses (0.755 / 0.751 / 0.740 instead of 0.653 / 0.639 / 0.641). Logistic regression stays the
+most robust (95.6\%) and is still selected (0.587); NB moves to second place (0.574) and gradient boosting falls to
+0.495. The frozen decision therefore does not depend on the questionable part of the scenario.
+
+% ===========================================================================
+% 08_llm
+% ===========================================================================
+\section{LLM Usage Disclosure}
+
+In accordance with the course policy, this section discloses the use of large
+language models (LLMs) during the preparation of this submission. A single tool
+was used throughout: \textbf{Claude Opus 5.5} (Anthropic). The model was used
+for the following purposes:
+
+\begin{itemize}
+  \item \textbf{Understanding the assignment requirements:} I provided the
+        assignment PDF to the model and asked it to explain the required tasks
+        and the expected report structure in sequential order.
+  \item \textbf{Code development:} The model assisted with writing parts of the
+        code.
+  \item \textbf{Debugging:} The model helped identify and fix errors in the code.
+  \item \textbf{Notebook comments:} The model helped translate the comments in
+        the Jupyter notebooks into correct English.
+  \item \textbf{Consistency checking:} The model checked whether the outputs
+        produced by the code were consistent with what was written in the report.
+  \item \textbf{Translation:} The model assisted in translating my report into
+        English.
+  \item \textbf{Proofreading:} The model reviewed the report to identify parts
+        that required correction.
+\end{itemize}
+
+\begin{enumerate}
+  \item \textbf{Assignment requirements:}
+        \textit{``This is my assignment. Please read it carefully and
+        thoroughly without omitting anything, determine what it requires, and
+        explain everything that needs to be done from beginning to end.''}
+  \item \textbf{Debugging:}
+        \textit{``Please check these notebooks for any errors.''}
+  \item \textbf{Report requirements:}
+        \textit{``Could you list, in order, what is required for the report?''}
+  \item \textbf{Code development:}
+        \textit{``Help me write the Python code for this part of the assignment,
+        following the requirements in the assignment PDF.''}
+  \item \textbf{Debugging:}
+        \textit{``I am getting the following error in my notebook. Explain what
+        causes it and how I can fix it.''}
+  \item \textbf{Notebook comments:}
+        \textit{``Translate the comments in this notebook into clear and correct
+        English without changing the code.''}
+  \item \textbf{Consistency checking:}
+        \textit{``Check whether the results in my notebook outputs match the
+        values and statements in my report, and list any inconsistencies.''}
+  \item \textbf{Translation:}
+        \textit{``Translate this section of my report from Turkish into English
+        without changing its content or meaning.''}
+  \item \textbf{Proofreading:}
+        \textit{``Review my report and point out any errors or parts that need
+        to be corrected.''}
+\end{enumerate}
+
+
+% ===========================================================================
+% 09_reproducibility
+% ===========================================================================
+\section{References and reproducibility appendix}
+\label{sec:repro}
+
+\textbf{Repository:} \repourl{} --- \texttt{data/} (raw files, fixed splits, sources and SHA-256 checksums),
+\texttt{src/} (\texttt{common.py}: seed, loading, splitting; \texttt{models.py}: all pipelines), \texttt{notebooks/}
+(Q1--Q5, executed), \texttt{results/} (tables as CSV/\LaTeX, figures as PNG/PDF, tuned settings, frozen Q5
+configuration, per-notebook software versions), \texttt{report/}, \texttt{requirements.txt}, \texttt{run\_all.py},
+\texttt{README.md}.
+
+\textbf{Commands} (Python 3.13; notebooks run in order because Q1 writes the split and Q2/Q4 write tuned settings):
+\begin{verbatim}
+pip install -r requirements.txt
+python run_all.py          # executes notebooks/Q1 ... Q5 in place
+cd report && latexmk -pdf main.tex
+\end{verbatim}
+
+\textbf{Configuration:} seed 463; Adult split 29{,}274 / 9{,}758 / 9{,}758, Auto MPG 238 / 80 / 80; CV as in
+\cref{sec:validation}; search spaces in \cref{tab:grids}; bootstrap 2{,}000 resamples; corruption seeds $1000r+100s$;
+the staged boosting curves are cached in \texttt{results/cache/} on the first run (this folder is not included in the
+archive, so a fresh run of Q4 recomputes them, about 25\,min; delete it to force a recomputation).
+
+\textbf{Data provenance:} Adult --- \url{https://archive.ics.uci.edu/dataset/2/adult}, copy from
+\url{https://raw.githubusercontent.com/jbrownlee/Datasets/master/adult-all.csv} (48{,}842 rows). Auto MPG ---
+\url{https://archive.ics.uci.edu/dataset/9/auto+mpg}, copy from
+\url{https://raw.githubusercontent.com/mwaskom/seaborn-data/master/mpg.csv} (398 rows). Checksums in
+\texttt{data/README.md}.
+
+\bibliographystyle{plainnat}
+\bibliography{references}
+
+
+\end{document}

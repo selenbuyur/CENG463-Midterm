@@ -1,0 +1,14 @@
+\begin{table}
+\label{tab:q5_validation_metrics}
+\begin{tabular}{lrrrrrrrrr}
+\toprule
+model & macro\_F1 & accuracy & balanced\_acc & recall\_>50K & precision\_>50K & ROC\_AUC & PR\_AUC & train time (s) & inference time (ms / 1,000 rows) \\
+\midrule
+Logistic Regression & 0.7831 & 0.8520 & 0.7665 & 0.6023 & 0.7320 & 0.9082 & 0.7665 & 0.2691 & 1.0146 \\
+Categorical NB & 0.7971 & 0.8373 & 0.8313 & 0.8198 & 0.6213 & 0.9207 & 0.8113 & 0.0503 & 1.5001 \\
+Decision tree & 0.7863 & 0.8604 & 0.7600 & 0.5672 & 0.7906 & 0.9090 & 0.7848 & 0.2153 & 1.1196 \\
+Random forest & 0.8033 & 0.8668 & 0.7835 & 0.6237 & 0.7758 & 0.9168 & 0.8077 & 6.1128 & 24.8489 \\
+Gradient boosting & 0.8193 & 0.8766 & 0.8007 & 0.6550 & 0.7936 & 0.9301 & 0.8335 & 34.3731 & 6.7688 \\
+\bottomrule
+\end{tabular}
+\end{table}

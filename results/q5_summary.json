@@ -1,0 +1,957 @@
+{
+  "cv": [
+    {
+      "model": "Logistic Regression",
+      "CV macro_F1 mean": 0.7839,
+      "CV macro_F1 std": 0.006,
+      "CV accuracy mean": 0.8524,
+      "CV accuracy std": 0.0043,
+      "CV balanced_acc mean": 0.7674,
+      "CV balanced_acc std": 0.0057,
+      "CV ROC_AUC mean": 0.9062,
+      "CV ROC_AUC std": 0.0035,
+      "CV PR_AUC mean": 0.7658,
+      "CV PR_AUC std": 0.0091
+    },
+    {
+      "model": "Categorical NB",
+      "CV macro_F1 mean": 0.7951,
+      "CV macro_F1 std": 0.002,
+      "CV accuracy mean": 0.8362,
+      "CV accuracy std": 0.0017,
+      "CV balanced_acc mean": 0.8276,
+      "CV balanced_acc std": 0.002,
+      "CV ROC_AUC mean": 0.9197,
+      "CV ROC_AUC std": 0.0027,
+      "CV PR_AUC mean": 0.8091,
+      "CV PR_AUC std": 0.0055
+    },
+    {
+      "model": "Decision tree",
+      "CV macro_F1 mean": 0.7937,
+      "CV macro_F1 std": 0.0056,
+      "CV accuracy mean": 0.8602,
+      "CV accuracy std": 0.0022,
+      "CV balanced_acc mean": 0.7749,
+      "CV balanced_acc std": 0.0081,
+      "CV ROC_AUC mean": 0.9105,
+      "CV ROC_AUC std": 0.0037,
+      "CV PR_AUC mean": 0.7831,
+      "CV PR_AUC std": 0.0076
+    },
+    {
+      "model": "Random forest",
+      "CV macro_F1 mean": 0.8011,
+      "CV macro_F1 std": 0.0062,
+      "CV accuracy mean": 0.8645,
+      "CV accuracy std": 0.004,
+      "CV balanced_acc mean": 0.7829,
+      "CV balanced_acc std": 0.0063,
+      "CV ROC_AUC mean": 0.9168,
+      "CV ROC_AUC std": 0.0044,
+      "CV PR_AUC mean": 0.8061,
+      "CV PR_AUC std": 0.0087
+    },
+    {
+      "model": "Gradient boosting",
+      "CV macro_F1 mean": 0.8163,
+      "CV macro_F1 std": 0.0055,
+      "CV accuracy mean": 0.8743,
+      "CV accuracy std": 0.0039,
+      "CV balanced_acc mean": 0.7984,
+      "CV balanced_acc std": 0.0053,
+      "CV ROC_AUC mean": 0.9285,
+      "CV ROC_AUC std": 0.0046,
+      "CV PR_AUC mean": 0.8292,
+      "CV PR_AUC std": 0.0083
+    }
+  ],
+  "fold_differences": {
+    "Gradient boosting \u2212 Logistic Regression": {
+      "mean": 0.0324,
+      "std": 0.0023,
+      "min": 0.0299,
+      "max": 0.0354
+    },
+    "Gradient boosting \u2212 Categorical NB": {
+      "mean": 0.0212,
+      "std": 0.0043,
+      "min": 0.0172,
+      "max": 0.0278
+    },
+    "Gradient boosting \u2212 Decision tree": {
+      "mean": 0.0226,
+      "std": 0.0051,
+      "min": 0.0169,
+      "max": 0.029
+    },
+    "Gradient boosting \u2212 Random forest": {
+      "mean": 0.0152,
+      "std": 0.0027,
+      "min": 0.0128,
+      "max": 0.019
+    }
+  },
+  "validation": [
+    {
+      "model": "Logistic Regression",
+      "macro_F1": 0.7831,
+      "accuracy": 0.852,
+      "balanced_acc": 0.7665,
+      "recall_>50K": 0.6023,
+      "precision_>50K": 0.732,
+      "ROC_AUC": 0.9082,
+      "PR_AUC": 0.7665,
+      "train time (s)": 0.2691,
+      "inference time (ms / 1,000 rows)": 1.0146
+    },
+    {
+      "model": "Categorical NB",
+      "macro_F1": 0.7971,
+      "accuracy": 0.8373,
+      "balanced_acc": 0.8313,
+      "recall_>50K": 0.8198,
+      "precision_>50K": 0.6213,
+      "ROC_AUC": 0.9207,
+      "PR_AUC": 0.8113,
+      "train time (s)": 0.0503,
+      "inference time (ms / 1,000 rows)": 1.5001
+    },
+    {
+      "model": "Decision tree",
+      "macro_F1": 0.7863,
+      "accuracy": 0.8604,
+      "balanced_acc": 0.76,
+      "recall_>50K": 0.5672,
+      "precision_>50K": 0.7906,
+      "ROC_AUC": 0.909,
+      "PR_AUC": 0.7848,
+      "train time (s)": 0.2153,
+      "inference time (ms / 1,000 rows)": 1.1196
+    },
+    {
+      "model": "Random forest",
+      "macro_F1": 0.8033,
+      "accuracy": 0.8668,
+      "balanced_acc": 0.7835,
+      "recall_>50K": 0.6237,
+      "precision_>50K": 0.7758,
+      "ROC_AUC": 0.9168,
+      "PR_AUC": 0.8077,
+      "train time (s)": 6.1128,
+      "inference time (ms / 1,000 rows)": 24.8489
+    },
+    {
+      "model": "Gradient boosting",
+      "macro_F1": 0.8193,
+      "accuracy": 0.8766,
+      "balanced_acc": 0.8007,
+      "recall_>50K": 0.655,
+      "precision_>50K": 0.7936,
+      "ROC_AUC": 0.9301,
+      "PR_AUC": 0.8335,
+      "train time (s)": 34.3731,
+      "inference time (ms / 1,000 rows)": 6.7688
+    }
+  ],
+  "robustness": [
+    {
+      "scenario": "missing values (MCAR rate)",
+      "severity": 0.1,
+      "model": "Categorical NB",
+      "macro_F1": 0.7794,
+      "sd": 0.0026,
+      "ROC_AUC": 0.9082,
+      "pos_rate": 0.3284,
+      "drop vs clean": 0.0178,
+      "retained (%)": 97.7715
+    },
+    {
+      "scenario": "missing values (MCAR rate)",
+      "severity": 0.1,
+      "model": "Decision tree",
+      "macro_F1": 0.7544,
+      "sd": 0.0032,
+      "ROC_AUC": 0.8858,
+      "pos_rate": 0.1478,
+      "drop vs clean": 0.032,
+      "retained (%)": 95.9339
+    },
+    {
+      "scenario": "missing values (MCAR rate)",
+      "severity": 0.1,
+      "model": "Gradient boosting",
+      "macro_F1": 0.7893,
+      "sd": 0.0024,
+      "ROC_AUC": 0.9113,
+      "pos_rate": 0.1688,
+      "drop vs clean": 0.03,
+      "retained (%)": 96.3346
+    },
+    {
+      "scenario": "missing values (MCAR rate)",
+      "severity": 0.1,
+      "model": "Logistic Regression",
+      "macro_F1": 0.7575,
+      "sd": 0.0022,
+      "ROC_AUC": 0.8915,
+      "pos_rate": 0.1754,
+      "drop vs clean": 0.0256,
+      "retained (%)": 96.7327
+    },
+    {
+      "scenario": "missing values (MCAR rate)",
+      "severity": 0.1,
+      "model": "Random forest",
+      "macro_F1": 0.7765,
+      "sd": 0.0028,
+      "ROC_AUC": 0.9059,
+      "pos_rate": 0.1645,
+      "drop vs clean": 0.0268,
+      "retained (%)": 96.6608
+    },
+    {
+      "scenario": "missing values (MCAR rate)",
+      "severity": 0.2,
+      "model": "Categorical NB",
+      "macro_F1": 0.7608,
+      "sd": 0.0014,
+      "ROC_AUC": 0.8944,
+      "pos_rate": 0.3425,
+      "drop vs clean": 0.0363,
+      "retained (%)": 95.4419
+    },
+    {
+      "scenario": "missing values (MCAR rate)",
+      "severity": 0.2,
+      "model": "Decision tree",
+      "macro_F1": 0.7183,
+      "sd": 0.0023,
+      "ROC_AUC": 0.8612,
+      "pos_rate": 0.1231,
+      "drop vs clean": 0.068,
+      "retained (%)": 91.3491
+    },
+    {
+      "scenario": "missing values (MCAR rate)",
+      "severity": 0.2,
+      "model": "Gradient boosting",
+      "macro_F1": 0.7526,
+      "sd": 0.0048,
+      "ROC_AUC": 0.8919,
+      "pos_rate": 0.1412,
+      "drop vs clean": 0.0667,
+      "retained (%)": 91.8577
+    },
+    {
+      "scenario": "missing values (MCAR rate)",
+      "severity": 0.2,
+      "model": "Logistic Regression",
+      "macro_F1": 0.7294,
+      "sd": 0.003,
+      "ROC_AUC": 0.8747,
+      "pos_rate": 0.1557,
+      "drop vs clean": 0.0537,
+      "retained (%)": 93.1406
+    },
+    {
+      "scenario": "missing values (MCAR rate)",
+      "severity": 0.2,
+      "model": "Random forest",
+      "macro_F1": 0.7444,
+      "sd": 0.0053,
+      "ROC_AUC": 0.8919,
+      "pos_rate": 0.1373,
+      "drop vs clean": 0.0589,
+      "retained (%)": 92.6689
+    },
+    {
+      "scenario": "missing values (MCAR rate)",
+      "severity": 0.4,
+      "model": "Categorical NB",
+      "macro_F1": 0.7097,
+      "sd": 0.0033,
+      "ROC_AUC": 0.8545,
+      "pos_rate": 0.387,
+      "drop vs clean": 0.0875,
+      "retained (%)": 89.028
+    },
+    {
+      "scenario": "missing values (MCAR rate)",
+      "severity": 0.4,
+      "model": "Decision tree",
+      "macro_F1": 0.6401,
+      "sd": 0.0081,
+      "ROC_AUC": 0.8071,
+      "pos_rate": 0.08,
+      "drop vs clean": 0.1462,
+      "retained (%)": 81.406
+    },
+    {
+      "scenario": "missing values (MCAR rate)",
+      "severity": 0.4,
+      "model": "Gradient boosting",
+      "macro_F1": 0.6636,
+      "sd": 0.0067,
+      "ROC_AUC": 0.8454,
+      "pos_rate": 0.0838,
+      "drop vs clean": 0.1557,
+      "retained (%)": 80.9915
+    },
+    {
+      "scenario": "missing values (MCAR rate)",
+      "severity": 0.4,
+      "model": "Logistic Regression",
+      "macro_F1": 0.6667,
+      "sd": 0.004,
+      "ROC_AUC": 0.8342,
+      "pos_rate": 0.1094,
+      "drop vs clean": 0.1165,
+      "retained (%)": 85.1291
+    },
+    {
+      "scenario": "missing values (MCAR rate)",
+      "severity": 0.4,
+      "model": "Random forest",
+      "macro_F1": 0.6559,
+      "sd": 0.0083,
+      "ROC_AUC": 0.85,
+      "pos_rate": 0.0809,
+      "drop vs clean": 0.1474,
+      "retained (%)": 81.6508
+    },
+    {
+      "scenario": "numeric noise (\u00d7 training SD)",
+      "severity": 0.1,
+      "model": "Categorical NB",
+      "macro_F1": 0.6529,
+      "sd": 0.004,
+      "ROC_AUC": 0.7848,
+      "pos_rate": 0.1148,
+      "drop vs clean": 0.1442,
+      "retained (%)": 81.9058
+    },
+    {
+      "scenario": "numeric noise (\u00d7 training SD)",
+      "severity": 0.1,
+      "model": "Decision tree",
+      "macro_F1": 0.7727,
+      "sd": 0.0015,
+      "ROC_AUC": 0.8817,
+      "pos_rate": 0.1687,
+      "drop vs clean": 0.0137,
+      "retained (%)": 98.2614
+    },
+    {
+      "scenario": "numeric noise (\u00d7 training SD)",
+      "severity": 0.1,
+      "model": "Gradient boosting",
+      "macro_F1": 0.7835,
+      "sd": 0.0017,
+      "ROC_AUC": 0.9105,
+      "pos_rate": 0.1766,
+      "drop vs clean": 0.0359,
+      "retained (%)": 95.6208
+    },
+    {
+      "scenario": "numeric noise (\u00d7 training SD)",
+      "severity": 0.1,
+      "model": "Logistic Regression",
+      "macro_F1": 0.7858,
+      "sd": 0.001,
+      "ROC_AUC": 0.9076,
+      "pos_rate": 0.2071,
+      "drop vs clean": -0.0027,
+      "retained (%)": 100.3476
+    },
+    {
+      "scenario": "numeric noise (\u00d7 training SD)",
+      "severity": 0.1,
+      "model": "Random forest",
+      "macro_F1": 0.7945,
+      "sd": 0.0021,
+      "ROC_AUC": 0.9109,
+      "pos_rate": 0.1927,
+      "drop vs clean": 0.0088,
+      "retained (%)": 98.9045
+    },
+    {
+      "scenario": "numeric noise (\u00d7 training SD)",
+      "severity": 0.25,
+      "model": "Categorical NB",
+      "macro_F1": 0.6392,
+      "sd": 0.0052,
+      "ROC_AUC": 0.7764,
+      "pos_rate": 0.1071,
+      "drop vs clean": 0.1579,
+      "retained (%)": 80.1921
+    },
+    {
+      "scenario": "numeric noise (\u00d7 training SD)",
+      "severity": 0.25,
+      "model": "Decision tree",
+      "macro_F1": 0.7496,
+      "sd": 0.0033,
+      "ROC_AUC": 0.8544,
+      "pos_rate": 0.1582,
+      "drop vs clean": 0.0367,
+      "retained (%)": 95.3336
+    },
+    {
+      "scenario": "numeric noise (\u00d7 training SD)",
+      "severity": 0.25,
+      "model": "Gradient boosting",
+      "macro_F1": 0.7491,
+      "sd": 0.0026,
+      "ROC_AUC": 0.8873,
+      "pos_rate": 0.1551,
+      "drop vs clean": 0.0703,
+      "retained (%)": 91.4234
+    },
+    {
+      "scenario": "numeric noise (\u00d7 training SD)",
+      "severity": 0.25,
+      "model": "Logistic Regression",
+      "macro_F1": 0.7852,
+      "sd": 0.0028,
+      "ROC_AUC": 0.9028,
+      "pos_rate": 0.2251,
+      "drop vs clean": -0.0021,
+      "retained (%)": 100.267
+    },
+    {
+      "scenario": "numeric noise (\u00d7 training SD)",
+      "severity": 0.25,
+      "model": "Random forest",
+      "macro_F1": 0.7766,
+      "sd": 0.0031,
+      "ROC_AUC": 0.9008,
+      "pos_rate": 0.1826,
+      "drop vs clean": 0.0267,
+      "retained (%)": 96.674
+    },
+    {
+      "scenario": "numeric noise (\u00d7 training SD)",
+      "severity": 0.5,
+      "model": "Categorical NB",
+      "macro_F1": 0.6411,
+      "sd": 0.0038,
+      "ROC_AUC": 0.7591,
+      "pos_rate": 0.1287,
+      "drop vs clean": 0.156,
+      "retained (%)": 80.4318
+    },
+    {
+      "scenario": "numeric noise (\u00d7 training SD)",
+      "severity": 0.5,
+      "model": "Decision tree",
+      "macro_F1": 0.7176,
+      "sd": 0.0056,
+      "ROC_AUC": 0.8191,
+      "pos_rate": 0.1772,
+      "drop vs clean": 0.0688,
+      "retained (%)": 91.2562
+    },
+    {
+      "scenario": "numeric noise (\u00d7 training SD)",
+      "severity": 0.5,
+      "model": "Gradient boosting",
+      "macro_F1": 0.7109,
+      "sd": 0.006,
+      "ROC_AUC": 0.8443,
+      "pos_rate": 0.181,
+      "drop vs clean": 0.1084,
+      "retained (%)": 86.7677
+    },
+    {
+      "scenario": "numeric noise (\u00d7 training SD)",
+      "severity": 0.5,
+      "model": "Logistic Regression",
+      "macro_F1": 0.7694,
+      "sd": 0.0044,
+      "ROC_AUC": 0.8873,
+      "pos_rate": 0.2586,
+      "drop vs clean": 0.0137,
+      "retained (%)": 98.2462
+    },
+    {
+      "scenario": "numeric noise (\u00d7 training SD)",
+      "severity": 0.5,
+      "model": "Random forest",
+      "macro_F1": 0.7356,
+      "sd": 0.0061,
+      "ROC_AUC": 0.8626,
+      "pos_rate": 0.1994,
+      "drop vs clean": 0.0677,
+      "retained (%)": 91.5774
+    }
+  ],
+  "paired_bootstrap": [
+    {
+      "comparison": "Gradient boosting \u2212 Logistic Regression",
+      "data": "validation",
+      "n rows": 9758,
+      "observed \u0394 macro-F1": 0.0362,
+      "95% CI low": 0.029,
+      "95% CI high": 0.0434,
+      "bootstrap SE": 0.0036,
+      "share of resamples with \u0394 \u2264 0": 0.0
+    },
+    {
+      "comparison": "Gradient boosting \u2212 Logistic Regression",
+      "data": "OOF (train)",
+      "n rows": 29274,
+      "observed \u0394 macro-F1": 0.0324,
+      "95% CI low": 0.0283,
+      "95% CI high": 0.0363,
+      "bootstrap SE": 0.0021,
+      "share of resamples with \u0394 \u2264 0": 0.0
+    },
+    {
+      "comparison": "Gradient boosting \u2212 Categorical NB",
+      "data": "validation",
+      "n rows": 9758,
+      "observed \u0394 macro-F1": 0.0222,
+      "95% CI low": 0.0129,
+      "95% CI high": 0.0316,
+      "bootstrap SE": 0.0048,
+      "share of resamples with \u0394 \u2264 0": 0.0
+    },
+    {
+      "comparison": "Gradient boosting \u2212 Categorical NB",
+      "data": "OOF (train)",
+      "n rows": 29274,
+      "observed \u0394 macro-F1": 0.0212,
+      "95% CI low": 0.0162,
+      "95% CI high": 0.0267,
+      "bootstrap SE": 0.0027,
+      "share of resamples with \u0394 \u2264 0": 0.0
+    },
+    {
+      "comparison": "Gradient boosting \u2212 Decision tree",
+      "data": "validation",
+      "n rows": 9758,
+      "observed \u0394 macro-F1": 0.033,
+      "95% CI low": 0.0259,
+      "95% CI high": 0.0401,
+      "bootstrap SE": 0.0036,
+      "share of resamples with \u0394 \u2264 0": 0.0
+    },
+    {
+      "comparison": "Gradient boosting \u2212 Decision tree",
+      "data": "OOF (train)",
+      "n rows": 29274,
+      "observed \u0394 macro-F1": 0.0225,
+      "95% CI low": 0.0186,
+      "95% CI high": 0.0264,
+      "bootstrap SE": 0.002,
+      "share of resamples with \u0394 \u2264 0": 0.0
+    },
+    {
+      "comparison": "Gradient boosting \u2212 Random forest",
+      "data": "validation",
+      "n rows": 9758,
+      "observed \u0394 macro-F1": 0.0161,
+      "95% CI low": 0.0095,
+      "95% CI high": 0.0224,
+      "bootstrap SE": 0.0033,
+      "share of resamples with \u0394 \u2264 0": 0.0
+    },
+    {
+      "comparison": "Gradient boosting \u2212 Random forest",
+      "data": "OOF (train)",
+      "n rows": 29274,
+      "observed \u0394 macro-F1": 0.0152,
+      "95% CI low": 0.0116,
+      "95% CI high": 0.0187,
+      "bootstrap SE": 0.0018,
+      "share of resamples with \u0394 \u2264 0": 0.0
+    }
+  ],
+  "mcda": [
+    {
+      "model": "Logistic Regression",
+      "raw: performance": 0.7831,
+      "raw: robustness": 95.6438,
+      "raw: interpretability": 4,
+      "raw: training cost": 0.2691,
+      "raw: inference cost": 1.0146,
+      "raw: implementation": 5,
+      "norm: performance": 0.0,
+      "norm: robustness": 1.0,
+      "norm: interpretability": 0.75,
+      "norm: training cost": 0.743,
+      "norm: inference cost": 1.0,
+      "norm: implementation": 1.0,
+      "weighted score": 0.5872,
+      "rank": 1
+    },
+    {
+      "model": "Gradient boosting",
+      "raw: performance": 0.8193,
+      "raw: robustness": 90.4993,
+      "raw: interpretability": 2,
+      "raw: training cost": 34.3731,
+      "raw: inference cost": 6.7688,
+      "raw: implementation": 3,
+      "norm: performance": 1.0,
+      "norm: robustness": 0.3712,
+      "norm: interpretability": 0.25,
+      "norm: training cost": 0.0,
+      "norm: inference cost": 0.4066,
+      "norm: implementation": 0.5,
+      "weighted score": 0.5696,
+      "rank": 2
+    },
+    {
+      "model": "Decision tree",
+      "raw: performance": 0.7863,
+      "raw: robustness": 92.2567,
+      "raw: interpretability": 5,
+      "raw: training cost": 0.2153,
+      "raw: inference cost": 1.1196,
+      "raw: implementation": 4,
+      "norm: performance": 0.0888,
+      "norm: robustness": 0.586,
+      "norm: interpretability": 1.0,
+      "norm: training cost": 0.7772,
+      "norm: inference cost": 0.9692,
+      "norm: implementation": 0.75,
+      "weighted score": 0.5481,
+      "rank": 3
+    },
+    {
+      "model": "Random forest",
+      "raw: performance": 0.8033,
+      "raw: robustness": 93.0227,
+      "raw: interpretability": 2,
+      "raw: training cost": 6.1128,
+      "raw: inference cost": 24.8489,
+      "raw: implementation": 4,
+      "norm: performance": 0.5563,
+      "norm: robustness": 0.6796,
+      "norm: interpretability": 0.25,
+      "norm: training cost": 0.2646,
+      "norm: inference cost": 0.0,
+      "norm: implementation": 0.75,
+      "weighted score": 0.5064,
+      "rank": 4
+    },
+    {
+      "model": "Categorical NB",
+      "raw: performance": 0.7971,
+      "raw: robustness": 87.4618,
+      "raw: interpretability": 4,
+      "raw: training cost": 0.0503,
+      "raw: inference cost": 1.5001,
+      "raw: implementation": 3,
+      "norm: performance": 0.3868,
+      "norm: robustness": 0.0,
+      "norm: interpretability": 0.75,
+      "norm: training cost": 1.0,
+      "norm: inference cost": 0.8777,
+      "norm: implementation": 0.5,
+      "weighted score": 0.4543,
+      "rank": 5
+    }
+  ],
+  "selected": "Logistic Regression",
+  "sensitivity": {
+    "one_at_a_time": [
+      {
+        "criterion": "performance",
+        "change": "\u00d7 0",
+        "winner": "Logistic Regression",
+        "runner-up": "Decision tree",
+        "margin": 0.1079
+      },
+      {
+        "criterion": "performance",
+        "change": "\u00d7 0.5",
+        "winner": "Logistic Regression",
+        "runner-up": "Decision tree",
+        "margin": 0.0662
+      },
+      {
+        "criterion": "performance",
+        "change": "\u00d7 2",
+        "winner": "Gradient boosting",
+        "runner-up": "Random forest",
+        "margin": 0.1618
+      },
+      {
+        "criterion": "robustness",
+        "change": "\u00d7 0",
+        "winner": "Gradient boosting",
+        "runner-up": "Categorical NB",
+        "margin": 0.0513
+      },
+      {
+        "criterion": "robustness",
+        "change": "\u00d7 0.5",
+        "winner": "Gradient boosting",
+        "runner-up": "Decision tree",
+        "margin": 0.0477
+      },
+      {
+        "criterion": "robustness",
+        "change": "\u00d7 2",
+        "winner": "Logistic Regression",
+        "runner-up": "Decision tree",
+        "margin": 0.1015
+      },
+      {
+        "criterion": "interpretability",
+        "change": "\u00d7 0",
+        "winner": "Gradient boosting",
+        "runner-up": "Random forest",
+        "margin": 0.079
+      },
+      {
+        "criterion": "interpretability",
+        "change": "\u00d7 0.5",
+        "winner": "Gradient boosting",
+        "runner-up": "Logistic Regression",
+        "margin": 0.036
+      },
+      {
+        "criterion": "interpretability",
+        "change": "\u00d7 2",
+        "winner": "Decision tree",
+        "runner-up": "Logistic Regression",
+        "margin": 0.0091
+      },
+      {
+        "criterion": "training cost",
+        "change": "\u00d7 0",
+        "winner": "Gradient boosting",
+        "runner-up": "Logistic Regression",
+        "margin": 0.0206
+      },
+      {
+        "criterion": "training cost",
+        "change": "\u00d7 0.5",
+        "winner": "Gradient boosting",
+        "runner-up": "Logistic Regression",
+        "margin": 0.001
+      },
+      {
+        "criterion": "training cost",
+        "change": "\u00d7 2",
+        "winner": "Logistic Regression",
+        "runner-up": "Decision tree",
+        "margin": 0.0356
+      },
+      {
+        "criterion": "inference cost",
+        "change": "\u00d7 0",
+        "winner": "Gradient boosting",
+        "runner-up": "Logistic Regression",
+        "margin": 0.0127
+      },
+      {
+        "criterion": "inference cost",
+        "change": "\u00d7 0.5",
+        "winner": "Logistic Regression",
+        "runner-up": "Gradient boosting",
+        "margin": 0.0028
+      },
+      {
+        "criterion": "inference cost",
+        "change": "\u00d7 2",
+        "winner": "Logistic Regression",
+        "runner-up": "Decision tree",
+        "margin": 0.0387
+      },
+      {
+        "criterion": "implementation",
+        "change": "\u00d7 0",
+        "winner": "Gradient boosting",
+        "runner-up": "Logistic Regression",
+        "margin": 0.0676
+      },
+      {
+        "criterion": "implementation",
+        "change": "\u00d7 0.5",
+        "winner": "Gradient boosting",
+        "runner-up": "Logistic Regression",
+        "margin": 0.0215
+      },
+      {
+        "criterion": "implementation",
+        "change": "\u00d7 2",
+        "winner": "Logistic Regression",
+        "runner-up": "Decision tree",
+        "margin": 0.0666
+      }
+    ],
+    "performance_sweep_switches": [
+      {
+        "w_performance": 0.0,
+        "win": "Logistic Regression"
+      },
+      {
+        "w_performance": 0.37,
+        "win": "Gradient boosting"
+      }
+    ],
+    "dirichlet_win_percent": {
+      "uniform on the simplex (Dirichlet \u03b1 = 1)": {
+        "Logistic Regression": 65.69,
+        "Categorical NB": 9.36,
+        "Decision tree": 17.27,
+        "Random forest": 0.0,
+        "Gradient boosting": 7.68
+      },
+      "around the chosen weights (Dirichlet \u03b1 = 50\u00b7w)": {
+        "Logistic Regression": 54.01,
+        "Categorical NB": 0.04,
+        "Decision tree": 5.12,
+        "Random forest": 0.0,
+        "Gradient boosting": 40.83
+      }
+    }
+  },
+  "test": [
+    {
+      "model": "Logistic Regression",
+      "macro_F1": 0.7803,
+      "accuracy": 0.8493,
+      "balanced_acc": 0.7651,
+      "recall_>50K": 0.6036,
+      "precision_>50K": 0.7212,
+      "ROC_AUC": 0.9042,
+      "PR_AUC": 0.7597,
+      "macro-F1 95% CI low": 0.7703,
+      "macro-F1 95% CI high": 0.7903,
+      "validation macro-F1": 0.7831,
+      "test \u2212 validation": -0.0028,
+      "selected": true
+    },
+    {
+      "model": "Gradient boosting",
+      "macro_F1": 0.8148,
+      "accuracy": 0.8726,
+      "balanced_acc": 0.7983,
+      "recall_>50K": 0.6558,
+      "precision_>50K": 0.7773,
+      "ROC_AUC": 0.926,
+      "PR_AUC": 0.8235,
+      "macro-F1 95% CI low": 0.8056,
+      "macro-F1 95% CI high": 0.8239,
+      "validation macro-F1": 0.8193,
+      "test \u2212 validation": -0.0045,
+      "selected": false
+    },
+    {
+      "model": "Decision tree",
+      "macro_F1": 0.7885,
+      "accuracy": 0.8606,
+      "balanced_acc": 0.7638,
+      "recall_>50K": 0.5779,
+      "precision_>50K": 0.7831,
+      "ROC_AUC": 0.9097,
+      "PR_AUC": 0.7848,
+      "macro-F1 95% CI low": 0.7782,
+      "macro-F1 95% CI high": 0.7985,
+      "validation macro-F1": 0.7863,
+      "test \u2212 validation": 0.0022,
+      "selected": false
+    },
+    {
+      "model": "Random forest",
+      "macro_F1": 0.8013,
+      "accuracy": 0.8643,
+      "balanced_acc": 0.7836,
+      "recall_>50K": 0.6289,
+      "precision_>50K": 0.7627,
+      "ROC_AUC": 0.9139,
+      "PR_AUC": 0.8024,
+      "macro-F1 95% CI low": 0.7914,
+      "macro-F1 95% CI high": 0.8104,
+      "validation macro-F1": 0.8033,
+      "test \u2212 validation": -0.002,
+      "selected": false
+    },
+    {
+      "model": "Categorical NB",
+      "macro_F1": 0.7922,
+      "accuracy": 0.8339,
+      "balanced_acc": 0.8244,
+      "recall_>50K": 0.8061,
+      "precision_>50K": 0.6172,
+      "ROC_AUC": 0.9162,
+      "PR_AUC": 0.8015,
+      "macro-F1 95% CI low": 0.783,
+      "macro-F1 95% CI high": 0.8014,
+      "validation macro-F1": 0.7971,
+      "test \u2212 validation": -0.005,
+      "selected": false
+    }
+  ],
+  "test_paired": {
+    "comparison": "Gradient boosting \u2212 Logistic Regression",
+    "delta": 0.0346,
+    "ci": [
+      0.0278,
+      0.0421
+    ]
+  },
+  "test_subgroups_selected": [
+    {
+      "sex": "Female",
+      "rows": 3270,
+      "P(>50K)": 0.1159,
+      "accuracy": 0.9214,
+      "recall >50K": 0.4908,
+      "FPR": 0.0221,
+      "precision >50K": 0.744
+    },
+    {
+      "sex": "Male",
+      "rows": 6488,
+      "P(>50K)": 0.3016,
+      "accuracy": 0.8129,
+      "recall >50K": 0.6254,
+      "FPR": 0.1062,
+      "precision >50K": 0.7179
+    }
+  ],
+  "posthoc_noise_check": [
+    {
+      "model": "Logistic Regression",
+      "robustness, original (%)": 95.6438,
+      "robustness, corrected noise (%)": 95.5997,
+      "score, original": 0.5872,
+      "score, corrected noise": 0.5872
+    },
+    {
+      "model": "Gradient boosting",
+      "robustness, original (%)": 90.4993,
+      "robustness, corrected noise (%)": 91.6173,
+      "score, original": 0.5696,
+      "score, corrected noise": 0.4953
+    },
+    {
+      "model": "Decision tree",
+      "robustness, original (%)": 92.2567,
+      "robustness, corrected noise (%)": 91.7996,
+      "score, original": 0.5481,
+      "score, corrected noise": 0.4401
+    },
+    {
+      "model": "Random forest",
+      "robustness, original (%)": 93.0227,
+      "robustness, corrected noise (%)": 92.9894,
+      "score, original": 0.5064,
+      "score, corrected noise": 0.4394
+    },
+    {
+      "model": "Categorical NB",
+      "robustness, original (%)": 87.4618,
+      "robustness, corrected noise (%)": 94.0009,
+      "score, original": 0.4543,
+      "score, corrected noise": 0.574
+    }
+  ]
+}

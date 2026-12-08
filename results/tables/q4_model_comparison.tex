@@ -1,0 +1,15 @@
+\begin{table}
+\label{tab:q4_model_comparison}
+\begin{tabular}{lrrrrrrrrrrr}
+\toprule
+model & CV macro-F1 & CV sd & macro\_F1 & accuracy & balanced\_acc & recall\_>50K & precision\_>50K & ROC\_AUC & PR\_AUC & train time (s) & inference time (s, 9,758 rows) \\
+\midrule
+Gradient boosting & 0.8163 & 0.0055 & 0.8193 & 0.8766 & 0.8007 & 0.6550 & 0.7936 & 0.9301 & 0.8335 & 32.0724 & 0.0975 \\
+AdaBoost & 0.8093 & 0.0039 & 0.8142 & 0.8721 & 0.7979 & 0.6554 & 0.7756 & 0.9279 & 0.8274 & 54.3791 & 0.6556 \\
+Random forest & 0.8011 & 0.0055 & 0.8033 & 0.8668 & 0.7835 & 0.6237 & 0.7758 & 0.9168 & 0.8077 & 6.0697 & 0.2387 \\
+Categorical NB (Q2 reference) & 0.7951 & 0.0018 & 0.7971 & 0.8373 & 0.8313 & 0.8198 & 0.6213 & 0.9207 & 0.8113 & 0.0534 & 0.0133 \\
+Decision tree & 0.7927 & 0.0048 & 0.7865 & 0.8605 & 0.7600 & 0.5672 & 0.7910 & 0.9090 & 0.7848 & 0.3059 & 0.0190 \\
+Logistic Regression (Q2) & 0.7839 & 0.0053 & 0.7831 & 0.8520 & 0.7665 & 0.6023 & 0.7320 & 0.9082 & 0.7665 & 0.3901 & 0.0186 \\
+\bottomrule
+\end{tabular}
+\end{table}

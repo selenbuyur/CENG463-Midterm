@@ -1,0 +1,16 @@
+\begin{table}
+\label{tab:q3_validation_metrics}
+\begin{tabular}{lrrrrrrr}
+\toprule
+model & validation MAE (mpg) & validation RMSE (mpg) & validation R2 & CV RMSE (mpg) & CV RMSE std & CV MAE (mpg) & CV R2 \\
+\midrule
+Random forest & 1.9167 & 2.5205 & 0.8964 & 2.9821 & 0.4716 & 2.0943 & 0.8428 \\
+Polynomial-2 Ridge & 1.9156 & 2.7349 & 0.8780 & 2.9312 & 0.3213 & 2.1645 & 0.8469 \\
+Lasso & 2.4320 & 3.1939 & 0.8336 & 3.3903 & 0.2926 & 2.6675 & 0.7980 \\
+Ridge & 2.4390 & 3.2050 & 0.8325 & 3.3940 & 0.2901 & 2.6811 & 0.7975 \\
+OLS & 2.4446 & 3.2120 & 0.8318 & 3.3964 & 0.2939 & 2.6902 & 0.7971 \\
+Decision tree & 2.5897 & 3.3986 & 0.8116 & 3.4267 & 0.4589 & 2.5095 & 0.7927 \\
+Dummy (mean) & 6.5169 & 7.8310 & -0.0000 & 7.7364 & 0.5936 & 6.5371 & -0.0306 \\
+\bottomrule
+\end{tabular}
+\end{table}

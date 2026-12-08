@@ -1,0 +1,12 @@
+\begin{table}
+\label{tab:q2_nb_representation}
+\begin{tabular}{llrrrr}
+\toprule
+variant / representation & best setting & CV macro-F1 & CV macro-F1 std & CV ROC-AUC & CV PR-AUC \\
+\midrule
+GaussianNB on scaled one-hot & \{'var\_smoothing': 0.3\} & 0.7662 & 0.0037 & 0.8826 & 0.6848 \\
+CategoricalNB, plain quantile bins (capital features collapse) & \{'alpha': 0.001, 'cap\_\_bin\_\_n\_bins': 200, 'num\_\_bin\_\_n\_bins': 200\} & 0.7842 & 0.0041 & 0.9098 & 0.7816 \\
+CategoricalNB, zero-aware bins (selected representation) & \{'alpha': 0.001, 'cap\_\_bin\_\_n\_bins': 200, 'num\_\_bin\_\_n\_bins': 200\} & 0.7951 & 0.0018 & 0.9197 & 0.8091 \\
+\bottomrule
+\end{tabular}
+\end{table}

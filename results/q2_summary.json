@@ -1,0 +1,361 @@
+{
+  "cv_summary": [
+    {
+      "model": "Categorical NB",
+      "best hyperparameters": "{'alpha': 0.001, 'n_bins': 200}",
+      "CV macro-F1": 0.7951,
+      "CV macro-F1 std": 0.0018,
+      "CV accuracy": 0.8362,
+      "CV balanced acc.": 0.8276,
+      "CV ROC-AUC": 0.9197,
+      "CV PR-AUC": 0.8091,
+      "train macro-F1": 0.7976,
+      "tuning time (s)": 47.9369
+    },
+    {
+      "model": "Logistic Regression",
+      "best hyperparameters": "{'C': 10, 'class_weight': None}",
+      "CV macro-F1": 0.7839,
+      "CV macro-F1 std": 0.0053,
+      "CV accuracy": 0.8524,
+      "CV balanced acc.": 0.7674,
+      "CV ROC-AUC": 0.9062,
+      "CV PR-AUC": 0.7658,
+      "train macro-F1": 0.7853,
+      "tuning time (s)": 18.3726
+    },
+    {
+      "model": "k-NN",
+      "best hyperparameters": "{'n_neighbors': 31, 'weights': 'uniform'}",
+      "CV macro-F1": 0.7767,
+      "CV macro-F1 std": 0.0071,
+      "CV accuracy": 0.8463,
+      "CV balanced acc.": 0.7625,
+      "CV ROC-AUC": 0.8994,
+      "CV PR-AUC": 0.7403,
+      "train macro-F1": 0.7894,
+      "tuning time (s)": 440.1066
+    },
+    {
+      "model": "Majority dummy",
+      "best hyperparameters": "strategy=most_frequent",
+      "CV macro-F1": 0.432,
+      "CV macro-F1 std": 0.0,
+      "CV accuracy": 0.7606,
+      "CV balanced acc.": 0.5,
+      "CV ROC-AUC": 0.5,
+      "CV PR-AUC": 0.2394,
+      "train macro-F1": 0.432,
+      "tuning time (s)": 0.0
+    }
+  ],
+  "nb_representation": [
+    {
+      "variant / representation": "GaussianNB on scaled one-hot",
+      "best setting": "{'var_smoothing': 0.3}",
+      "CV macro-F1": 0.7662,
+      "CV macro-F1 std": 0.0037,
+      "CV ROC-AUC": 0.8826,
+      "CV PR-AUC": 0.6848
+    },
+    {
+      "variant / representation": "CategoricalNB, plain quantile bins (capital features collapse)",
+      "best setting": "{'alpha': 0.001, 'cap__bin__n_bins': 200, 'num__bin__n_bins': 200}",
+      "CV macro-F1": 0.7842,
+      "CV macro-F1 std": 0.0041,
+      "CV ROC-AUC": 0.9098,
+      "CV PR-AUC": 0.7816
+    },
+    {
+      "variant / representation": "CategoricalNB, zero-aware bins (selected representation)",
+      "best setting": "{'alpha': 0.001, 'cap__bin__n_bins': 200, 'num__bin__n_bins': 200}",
+      "CV macro-F1": 0.7951,
+      "CV macro-F1 std": 0.0018,
+      "CV ROC-AUC": 0.9197,
+      "CV PR-AUC": 0.8091
+    }
+  ],
+  "validation_metrics": [
+    {
+      "model": "Categorical NB",
+      "accuracy": 0.8373,
+      "balanced_acc": 0.8313,
+      "macro_F1": 0.7971,
+      "ROC_AUC": 0.9207,
+      "PR_AUC": 0.8113,
+      "precision_<=50K": 0.9369,
+      "recall_<=50K": 0.8428,
+      "F1_<=50K": 0.8874,
+      "precision_>50K": 0.6213,
+      "recall_>50K": 0.8198,
+      "F1_>50K": 0.7069,
+      "refit_time_s": 0.0563,
+      "validation_predict_time_s": 0.0187
+    },
+    {
+      "model": "Logistic Regression",
+      "accuracy": 0.852,
+      "balanced_acc": 0.7665,
+      "macro_F1": 0.7831,
+      "ROC_AUC": 0.9082,
+      "PR_AUC": 0.7665,
+      "precision_<=50K": 0.8814,
+      "recall_<=50K": 0.9306,
+      "F1_<=50K": 0.9054,
+      "precision_>50K": 0.732,
+      "recall_>50K": 0.6023,
+      "F1_>50K": 0.6609,
+      "refit_time_s": 0.3135,
+      "validation_predict_time_s": 0.0184
+    },
+    {
+      "model": "k-NN",
+      "accuracy": 0.8504,
+      "balanced_acc": 0.7667,
+      "macro_F1": 0.782,
+      "ROC_AUC": 0.8981,
+      "PR_AUC": 0.7345,
+      "precision_<=50K": 0.8821,
+      "recall_<=50K": 0.9272,
+      "F1_<=50K": 0.9041,
+      "precision_>50K": 0.7239,
+      "recall_>50K": 0.6062,
+      "F1_>50K": 0.6598,
+      "refit_time_s": 0.043,
+      "validation_predict_time_s": 1.0871
+    },
+    {
+      "model": "Majority dummy",
+      "accuracy": 0.7606,
+      "balanced_acc": 0.5,
+      "macro_F1": 0.432,
+      "ROC_AUC": 0.5,
+      "PR_AUC": 0.2394,
+      "precision_<=50K": 0.7606,
+      "recall_<=50K": 1.0,
+      "F1_<=50K": 0.864,
+      "precision_>50K": 0.0,
+      "recall_>50K": 0.0,
+      "F1_>50K": 0.0,
+      "refit_time_s": NaN,
+      "validation_predict_time_s": 0.0001
+    }
+  ],
+  "imbalance_interventions": [
+    {
+      "model": "Logistic Regression",
+      "intervention": "none",
+      "threshold": 0.5,
+      "CV macro-F1": 0.7839,
+      "CV recall >50K": 0.6044,
+      "CV accuracy": 0.8524,
+      "val accuracy": 0.852,
+      "val balanced_acc": 0.7665,
+      "val macro_F1": 0.7831,
+      "val recall_<=50K": 0.9306,
+      "val precision_>50K": 0.732,
+      "val recall_>50K": 0.6023
+    },
+    {
+      "model": "Logistic Regression",
+      "intervention": "threshold moving (OOF-tuned t=0.39)",
+      "threshold": 0.39,
+      "CV macro-F1": 0.7921,
+      "CV recall >50K": 0.7017,
+      "CV accuracy": 0.8462,
+      "val accuracy": 0.8483,
+      "val balanced_acc": 0.8006,
+      "val macro_F1": 0.7953,
+      "val recall_<=50K": 0.8922,
+      "val precision_>50K": 0.6743,
+      "val recall_>50K": 0.7089
+    },
+    {
+      "model": "Logistic Regression",
+      "intervention": "class_weight=balanced",
+      "threshold": 0.5,
+      "CV macro-F1": 0.7719,
+      "CV recall >50K": 0.8456,
+      "CV accuracy": 0.8092,
+      "val accuracy": 0.8132,
+      "val balanced_acc": 0.8259,
+      "val macro_F1": 0.7763,
+      "val recall_<=50K": 0.8015,
+      "val precision_>50K": 0.5742,
+      "val recall_>50K": 0.8502
+    },
+    {
+      "model": "Logistic Regression",
+      "intervention": "oversample >50K (train only)",
+      "threshold": 0.5,
+      "CV macro-F1": 0.7718,
+      "CV recall >50K": 0.8435,
+      "CV accuracy": 0.8093,
+      "val accuracy": 0.8136,
+      "val balanced_acc": 0.8266,
+      "val macro_F1": 0.7768,
+      "val recall_<=50K": 0.8017,
+      "val precision_>50K": 0.5747,
+      "val recall_>50K": 0.8515
+    },
+    {
+      "model": "Categorical NB",
+      "intervention": "none",
+      "threshold": 0.5,
+      "CV macro-F1": 0.7951,
+      "CV recall >50K": 0.8111,
+      "CV accuracy": 0.8362,
+      "val accuracy": 0.8373,
+      "val balanced_acc": 0.8313,
+      "val macro_F1": 0.7971,
+      "val recall_<=50K": 0.8428,
+      "val precision_>50K": 0.6213,
+      "val recall_>50K": 0.8198
+    },
+    {
+      "model": "Categorical NB",
+      "intervention": "threshold moving (OOF-tuned t=0.78)",
+      "threshold": 0.78,
+      "CV macro-F1": 0.8044,
+      "CV recall >50K": 0.674,
+      "CV accuracy": 0.8611,
+      "val accuracy": 0.862,
+      "val balanced_acc": 0.8009,
+      "val macro_F1": 0.8067,
+      "val recall_<=50K": 0.9181,
+      "val precision_>50K": 0.7243,
+      "val recall_>50K": 0.6836
+    },
+    {
+      "model": "Categorical NB",
+      "intervention": "uniform class prior (fit_prior=False)",
+      "threshold": 0.5,
+      "CV macro-F1": 0.7683,
+      "CV recall >50K": 0.888,
+      "CV accuracy": 0.801,
+      "val accuracy": 0.7982,
+      "val balanced_acc": 0.8294,
+      "val macro_F1": 0.7657,
+      "val recall_<=50K": 0.7696,
+      "val precision_>50K": 0.5485,
+      "val recall_>50K": 0.8891
+    },
+    {
+      "model": "Categorical NB",
+      "intervention": "oversample >50K (train only)",
+      "threshold": 0.5,
+      "CV macro-F1": 0.767,
+      "CV recall >50K": 0.8857,
+      "CV accuracy": 0.7999,
+      "val accuracy": 0.7962,
+      "val balanced_acc": 0.8254,
+      "val macro_F1": 0.763,
+      "val recall_<=50K": 0.7693,
+      "val precision_>50K": 0.546,
+      "val recall_>50K": 0.8814
+    },
+    {
+      "model": "k-NN",
+      "intervention": "none",
+      "threshold": 0.5,
+      "CV macro-F1": 0.7767,
+      "CV recall >50K": 0.6017,
+      "CV accuracy": 0.8463,
+      "val accuracy": 0.8504,
+      "val balanced_acc": 0.7667,
+      "val macro_F1": 0.782,
+      "val recall_<=50K": 0.9272,
+      "val precision_>50K": 0.7239,
+      "val recall_>50K": 0.6062
+    },
+    {
+      "model": "k-NN",
+      "intervention": "threshold moving (OOF-tuned t=0.39)",
+      "threshold": 0.39,
+      "CV macro-F1": 0.7846,
+      "CV recall >50K": 0.704,
+      "CV accuracy": 0.8388,
+      "val accuracy": 0.84,
+      "val balanced_acc": 0.7923,
+      "val macro_F1": 0.7854,
+      "val recall_<=50K": 0.8839,
+      "val precision_>50K": 0.6551,
+      "val recall_>50K": 0.7008
+    },
+    {
+      "model": "k-NN",
+      "intervention": "oversample >50K (train only)",
+      "threshold": 0.5,
+      "CV macro-F1": 0.7583,
+      "CV recall >50K": 0.8448,
+      "CV accuracy": 0.7951,
+      "val accuracy": 0.7917,
+      "val balanced_acc": 0.8085,
+      "val macro_F1": 0.7545,
+      "val recall_<=50K": 0.7762,
+      "val precision_>50K": 0.5418,
+      "val recall_>50K": 0.8408
+    }
+  ],
+  "oof_thresholds": {
+    "Logistic Regression": 0.39,
+    "Categorical NB": 0.78,
+    "k-NN": 0.39
+  },
+  "selected_q2": "Categorical NB",
+  "twin_analysis": [
+    {
+      "misclassified validation rows": 1588,
+      "with >= 1 identical training profile": 405,
+      "share": 0.255,
+      "mean share of twins carrying the PREDICTED label": 0.4939
+    }
+  ],
+  "error_patterns": [
+    {
+      "pattern": "FP-4 married without degree or long hours (other)",
+      "count": 473,
+      "share of errors": 0.2979
+    },
+    {
+      "pattern": "FP-3 married + long hours, but income <=50K",
+      "count": 396,
+      "share of errors": 0.2494
+    },
+    {
+      "pattern": "FP-2 married + degree, but income <=50K",
+      "count": 288,
+      "share of errors": 0.1814
+    },
+    {
+      "pattern": "FN-2 high income despite modest education",
+      "count": 191,
+      "share of errors": 0.1203
+    },
+    {
+      "pattern": "FN-1 high earner without the typical 'married + capital gain' signal",
+      "count": 189,
+      "share of errors": 0.119
+    },
+    {
+      "pattern": "FN-3 young or part-time high earner",
+      "count": 28,
+      "share of errors": 0.0176
+    },
+    {
+      "pattern": "FN-4 married, degree, full-time, no capital gain (other)",
+      "count": 13,
+      "share of errors": 0.0082
+    },
+    {
+      "pattern": "FP-1 capital gain present but income <=50K",
+      "count": 10,
+      "share of errors": 0.0063
+    }
+  ],
+  "tuning_time_s": {
+    "Logistic Regression": 18.37257074099989,
+    "Categorical NB": 47.93690250599957,
+    "k-NN": 440.10655113099983
+  }
+}

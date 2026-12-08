@@ -1,0 +1,17 @@
+feature,coefficient (log-odds per unit of transformed feature)
+cat__occupation_Priv-house-serv,-1.8404
+cat__native_country_Columbia,-1.7466
+cat__native_country_South,-1.6021
+cat__marital_status_Never-married,-1.3479
+cat__workclass_Without-pay,-1.2916
+cat__native_country_Trinadad&Tobago,-1.1725
+cat__marital_status_Separated,-1.1451
+cat__sex_Female,-1.0809
+cat__occupation_Exec-managerial,0.8404
+cat__native_country_Portugal,0.9083
+cat__native_country_Yugoslavia,1.0701
+cat__native_country_France,1.1267
+cat__native_country_Ireland,1.3703
+cat__marital_status_Married-civ-spouse,1.4454
+num__capital_gain,2.1918
+cat__marital_status_Married-AF-spouse,2.3404
