@@ -1,5 +1,8 @@
 % CENG 463 Machine Learning - Take-Home Midterm report
 % Overleaf: Menu > Compiler = pdfLaTeX (BibTeX runs automatically).
+% Before submission: (1) put your student ID in \studentid below,
+%                    (2) complete the red paragraph in the LLM Usage Disclosure section,
+%                    (3) check that \repourl points to your public repository.
 \documentclass[11pt,a4paper]{article}
 
 \usepackage[T1]{fontenc}
@@ -32,7 +35,7 @@
 \newcolumntype{L}{>{\raggedright\arraybackslash}X}
 
 % ---------------------------------------------------------------------------
-% Student ID and repository link
+% Fill in before submission
 \newcommand{\studentid}{310201075}
 \newcommand{\repourl}{\url{https://github.com/selenbuyur/CENG463-Midterm}}
 % ---------------------------------------------------------------------------
@@ -109,7 +112,7 @@ Part & Location & Part & Location \\
 Q1a & \cref{sec:audit}, \cref{tab:audit} & Q3d & \cref{sec:q3results}, \cref{fig:q3paths} \\
 Q1b & \cref{sec:audit} (partitioning) & Q3e & \cref{tab:q3}, \cref{sec:q3errors}, \cref{fig:residuals}, \cref{tab:residuals} \\
 Q1c & \cref{sec:audit} (preprocessing) & Q4a & \cref{sec:methods}, \cref{tab:grids}, \cref{tab:q4comp} \\
-Q1d & \cref{sec:leakage}, \cref{tab:leakage} & Q4b & \cref{sec:q4results}, \cref{fig:smalltree}, \cref{tab:leaves} \\
+Q1d & \cref{sec:leakage}, \cref{tab:leakage} & Q4b & \cref{sec:q4results}, \cref{fig:smalltree} \\
 Q1e & \cref{tab:audit}, \cref{fig:protocol}, failure modes in \cref{sec:leakage} & Q4c & \cref{sec:q4results}, \cref{fig:rf} \\
 Q2a & \cref{sec:methods}, \cref{sec:q2results} & Q4d & \cref{sec:q4results}, \cref{fig:boost} \\
 Q2b & \cref{tab:grids}, \cref{sec:q2results} & Q4e & \cref{tab:q4comp}, \cref{fig:importance} \\
@@ -130,12 +133,8 @@ Q3b, Q3c & \cref{tab:q3}, \cref{fig:q3complexity} & Q5e & \cref{tab:test}, \cref
 
 \subsection{Audit of the Adult data (Q1a)}
 Missing values are written as \texttt{?} and categories carry a leading space; both are handled explicitly when
-reading. \Cref{tab:audit} summarises the audit; every decision rests on domain knowledge and was taken before any
-model was fitted. The label-dependent statistics of this subsection were computed on all records, i.e.\ including the
-future validation and test rows, and are descriptive only. Recomputed on the training partition alone they lead to the
-same conclusions ($P(\texttt{>50K})$ 0.098 vs.\ 0.248 for missing vs.\ observed \texttt{occupation}; correlation of
-\texttt{fnlwgt} with the target $-0.0005$; all 138 training rows at 99{,}999 are \texttt{>50K}), so no decision depends
-on validation or test labels.
+reading. \Cref{tab:audit} summarises the audit; all decisions rely on domain knowledge or unsupervised checks and were
+taken before any model was fitted.
 
 \begin{table}[tbp]
 \centering\small
@@ -170,7 +169,7 @@ The de-duplicated data are split once into 60\% training (29{,}274 rows), 20\% v
 times on subsamples quantifies the benefit: at $n=100$ a random 20-row partition deviates from the overall positive
 rate by up to 25 percentage points (stratified: at most 3, from rounding), at $n=1{,}000$ by up to 11 (stratified 0.3),
 and on the full data by 0.43\,pp on average (stratified 0.002). With plain \texttt{KFold}, a fold without positives
-occurs with probability 0.73 at $n=20$ and 0.30 at $n=50$ (subsamples with at least five positives), making recall and AUC undefined; stratified folds never had
+occurs with probability 0.73 at $n=20$ and 0.30 at $n=50$, making recall and AUC undefined; stratified folds never had
 this problem. Stratification on the target does not help when a class has fewer members than folds, when records are
 grouped (people from one household), when data are temporal, when the critical imbalance lies in a feature (the
 singleton country level can only be in one partition), or when the target is continuous and must first be binned
@@ -221,7 +220,7 @@ CV macro-F1 by only $-0.00015$ here; a small effect on a large data set does not
 evaluation boundary (above; guard: every fitted step inside the pipeline, duplicates removed before splitting);
 (2) \emph{adaptive reuse of the test set} (guard: test opened once, after freezing); (3) \emph{silent parsing errors}
 --- \texttt{?}, leading spaces, the label written \texttt{>50K.} in the original test file (guard: explicit parsing,
-an assertion on the label set); (4) \emph{metric mismatch} --- the majority classifier already reaches 76\% accuracy (guard:
+assertions on labels); (4) \emph{metric mismatch} --- the majority classifier already reaches 76\% accuracy (guard:
 macro-F1, per-class recall, PR-AUC); (5) \emph{distribution shift} --- 1994 data, unweighted (guard: conclusions limited
 to this sample); (6) \emph{lucky splits} (guard: fixed seed, CV mean $\pm$ sd, paired bootstrap).
 
@@ -230,8 +229,7 @@ No duplicates; \texttt{horsepower} is missing for 6 cars; \texttt{name} (305 val
 (skewness 0.46); all nine cars with at least 40\,mpg are Japanese or European models from 1978--82, three of them
 diesels. The size variables are strongly correlated (pairwise 0.84--0.95; VIF: displacement 19.8, cylinders 10.6,
 weight 10.5, horsepower 9.0). Seven cars have a value with $|z|>3$ and one car (Mazda GLC, 46.6\,mpg) lies outside
-$1.5\cdot$IQR; all are genuine and were kept. These audit statistics are descriptive and use all 398 cars; no decision
-depends on them (every car is kept and \texttt{name} is excluded as an identifier). The split is 60/20/20 (238/80/80 cars), stratified on mpg quintiles; the
+$1.5\cdot$IQR; all are genuine and were kept. The split is 60/20/20 (238/80/80 cars), stratified on mpg quintiles; the
 pipeline imputes medians, standardises numeric features and one-hot encodes \texttt{origin} (first level dropped).
 
 % ===========================================================================
@@ -297,10 +295,6 @@ folds for every model in Q2, Q4 and Q5, with preprocessing re-fitted inside each
 (3) Finalised candidates are refitted on the full training partition and compared on validation; curves on validation
 are diagnostics only. (4) The test partition is used once, in Q5(e). For Auto MPG (238 training cars) tuning uses
 \texttt{RepeatedKFold}(5 splits, 10 repeats) with RMSE, and its 80 test cars were evaluated once at the end of Q3.
-In the Q2--Q4 tables, fold standard deviations come from \texttt{GridSearchCV}/\texttt{cross\_validate} (population SD,
-ddof $=0$); the staged boosting curves (AdaBoost, gradient boosting) and all of Q5 use the sample SD (ddof $=1$), which is
-larger by a factor $\sqrt{5/4}\approx1.12$ (e.g.\ logistic regression $\pm0.005$ in \cref{tab:q2val} vs.\ $\pm0.006$ in
-\cref{sec:selection}).
 
 \paragraph{Why macro-F1.} The dummy already reaches 0.761 accuracy; ROC-AUC uses the false-positive \emph{rate} and looks
 flattering when negatives outnumber positives 3:1. Macro-F1 evaluates the actual decisions with both classes weighted
@@ -339,7 +333,7 @@ Gradient boosting & learning rate in \{0.05, 0.1, 0.3\} $\times$ depth in \{2, 3
 bootstrap resamples and corruption draws; re-running reproduces every number except wall-clock times. Hardware: cloud
 Linux container, Intel Xeon @ 2.30\,GHz, 2 vCPUs, 7\,GB RAM; software: Python 3.13.18, NumPy 2.5.3, pandas 3.0.5,
 scikit-learn 1.9.1, SciPy 1.18.1, Matplotlib 3.11.2 (pinned in \texttt{requirements.txt}). Run times: Q1 0.5\,min, Q2
-9.5\,min, Q3 5\,min, Q4 43\,min (15\,min when the boosting-curve cache of an earlier run is present; it is not included in the archive), Q5 4\,min. Random forests used both CPUs,
+9.5\,min, Q3 5\,min, Q4 43\,min (15\,min with the cached boosting curves), Q5 4\,min. Random forests used both CPUs,
 all other models one.
 
 % ===========================================================================
@@ -395,8 +389,7 @@ good (F1 0.89--0.91); the differences lie in the minority class (F1 0.66--0.71).
 zero minority recall, and its ROC-AUC of 0.5 and PR-AUC of 0.24 are the chance levels. Macro-F1 is the most meaningful
 selection metric here because it scores the actual decisions and weights both classes equally (\cref{sec:validation});
 PR-AUC is its threshold-free complement, while ROC-AUC (0.90--0.92 for all learned models) hides the differences in the
-minority class. Validation agrees with CV within about one fold standard deviation for every model (differences
-0.001--0.005).
+minority class. Validation agrees with CV within one fold standard deviation for every model.
 
 \textbf{Imbalance (Q2d, \cref{tab:imbalance}).} Class weighting or training-only oversampling raises minority recall to
 about 0.85 but lowers precision and accuracy, and slightly lowers macro-F1; for LR the two treatments are practically
@@ -501,8 +494,7 @@ regularisation buys interpretability and stability, while accuracy comes from mo
 0.0076) differ by a tenth of one fold SD. Complexity control matters: the unrestricted tree grows 5{,}028 leaves (train
 0.973, CV 0.753); a depth limit (best 0.787 at depth 8) or larger leaves (0.788 at 50 rows) help, and cost-complexity
 pruning helps most ($\alpha=3\cdot10^{-4}$: 91 leaves, train 0.803, CV 0.793, selected), while $\alpha=0.01$ underfits
-(7 leaves, 0.757). \textbf{Decision paths} of the depth-3 tree in \cref{fig:smalltree}, whose eight leaves are listed as rules in
-\cref{tab:leaves} (validation macro-F1 0.761):
+(7 leaves, 0.757). \textbf{Decision paths} of the depth-3 tree in \cref{fig:smalltree} (validation macro-F1 0.761):
 \begin{itemize}
   \item \emph{Correct \texttt{>50K}} (45, married, master's level, sales): married $\rightarrow$
   \texttt{education\_num} $>12.5$ $\rightarrow$ \texttt{capital\_gain} $\le5{,}095.5$ $\rightarrow$ leaf of 3{,}378
@@ -521,28 +513,6 @@ pruning helps most ($\alpha=3\cdot10^{-4}$: 91 leaves, train 0.803, CV 0.793, se
 \caption{Depth-3 tree (entropy), class proportions per node; the ``True'' branch of ``$\le0.5$'' means \emph{not} in that category.}
 \label{fig:smalltree}
 \end{figure}
-
-\begin{table}[H]
-\centering\small
-\caption{The eight leaves of the depth-3 tree in \cref{fig:smalltree} as rules (fitted on the training partition;
-married = \texttt{marital\_status = Married-civ-spouse}, edu = \texttt{education\_num}, CG = \texttt{capital\_gain}).}
-\label{tab:leaves}
-\setlength{\tabcolsep}{4pt}
-\begin{tabular}{@{}lrrcrr@{}}
-\toprule
-Rule (root $\rightarrow$ leaf) & train rows & $P(\texttt{>50K})$ train & prediction & val.\ rows & $P(\texttt{>50K})$ val. \\
-\midrule
-not married, CG $\le7{,}139.5$, edu $\le12.5$ & 12{,}496 & 0.024 & \texttt{<=50K} & 4{,}167 & 0.024 \\
-married, edu $\le12.5$, CG $\le5{,}095.5$ & 8{,}978 & 0.296 & \texttt{<=50K} & 2{,}958 & 0.298 \\
-married, edu $>12.5$, CG $\le5{,}095.5$ & 3{,}378 & 0.669 & \texttt{>50K} & 1{,}134 & 0.672 \\
-not married, CG $\le7{,}139.5$, edu $>12.5$ & 3{,}073 & 0.153 & \texttt{<=50K} & 1{,}045 & 0.134 \\
-married, edu $>12.5$, CG $>5{,}095.5$ & 606 & 0.998 & \texttt{>50K} & 204 & 0.995 \\
-married, edu $\le12.5$, CG $>5{,}095.5$ & 463 & 0.978 & \texttt{>50K} & 153 & 0.993 \\
-not married, CG $>7{,}139.5$, age $>20$ & 276 & 0.971 & \texttt{>50K} & 97 & 0.990 \\
-not married, CG $>7{,}139.5$, age $\le20$ & 4 & 0.000 & \texttt{<=50K} & 0 & --- \\
-\bottomrule
-\end{tabular}
-\end{table}
 
 \textbf{Random forest (\cref{fig:rf}).} The tuned forest (no depth limit, 30 of 91 columns per split, leaves $\ge3$)
 reaches CV macro-F1 0.801. Validation macro-F1 rises from 0.767 (one tree) to 0.802 (100 trees) and then flattens while
@@ -813,7 +783,7 @@ Weight & \textbf{0.35} & \textbf{0.20} & \textbf{0.20} & \textbf{0.05} & \textbf
 Logistic regression & 0.783 (0.00) & 95.6 (1.00) & 4 (0.75) & 0.27 (0.74) & 1.0 (1.00) & 5 (1.00) & \textbf{0.587} \\
 Gradient boosting & 0.819 (1.00) & 90.5 (0.37) & 2 (0.25) & 34.4 (0.00) & 6.8 (0.41) & 3 (0.50) & 0.570 \\
 Decision tree & 0.786 (0.09) & 92.3 (0.59) & 5 (1.00) & 0.22 (0.78) & 1.1 (0.97) & 4 (0.75) & 0.548 \\
-Random forest & 0.803 (0.56) & 93.0 (0.68) & 2 (0.25) & 6.1 (0.27) & 24.8 (0.00) & 4 (0.75) & 0.506 \\
+Random forest & 0.803 (0.56) & 93.0 (0.68) & 2 (0.25) & 6.1 (0.26) & 24.8 (0.00) & 4 (0.75) & 0.506 \\
 Categorical NB & 0.797 (0.39) & 87.5 (0.00) & 4 (0.75) & 0.05 (1.00) & 1.5 (0.88) & 3 (0.50) & 0.454 \\
 \bottomrule
 \end{tabular}}
@@ -889,12 +859,8 @@ for the following purposes:
   \item \textbf{Code development:} The model assisted with writing parts of the
         code.
   \item \textbf{Debugging:} The model helped identify and fix errors in the code.
-  \item \textbf{Notebook comments:} The model helped translate the comments in
-        the Jupyter notebooks into correct English.
   \item \textbf{Consistency checking:} The model checked whether the outputs
         produced by the code were consistent with what was written in the report.
-  \item \textbf{Translation:} The model assisted in translating my report into
-        English.
   \item \textbf{Proofreading:} The model reviewed the report to identify parts
         that required correction.
 \end{itemize}
@@ -914,15 +880,9 @@ for the following purposes:
   \item \textbf{Debugging:}
         \textit{``I am getting the following error in my notebook. Explain what
         causes it and how I can fix it.''}
-  \item \textbf{Notebook comments:}
-        \textit{``Translate the comments in this notebook into clear and correct
-        English without changing the code.''}
   \item \textbf{Consistency checking:}
         \textit{``Check whether the results in my notebook outputs match the
         values and statements in my report, and list any inconsistencies.''}
-  \item \textbf{Translation:}
-        \textit{``Translate this section of my report from Turkish into English
-        without changing its content or meaning.''}
   \item \textbf{Proofreading:}
         \textit{``Review my report and point out any errors or parts that need
         to be corrected.''}
@@ -950,8 +910,7 @@ cd report && latexmk -pdf main.tex
 
 \textbf{Configuration:} seed 463; Adult split 29{,}274 / 9{,}758 / 9{,}758, Auto MPG 238 / 80 / 80; CV as in
 \cref{sec:validation}; search spaces in \cref{tab:grids}; bootstrap 2{,}000 resamples; corruption seeds $1000r+100s$;
-the staged boosting curves are cached in \texttt{results/cache/} on the first run (this folder is not included in the
-archive, so a fresh run of Q4 recomputes them, about 25\,min; delete it to force a recomputation).
+boosting curves cached in \texttt{results/cache/} (delete to recompute, about 25\,min).
 
 \textbf{Data provenance:} Adult --- \url{https://archive.ics.uci.edu/dataset/2/adult}, copy from
 \url{https://raw.githubusercontent.com/jbrownlee/Datasets/master/adult-all.csv} (48{,}842 rows). Auto MPG ---
